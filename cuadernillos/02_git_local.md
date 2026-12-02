@@ -185,6 +185,8 @@ Regla práctica para este taller:
 
 Y la advertencia, sin vueltas: **`git reset --hard` borra cambios sin commitear y no hay vuelta atrás para ellos.** Lo vemos en detalle más adelante.
 
+> **Ejercicio 2.1 · ¿Restore, revert o reset?** Tres situaciones de un TP de Programación 3. Para cada una escribí el comando concreto que usarías y una frase que explique por qué. (a) Escribiste a medianoche una función `ordenar()` que no sirve y todavía no hiciste commit: querés volver a como estaba en el último commit. (b) El commit `9c8d7e6` rompió `aprobados()`, ya lo subiste a GitHub y tu compañera lo tiene bajado. (c) Hiciste un commit hace un minuto con el mensaje `asdf`, no lo subiste, y querés rehacerlo con un mensaje decente. Terminaste cuando tenés tres comandos y tres justificaciones, y ninguna dice "porque sí".
+
 ## 5. Paso a paso guiado
 
 Para practicar creá una carpeta de juego. Usamos un proyecto descartable:
@@ -319,6 +321,8 @@ git log -p -1                    # el último commit con el diff completo
 
 ![Captura real: `git log --oneline --graph --all` con una rama (`redondeo`) que se integró a `main`.](../capturas/02_log_graph.png)
 
+> **Ejercicio 2.2 · Predecí el log.** Armá este repo mínimo: `mkdir lab_log && cd lab_log && git init`, después `echo 1 > a.py`, `git add a.py`, `git commit -m "Crea a.py"`, luego lo mismo con `b.py` (mensaje `"Crea b.py"`) y por último `echo 2 >> a.py` seguido de `git commit -am "Edita a.py"`. **Antes de ejecutar**, anotá en papel cuántas líneas y cuáles imprimen `git log --oneline -- a.py` y `git log --oneline -- b.py`. Después corrélos. Terminaste cuando tu predicción coincide con la pantalla, o cuando sabés explicar por qué no.
+
 ### 5.3 `git diff`: qué cambió
 
 Modificá el archivo sin commitear:
@@ -371,6 +375,8 @@ git diff --staged
 > **Ojo:** "hice `git diff` y no sale nada, pero sé que cambié el archivo". Casi seguro está en staging: probá `git diff --staged`. También pasa con archivos nuevos que todavía no se agregaron (Git no los compara hasta que los conoce).
 
 ![Captura real: `git diff` muestra en rojo la línea que se fue y en verde la que llegó.](../capturas/02_git_diff.png)
+
+> **Ejercicio 2.3 · Tres diffs, tres respuestas.** En una carpeta nueva `lab_diff` con `git init`, creá `README.md` con una línea (`echo "Linea 0" > README.md`) y commitealo. Después ejecutá `echo "Linea 1" >> README.md`, `git add README.md` y `echo "Linea 2" >> README.md`. **Predecí** qué líneas con `+` muestra cada uno de estos comandos: `git diff`, `git diff --staged` y `git diff HEAD`. Terminaste cuando probaste los tres y podés decir en qué lugar (working directory, staging o repositorio) vive cada línea.
 
 ### 5.4 `git show`: mirar un commit
 
@@ -425,6 +431,8 @@ git restore --source=3a1f9c2 apuntes.txt
 Deja el archivo del working directory como estaba en el commit `3a1f9c2` (queda como cambio sin commitear; si te gusta, lo commiteás). Con `--source=HEAD~2` también sirve.
 
 > **Ojo:** en tutoriales viejos vas a ver `git checkout -- archivo` para esto. Sigue funcionando, pero `git restore` y `git switch` se crearon para separar las dos cosas que hacía `checkout` (moverse entre ramas y restaurar archivos). Usá los nuevos.
+
+> **Ejercicio 2.4 · Completá el comando.** Armá `lab_restore` con `git init` y tres commits: `notas.py` con `aprobados()` usando `>=`, un segundo commit que lo cambia a `>`, y un tercero que agrega `README.md`. Después hacé `echo "Autor: Ana" >> README.md` y `git add README.md`. Completá los huecos: (a) `git restore ____ README.md` para sacarlo de staging sin perder la línea; (b) `git restore ____=HEAD~2 notas.py` para traer `aprobados()` como estaba antes de "simplificarla". Terminaste cuando `git status --short` muestra ` M README.md` y ` M notas.py`, y `git diff notas.py` muestra que vuelve el `>=`.
 
 ### 5.6 `git revert`: deshacer un commit sin reescribir la historia
 
@@ -509,6 +517,8 @@ Para volver al estado de antes del reset: `git reset --hard 9c8d7e6` (o `HEAD@{1
 ```
 
 Ante la duda, `revert`. Nunca te va a dejar peor que antes.
+
+> **Ejercicio 2.5 · Los tres resets.** En `lab_reset` (con `git init`) hacé dos commits sobre `nota.txt`: primero con el texto `v1` (mensaje `Version 1`) y luego con `v2` (mensaje `Version 2`). Para cada variante, **predecí** qué muestran `git status --short`, `git log --oneline` y `cat nota.txt` después de `git reset --soft HEAD~1`, de `git reset --mixed HEAD~1` y de `git reset --hard HEAD~1`. Entre una prueba y la siguiente, volvé al estado original con `git reset --hard ORIG_HEAD`. Terminaste cuando acertaste las tres, o cuando entendés cada diferencia mirando la tabla de modos.
 
 ### 5.8 Ramas: `git branch` y `git switch`
 
@@ -634,6 +644,8 @@ git commit
 
 (El `commit` sin `-m` abre el editor con un mensaje de merge listo.) Si te arrepentís de todo: `git merge --abort` y volvés a antes del merge. En el Encuentro 3 practicamos conflictos con más calma.
 
+> **Ejercicio 2.6 · "Already up to date", ¿cómo que ya está?** Armá `lab_merge` con `git init`, un commit inicial en `main` (`app.py`) y una rama `mejora` con un commit que agrega `validar.py`. Ana quiere que `main` tenga `validar.py`. Estando en `mejora` corre `git merge main`, ve `Already up to date.` y se queda mirando la pantalla. Encontrá el error de Ana y arreglalo. Terminaste cuando `ls` en `main` lista `validar.py` y podés explicar en una frase en qué rama hay que pararse para fusionar.
+
 ### 5.10 `git stash`: el cajón de las cosas a medias
 
 Estás a mitad de un cambio y necesitás cambiar de rama o traer algo, pero no querés commitear a medias. `stash` guarda tus cambios en un cajón y deja el directorio limpio.
@@ -670,6 +682,8 @@ Detalles:
 
 > Chiste liviano: el stash es el cajón de los cables de tu casa. Sirve, pero si guardás 14 cosas sin nombre, después no sabés cuál es cuál. Nombralas.
 
+> **Ejercicio 2.7 · El stash que dejó cosas afuera.** Armá `lab_stash` con `git init` y un commit de `app.py`. Después agregale una línea a `app.py` y creá un archivo nuevo `borrador.py` (sin `git add`). Corré `git stash` y mirá `git status --short`: **predecí** qué va a aparecer. Después recuperá todo con `git stash pop` y guardá **ambos** archivos en el cajón con nombre `"app y borrador"`. Terminaste cuando `git status --short` queda vacío con el stash hecho, y tras un `git stash pop` vuelven ` M app.py` y `?? borrador.py`.
+
 ### 5.11 Mensajes de commit claros
 
 Dentro de seis meses (o seis horas, a las 2 de la mañana), el mensaje es la única pista de por qué se hizo un cambio. Una convención breve:
@@ -704,6 +718,8 @@ aprobación) quedaba afuera del listado.
 > **Tip:** escribí en el tiempo verbal que prefiera tu equipo, pero **elegí uno y mantenelo** en todo el proyecto. Para el taller sugerimos el imperativo en español ("Agrega", "Corrige", "Elimina").
 
 > **Tip de terminal:** con `git commit -m "Línea 1" -m "Cuerpo del mensaje"` los dos `-m` arman título y cuerpo sin abrir el editor.
+
+> **Ejercicio 2.8 · Elegí el mensaje.** Corregiste `aprobados()` cambiando `>` por `>=` para que el 6 apruebe. ¿Cuál es el mejor mensaje? (a) `fix`, (b) `Arreglé el bug de ayer que no dejaba pasar a los que sacaron 6`, (c) `Corrige aprobados() para incluir la nota 6`, (d) `cambios en notas.py`. Justificá con la convención de la sección y escribí el comando completo que lo commitea con título **y** cuerpo (dos `-m`), sin abrir el editor. Terminaste cuando `git log --oneline -1` muestra solo el título y `git log -1` muestra también el cuerpo.
 
 ## 6. Recuadro de rescate: "Oh no, Git"
 
@@ -1044,7 +1060,7 @@ La línea que agregaste desapareció. Ningún comando la trae de vuelta. Esa es 
 
 ## 8. Ejercicios graduados
 
-Sin soluciones completas: te dejamos pistas. Cada uno dice cuándo ya podés considerarlo terminado.
+Primero intentalos con las pistas. Cada uno dice cuándo ya podés considerarlo terminado, y las soluciones están en la sección 10.
 
 ### Básicos
 
@@ -1097,7 +1113,7 @@ Sin soluciones completas: te dejamos pistas. Cada uno dice cuándo ya podés con
 - Pistas: `git reflog`, `git reset --hard <hash>`.
 - Terminaste cuando recuperaste los commits y podés explicar por qué lo sin commitear no vuelve.
 
-## 9. Chuleta final de comandos
+## 9. Referencia rápida de comandos
 
 | Quiero... | Comando |
 |---|---|
@@ -1130,7 +1146,508 @@ Sin soluciones completas: te dejamos pistas. Cada uno dice cuándo ya podés con
 **Pager `less`:** `q` salir, `/texto` buscar, `n` siguiente, `espacio` página, `g`/`G` inicio/fin.
 **Vim al pasar:** `i` insertar, `Esc` volver, `:wq` guardar y salir, `:q!` salir sin guardar.
 
-## 10. Para seguir aprendiendo
+## 10. Soluciones
+
+Probalas vos primero. Todas las salidas de abajo se probaron con git real en un directorio temporal; los hashes y las fechas van a ser distintos en tu máquina, y los mensajes pueden salir en español si tu Git está configurado así. Las soluciones de los ejercicios graduados parten del escenario `tp_notas` de la sección 7.1 (hasta el commit "Agrega autor al README"), salvo que se diga otra cosa.
+
+### Ejercicio 2.1
+
+```bash
+git restore ordenar.py
+git revert 9c8d7e6
+git commit --amend -m "Agrega modulo de notas"
+```
+
+(a) `restore`, porque los cambios nunca llegaron a un commit y querés volver al último. (b) `revert`, porque el commit ya está compartido y no se reescribe historia publicada. (c) El commit es tuyo y local, así que se puede reescribir: `--amend` cambia el mensaje (`git reset --soft HEAD~1` seguido de un `commit` nuevo llega al mismo lugar).
+
+Error típico: usar `git reset --hard` en (b) y después necesitar `push --force`, que le pisa el trabajo a tu compañera. Otro: aplicar `restore` en (c) esperando "arreglar" un mensaje; `restore` toca archivos, no mensajes.
+
+### Ejercicio 2.2
+
+```bash
+mkdir lab_log && cd lab_log
+git init
+echo 1 > a.py
+git add a.py
+git commit -m "Crea a.py"
+echo 1 > b.py
+git add b.py
+git commit -m "Crea b.py"
+echo 2 >> a.py
+git commit -am "Edita a.py"
+git log --oneline -- a.py
+git log --oneline -- b.py
+```
+
+```
+644fd6f Edita a.py
+4c5c710 Crea a.py
+3d9a1b2 Crea b.py
+```
+
+El primer `log` imprime 2 líneas (los commits que tocaron `a.py`); el segundo, 1. El filtro `-- archivo` muestra solo los commits donde ese archivo cambió, no toda la historia.
+
+Error típico: olvidarse del `--`. Con `git log --oneline a.py` suele funcionar, pero si el archivo ya no existe Git protesta con `ambiguous argument`. El `--` separa las opciones de las rutas.
+
+### Ejercicio 2.3
+
+```bash
+mkdir lab_diff && cd lab_diff
+git init
+echo "Linea 0" > README.md
+git add README.md
+git commit -m "Crea README"
+echo "Linea 1" >> README.md
+git add README.md
+echo "Linea 2" >> README.md
+git diff
+git diff --staged
+git diff HEAD
+```
+
+```
++Linea 2
++Linea 1
++Linea 1
++Linea 2
+```
+
+(Se muestran solo las líneas con `+` de cada diff, en orden.) `git diff` ve solo `Linea 2` (working directory contra staging). `git diff --staged` ve solo `Linea 1` (staging contra el último commit). `git diff HEAD` ve las dos (working directory contra el último commit).
+
+Error típico: pensar que `git diff` "perdió" la `Linea 1` después del `add`. No se perdió: está en staging.
+
+### Ejercicio 2.4
+
+```bash
+git restore --staged README.md
+git restore --source=HEAD~2 notas.py
+git status --short
+git diff notas.py
+```
+
+```
+ M README.md
+ M notas.py
+```
+
+```
+-    return [n for n in notas if n > minimo]
++    return [n for n in notas if n >= minimo]
+```
+
+(El segundo bloque es la parte relevante de `git diff notas.py`.) `--staged` saca el archivo de staging sin tocar su contenido; `--source=<commit>` trae al working directory la versión de ese commit. `HEAD~2` es el commit "Agrega aprobados()", el de antes de simplificar.
+
+Error típico: escribir `git restore README.md` a secas para "sacar de staging". Eso descarta los cambios del working directory y no saca nada de staging.
+
+### Ejercicio 2.5
+
+```bash
+git reset --soft HEAD~1
+git status --short
+cat nota.txt
+git reset --hard ORIG_HEAD
+```
+
+```
+M  nota.txt
+v2
+```
+
+Lo que ves en cada modo (en los tres, `git log --oneline` queda con solo `Version 1`):
+
+| Modo | `git status --short` | `cat nota.txt` |
+|---|---|---|
+| `--soft` | `M  nota.txt` (en staging) | `v2` |
+| `--mixed` | ` M nota.txt` (sin staging) | `v2` |
+| `--hard` | vacío | `v1` |
+
+`ORIG_HEAD` es el lugar donde estaba `HEAD` antes del reset, y sirve para volver al estado original entre prueba y prueba.
+
+Error típico: confundir `M ` (letra en la primera columna: en staging) con ` M` (en la segunda: sin staging). Y correr `--hard` con cambios sin commitear.
+
+### Ejercicio 2.6
+
+```bash
+git switch main
+git merge mejora
+ls
+```
+
+```
+Updating a54726c..c34c28e
+Fast-forward
+ validar.py | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 validar.py
+app.py
+validar.py
+```
+
+Ana estaba en `mejora` y fusionó `main` **dentro** de `mejora`. Como `mejora` ya tenía todo lo de `main`, Git respondió con razón `Already up to date.` La regla: te parás en la rama que **recibe** (`main`) y fusionás la otra (`mejora`).
+
+Error típico: pensar que `git merge X` "manda" la rama actual hacia X. Es al revés: trae X hacia donde estás parada o parado.
+
+### Ejercicio 2.7
+
+```bash
+git stash
+git status --short
+git stash pop
+git stash push -u -m "app y borrador"
+git status --short
+git stash list
+git stash pop
+git status --short
+```
+
+```
+?? borrador.py
+stash@{0}: On main: app y borrador
+ M app.py
+?? borrador.py
+```
+
+(Salidas en orden: el primer `status`, el `stash list` y el último `status`; el `status` posterior a `stash push -u` no imprime nada, que es justo lo que querías.) Después del primer `git stash` queda afuera `borrador.py` (`??`): es un archivo nuevo y Git no lo rastrea. El flag `-u` (`--include-untracked`) lo mete en el cajón junto con la modificación de `app.py`.
+
+Error típico: confiar en que `git stash` guarda todo, cambiar de rama y descubrir que el archivo nuevo te siguió.
+
+### Ejercicio 2.8
+
+La mejor es la (c): imperativo, nombra la función y dice qué cambia. (a) y (d) no dicen nada, y (b) cuenta una historia ("el bug de ayer") en lugar de decir qué hace el commit.
+
+```bash
+git commit -am "Corrige aprobados() para incluir la nota 6" -m "La condicion usaba > en lugar de >=, asi que un 6 quedaba afuera."
+git log --oneline -1
+git log -1
+```
+
+```
+622b4eb Corrige aprobados() para incluir la nota 6
+```
+
+`git log -1` muestra además el cuerpo, debajo de la fecha. Los dos `-m` arman título y cuerpo separados por una línea en blanco.
+
+Error típico: poner todo en un solo `-m` larguísimo, con un título que pasa de los 50 caracteres.
+
+### Ejercicios graduados: Leer la historia
+
+```bash
+git log --oneline
+git log --oneline -- README.md
+git show $(git rev-list --max-parents=0 HEAD):notas.py
+git status
+```
+
+```
+558a6b3 Agrega autor al README
+076d0c5 Agrega fecha de entrega al README
+1cde050 Simplifica aprobados
+c7cbb2e Agrega README
+af0814d Agrega promedio y aprobados
+558a6b3 Agrega autor al README
+076d0c5 Agrega fecha de entrega al README
+c7cbb2e Agrega README
+def promedio(notas):
+    return sum(notas) / len(notas)
+...
+On branch main
+nothing to commit, working tree clean
+```
+
+(Las salidas van seguidas; `...` abrevia el resto de `notas.py`, tal como estaba en el primer commit, con `>=`.) `git rev-list --max-parents=0 HEAD` imprime el hash del primer commit, el que no tiene padre. Si preferís, copiá el hash de la última línea de `git log --oneline` y usalo directo: `git show af0814d:notas.py`.
+
+Error típico: escribir `git show af0814d notas.py` sin los dos puntos. No muestra el archivo viejo: muestra el commit entero.
+
+### Ejercicios graduados: Las dos caras de diff
+
+```bash
+sed -i 's/Autor: tu nombre/Autor: Ana/' README.md
+git diff
+git add README.md
+git diff
+git diff --staged
+```
+
+```
+-Autor: tu nombre
++Autor: Ana
+```
+
+El primer `git diff` muestra el cambio (`-Autor: tu nombre` y `+Autor: Ana`). El segundo sale **vacío**, porque `git diff` compara working directory contra staging y, tras el `add`, son iguales. El cambio ahora se ve con `git diff --staged` (staging contra el último commit). En macOS usá `sed -i ''` o editá el archivo a mano.
+
+Error típico: creer que el `add` borró el cambio. Está, solo que en otro lugar.
+
+### Ejercicios graduados: Un restore consciente
+
+```bash
+sed -i 's/Autor: tu nombre/Autor: Ana/' README.md
+git diff
+git restore README.md
+git status
+sed -i 's/Autor: tu nombre/Autor: Ana/' README.md
+git add README.md
+git restore --staged README.md
+git status --short
+```
+
+```
+nothing to commit, working tree clean
+ M README.md
+```
+
+(Las dos salidas relevantes: el `git status` tras el `restore` y el `git status --short` final.) Primero `restore` descarta el cambio del archivo, por eso `status` queda limpio y la línea nueva no vuelve. En la segunda vuelta, `--staged` solo lo saca de staging: ` M README.md` significa "modificado, sin preparar", o sea que tu cambio sigue ahí.
+
+Error típico: usar `git restore README.md` en la segunda parte y perder el cambio sin querer. Mirá siempre `git diff` antes.
+
+### Ejercicios graduados: Mensajes que se entienden
+
+```bash
+cat > notas.py << 'EOF'
+def promedio(notas):
+    if not notas:
+        return 0
+    return sum(notas) / len(notas)
+
+
+def aprobados(notas, minimo=6):
+    return [n for n in notas if n > minimo]
+
+
+if __name__ == "__main__":
+    notas = [4, 7, 9, 6]
+    print("Promedio:", promedio(notas))
+    print("Aprobados:", aprobados(notas))
+EOF
+git commit -am "Maneja la lista vacia en promedio()" -m "Una lista vacia provocaba ZeroDivisionError al dividir por len(notas) == 0. Ahora devuelve 0."
+cat > test_notas.py << 'EOF'
+from notas import promedio
+
+assert promedio([4, 6]) == 5
+assert promedio([]) == 0
+print("OK")
+EOF
+python3 test_notas.py
+git add test_notas.py
+git commit -m "Agrega tests para promedio()"
+echo "Tests: python3 test_notas.py" >> README.md
+git commit -am "Documenta como correr los tests"
+git log --oneline -3
+```
+
+```
+OK
+8b44faa Documenta como correr los tests
+b617607 Agrega tests para promedio()
+2dffb1e Maneja la lista vacia en promedio()
+```
+
+Cada commit hace una sola cosa, con título imperativo de menos de 50 caracteres; el cuerpo del primero explica el porqué (el qué ya lo dice el diff). Si en vez de dos `-m` usás `git commit` a secas, escribís lo mismo en Vim.
+
+Error típico: meter los tres cambios en un único `git commit -am "arreglos"`. Después nadie sabe qué hizo cada uno. Y ojo: `git commit -am` no incluye archivos nuevos, por eso el `git add test_notas.py` previo.
+
+### Ejercicios graduados: Ramas y fusión con rombo
+
+```bash
+git switch -c experimento
+echo "Idea: agregar tests" > ideas.txt
+git add ideas.txt
+git commit -m "Agrega archivo de ideas"
+git switch main
+echo "Revisar" >> README.md
+git commit -am "Anota revision en el README"
+git merge --no-edit experimento
+git log --oneline --graph --all
+```
+
+```
+Merge made by the 'ort' strategy.
+ ideas.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ideas.txt
+*   b00cd52 Merge branch 'experimento'
+|\
+| * 72b5609 Agrega archivo de ideas
+* | 167398a Anota revision en el README
+|/
+* 460b08a Agrega autor al README
+```
+
+El merge commit (`b00cd52`) tiene dos padres: es el rombo. Para el fast-forward, creá otra rama desde `main`, commiteá algo y fusioná sin haber tocado `main` mientras tanto:
+
+```bash
+git switch -c otra
+echo "x" > otra.txt
+git add otra.txt
+git commit -m "Agrega otra.txt"
+git switch main
+git merge otra
+```
+
+```
+Updating b00cd52..2d5382f
+Fast-forward
+ otra.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 otra.txt
+```
+
+En el grafo, `otra.txt` queda en línea recta sobre el merge anterior, sin commit de fusión nuevo.
+
+Error típico: hacer el commit en `main` antes de crear la rama y esperar un rombo. O fusionar estando parada o parado en la rama equivocada.
+
+### Ejercicios graduados: Stash al rescate
+
+```bash
+echo "# borrador" >> notas.py
+git stash push -m "borrador de notas"
+git status
+git switch -c otra
+git switch main
+git stash list
+git stash pop
+git stash list
+git status --short
+```
+
+```
+Saved working directory and index state On main: borrador de notas
+nothing to commit, working tree clean
+stash@{0}: On main: borrador de notas
+ M notas.py
+```
+
+(Salidas en orden; el `git switch` y el `pop` imprimen sus propios avisos y se omiten.) Tras el `pop`, el segundo `git stash list` no imprime nada y `notas.py` vuelve a estar modificado (` M`). El cajón queda vacío.
+
+Error típico: hacer `git stash` sin nombre cuatro veces y después no saber cuál es cuál. Y olvidar que `pop` puede dar conflicto si la rama cambió; en ese caso el stash no se borra.
+
+### Ejercicios graduados: Revertir en el medio
+
+```bash
+mkdir tp_revert && cd tp_revert
+git init
+printf 'def suma(a, b):\n    return a + b\n' > calc.py
+git add calc.py
+git commit -m "Agrega suma()"
+sed -i 's/a + b/a - b/' calc.py
+git commit -am "Cambia suma() para simplificar"
+printf 'def resta(a, b):\n    return a - b\n' > resta.py
+git add resta.py
+git commit -m "Agrega resta()"
+printf 'def producto(a, b):\n    return a * b\n' > producto.py
+git add producto.py
+git commit -m "Agrega producto()"
+python3 -c "from calc import suma; print(suma(2, 3))"
+git revert --no-edit HEAD~2
+python3 -c "from calc import suma; print(suma(2, 3))"
+git log --oneline
+```
+
+```
+-1
+5
+3383647 Revert "Cambia suma() para simplificar"
+b522ce2 Agrega producto()
+a17074e Agrega resta()
+e391785 Cambia suma() para simplificar
+1bff6b6 Agrega suma()
+```
+
+`HEAD~2` es el segundo commit (el que rompió `suma()`); `revert` agrega un quinto commit que lo anula y deja intactos el tercero y el cuarto. En un proyecto tuyo, buscá el hash con `git log --oneline` en lugar de contar commits.
+
+Error típico: usar `reset --hard` y perder el tercero y el cuarto. Otro: si Python sigue mostrando el valor viejo después del revert, borrá la carpeta `__pycache__`.
+
+### Ejercicios graduados: El detective
+
+Escenario de prueba: diez commits sobre `calc.py` y `test.py`; el sexto cambia `doble()` a `x * 2 + 1` y el test (`assert doble(4) == 8`) empieza a fallar.
+
+```bash
+python3 test.py
+git bisect start
+git bisect bad
+git bisect good $(git rev-list --max-parents=0 HEAD)
+git bisect run python3 test.py
+git bisect reset
+```
+
+```
+AssertionError
+...
+5789e47b719fdbd865c964c50a29bbfdab9f6313 is the first 'bad' commit
+...
+    Optimiza doble()
+
+ calc.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first 'bad' commit
+```
+
+`git bisect run` prueba commits a mitad de camino usando el código de salida de `python3 test.py` (0 es bien, distinto de 0 es mal), hasta cercar al culpable. Con diez commits alcanzan tres o cuatro pruebas. Mirá el diff del culpable con `git show 5789e47`, arreglá en una rama y fusioná:
+
+```bash
+git switch -c arreglo
+sed -i 's/x \* 2 + 1/x * 2/' calc.py
+git commit -am "Corrige doble()"
+python3 test.py
+git switch main
+git merge arreglo
+git log --oneline --graph --all
+```
+
+```
+OK
+Fast-forward
+ calc.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+Como `main` no avanzó, el merge es un fast-forward y la historia queda recta.
+
+Error típico: olvidarse del `git bisect reset` y quedar parada o parado en un commit viejo (`HEAD` desacoplado). Otro: marcar mal un commit como `good` y que bisect acuse al culpable equivocado.
+
+### Ejercicios graduados: Volver del `--hard` (extra)
+
+```bash
+mkdir lab_hard && cd lab_hard
+git init
+for i in 1 2 3; do echo "linea $i" >> a.txt; git add a.txt; git commit -m "Commit $i"; done
+git reset --hard HEAD~2
+git reflog
+git reset --hard HEAD@{1}
+git log --oneline
+```
+
+```
+HEAD is now at da3ad1c Commit 1
+da3ad1c HEAD@{0}: reset: moving to HEAD~2
+894dcf4 HEAD@{1}: commit: Commit 3
+be77721 HEAD@{2}: commit: Commit 2
+da3ad1c HEAD@{3}: commit (initial): Commit 1
+HEAD is now at 894dcf4 Commit 3
+894dcf4 Commit 3
+be77721 Commit 2
+da3ad1c Commit 1
+```
+
+El reflog guarda dónde estuvo `HEAD`, así que `HEAD@{1}` es el commit 3 de antes del reset. Ahora la prueba con algo sin commitear:
+
+```bash
+echo "sin commitear" >> a.txt
+git reset --hard HEAD~1
+git reset --hard HEAD@{1}
+cat a.txt
+```
+
+```
+linea 1
+linea 2
+linea 3
+```
+
+Los commits volvieron, pero la línea `sin commitear` no: nunca fue un commit, así que el reflog no sabe de ella.
+
+Error típico: creer que el reflog salva todo. Salva commits, no cambios sin commitear. Además es local y expira (por defecto, a los 90 días las entradas que ya no se alcanzan).
+
+## 11. Para seguir aprendiendo
 
 Todas estas referencias se consultaron para verificar los comandos de este cuadernillo; el texto es propio.
 

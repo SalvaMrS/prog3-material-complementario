@@ -393,6 +393,8 @@ origin  https://github.com/tu-usuario/taller-git-remoto.git (push)
 
 Significa: "existe un remoto apodado `origin`, y lo uso para bajar (fetch) y para subir (push)". `git remote add` no sube nada todavía; solo guarda el apodo.
 
+> **Ejercicio 3.1 · Completá el comando.** Tu compañera creó el repo vacío `https://github.com/ana-tp/promedios.git` y vos ya tenés una carpeta local con un commit. Completá los huecos: `git remote ____ origin ____`. Después corré el comando que lista los remotos con su URL. **Terminaste cuando** esa lista muestra dos líneas de `origin`, una `(fetch)` y otra `(push)`, y todavía no subiste nada.
+
 ### 5.4 `git push -u`
 
 ```bash
@@ -420,6 +422,8 @@ Refrescá la página de tu repo en GitHub: aparece tu código.
 
 > **Ojo:** `fatal: remote origin already exists.` Ya habías agregado `origin`. Cambiá la URL con `git remote set-url origin <url-nueva>`.
 
+> **Ejercicio 3.2 · Encontrá el error.** Un compañero te pasa esta receta para su TP: `git push origin main` y, cuando quiere bajar novedades, `git pull`. El push le anda, pero el `git pull` le contesta que no hay información de rastreo para la rama. ¿Qué paso del push se salteó y qué dos comandos distintos lo arreglan? **Terminaste cuando** podés nombrar el flag que faltaba y un segundo camino (sin volver a subir) que deja `git branch -vv` mostrando `[origin/main]`.
+
 ![Captura real: después del `push`, los commits aparecen en GitHub, con autor, fecha y hash.](../capturas/03_github_commits.png)
 
 ### 5.5 `git clone`: traerte un repo ajeno (o el tuyo en otra compu)
@@ -439,6 +443,8 @@ Receiving objects: 100% (4/4), done.
 `clone` hace tres cosas: descarga todo el historial, crea la carpeta con los archivos y configura `origin` solo (y el seguimiento de `main`). Entrá con `cd copia-de-prueba` y mirá `git remote -v`: ya está todo.
 
 Esto es lo que vas a hacer siempre que te sumes a un proyecto existente. Podés borrar la copia de prueba cuando quieras; no afecta al original.
+
+> **Ejercicio 3.3 · Cloná con otro nombre.** Cloná tu repo (o cualquier repo de práctica) en una carpeta llamada `tp-copia`. Sin abrir ningún archivo, averiguá desde la terminal cuál es el `origin` y qué rama local sigue a qué rama remota. **Terminaste cuando** `git remote -v` muestra el `origin` correcto y `git branch -vv` muestra `main` con `[origin/main]` entre corchetes.
 
 ### 5.6 `git fetch` y `git pull`
 
@@ -490,6 +496,8 @@ Estados que vas a ver en `git status`:
 | `Your branch is ahead of 'origin/main' by 2 commits.` | `git push` |
 | `Your branch is behind 'origin/main' by 1 commit` | `git pull` |
 | `Your branch and 'origin/main' have diverged` | `git pull` (hará merge, puede haber conflicto) |
+
+> **Ejercicio 3.4 · Predecí antes de ejecutar.** Tu compañera subió dos commits a `origin/main` y vos todavía no bajaste nada. Antes de correr nada, escribí en un papel: (a) qué dice la segunda línea de `git status` después de `git fetch`; (b) cuántas líneas imprime `git log main..origin/main --oneline`; (c) si `git pull` va a crear un commit de merge. Recién después comprobalo. **Terminaste cuando** tus tres predicciones coinciden con la pantalla, o si alguna falló, podés explicar por qué.
 
 ### 5.7 Flujo con rama y pull request
 
@@ -575,6 +583,8 @@ git branch -d mejora/redondear-promedio
 Deleted branch mejora/redondear-promedio (was 9c8d7e6).
 ```
 
+> **Ejercicio 3.5 · Elegí y justificá.** Estás en tu TP de Programación 3: arreglaste una división por cero en `promedio()` y, de paso, le cambiaste el nombre a tres variables para que se lean mejor. ¿Qué hacés? **A)** Un único PR con todo. **B)** Dos PR separados, uno por idea. **C)** Subir todo directo a `main`, que son pocos cambios. **Terminaste cuando** elegiste una opción y la defendés con dos razones, una pensando en quien revisa y otra en `main`.
+
 ![Captura real: un pull request abierto en GitHub (el que agregó estas capturas al material). Arriba, el título y de qué rama a qué rama se quiere integrar; en el centro, la descripción escrita para quien revisa.](../capturas/03_github_pr.png)
 
 ![Captura real: la pestaña *Files changed* del mismo PR. En verde lo que se agrega, en rojo lo que se quita; a la izquierda, la lista de archivos tocados.](../capturas/03_github_pr_archivos.png)
@@ -612,6 +622,8 @@ Reglas prácticas:
 - **Cerrá incidencias** con "Closes #12" si existe un issue.
 - **Revisá tu propio diff** antes de pedir revisión. Se te escapan solos los `print` de depuración.
 - **Al revisar, sé amable y específico.** Mejor "¿Y si la lista viene vacía? `len(notas)` sería 0" que "esto está mal". Se critica el código, no a la persona. Marcá también lo que está bien.
+
+> **Ejercicio 3.6 · Reescribí la descripción.** Un PR dice, de título, `cambios`, y de descripción: `arreglé cosas, fíjense`. Reescribilo para que alguien que no estaba en tu cabeza pueda revisarlo, usando la estructura de esta sección y suponiendo que el cambio fue agregar `maximo(notas)` a `notas.py`. **Terminaste cuando** tenés un título en imperativo y las tres secciones (qué cambia, por qué, cómo probarlo) con un comando y su resultado esperado.
 
 ### 5.9 Conflictos de merge
 
@@ -759,6 +771,8 @@ Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nad
 
 > **Tip:** para ver quién cambió qué antes de decidir, `git log --merge --oneline` y `git diff` ayudan. Y hablar con la otra persona ayuda más que los dos.
 
+> **Ejercicio 3.7 · Provocá un conflicto y escapá.** En un repo de práctica, creá una rama `prueba-conflicto` y cambiá en ella la línea del `return` de `promedio()`. Volvé a `main`, cambiá esa misma línea de otra forma, commiteá y corré `git merge prueba-conflicto`. Con el merge a medias, ubicá los marcadores con `grep` y después abortá. **Terminaste cuando** `git status` dice `nothing to commit, working tree clean` y `grep -c "<<<<<<<" notas.py` imprime `0`.
+
 ![Captura real: `git merge` avisa que hay un conflicto en `notas.py`.](../capturas/03_conflicto_merge.png)
 
 ![Captura real: `git status` durante el conflicto: `both modified` marca el archivo a resolver.](../capturas/03_conflicto_status.png)
@@ -799,6 +813,8 @@ Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nad
 > Además, GitHub tiene *push protection* y *secret scanning*, que a veces bloquean el push si detectan un secreto con formato conocido. No dependas de eso: es una red de contención, no un permiso para descuidarte.
 >
 > *Chiste de rigor:* la única contraseña segura en un repo público es la que no está.
+
+> **Ejercicio 3.8 · Probá que el `.gitignore` funciona.** En un repo de práctica, creá un `.env` con `API_KEY=clave-de-mentira` y un `.gitignore` que lo cubra (con la excepción para `.env.example`). Usá un comando de Git, sin adivinar, para que te diga qué regla del `.gitignore` está ignorando el `.env`. **Terminaste cuando** ese comando imprime el archivo, el número de línea y el patrón, y `git status` no menciona `.env`.
 
 ## 6. Resumen de errores y cómo salir
 
@@ -979,7 +995,7 @@ Los dos deben ver el mismo historial, con los dos cambios integrados.
 7. **Conflicto con tres personas (o dos conflictos en un mismo PR).** Armá el escenario: tres ramas que modifican la misma función y también la misma línea del `main()`. Mergeá las tres vía PR en secuencia, resolviendo cada conflicto que aparezca. *Terminaste cuando* las tres ramas están mergeadas, el programa corre, y cada PR documenta en su descripción cómo se resolvió el conflicto. Pista: después de mergear el primero, el segundo PR necesita traer `origin/main` antes de poder mergearse; y el tercero, de nuevo.
 8. **Simulacro de incidente.** En un repo de práctica (**nunca** con una clave real), subí por error un `.env` con un valor falso `API_KEY=clave-de-mentira`. Aplicá la receta del recuadro de secretos: `.gitignore`, `git rm --cached` y un `.env.example`. *Terminaste cuando* `.env` no figura en `git ls-files`, el `.gitignore` lo cubre, y podés explicar con tus palabras por qué rotar la clave sería el paso más importante en un caso real.
 
-## 9. Chuleta de comandos
+## 9. Referencia rápida de comandos
 
 | Quiero... | Comando |
 |---|---|
@@ -1019,7 +1035,402 @@ Marcadores de conflicto:
 >>>>>>> otra-rama    la versión de la otra rama
 ```
 
-## 10. Para seguir aprendiendo
+## 10. Soluciones
+
+Probadas con Git real contra un remoto simulado (un repo `--bare`). En GitHub las URLs son las de tu usuario y los hashes cambian. Intentá primero y mirá acá después; si no, es como copiarse en el parcial de uno mismo.
+
+### Ejercicio 3.1
+
+```bash
+git remote add origin https://github.com/ana-tp/promedios.git
+git remote -v
+```
+
+```text
+origin	https://github.com/ana-tp/promedios.git (fetch)
+origin	https://github.com/ana-tp/promedios.git (push)
+```
+
+`add` registra el apodo `origin` junto con la URL; no se conecta a nada, por eso no pide credenciales ni sube nada. **Error típico:** escribir `git remote add https://...` sin apodo (`usage: git remote add ...`), o repetir el comando y recibir `fatal: remote origin already exists.` (se arregla con `git remote set-url`).
+
+### Ejercicio 3.2
+
+Faltó `-u` (`--set-upstream`) en el primer push. Sin eso, la rama local no sabe a cuál remota sigue. El mensaje real es:
+
+```text
+There is no tracking information for the current branch.
+Please specify which branch you want to merge with.
+```
+
+Dos arreglos:
+
+```bash
+git push -u origin main
+```
+
+o, sin volver a subir nada, declarar el seguimiento a mano:
+
+```bash
+git branch --set-upstream-to=origin/main main
+git branch -vv
+```
+
+```text
+branch 'main' set up to track 'origin/main'.
+* main e318421 [origin/main] Programa inicial
+```
+
+Los corchetes `[origin/main]` son la prueba de que el seguimiento quedó. **Error típico:** repetir `git push origin main` una y otra vez: sigue funcionando, pero nunca configura el seguimiento.
+
+### Ejercicio 3.3
+
+```bash
+git clone https://github.com/tu-usuario/taller-git-remoto.git tp-copia
+cd tp-copia
+git remote -v
+git branch -vv
+```
+
+```text
+origin	https://github.com/tu-usuario/taller-git-remoto.git (fetch)
+origin	https://github.com/tu-usuario/taller-git-remoto.git (push)
+* main e318421 [origin/main] Programa inicial
+```
+
+`clone` configura solo el `origin` y el seguimiento, por eso no hizo falta ningún `-u`. El último argumento de `clone` es el nombre de la carpeta destino. **Error típico:** olvidarse del `cd tp-copia` y correr `git remote -v` en la carpeta de afuera (`fatal: not a git repository`).
+
+### Ejercicio 3.4
+
+```bash
+git fetch
+git status
+git log main..origin/main --oneline
+git pull
+```
+
+```text
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+```
+
+```text
+c960578 Amplia README
+5aca730 Agrega README
+```
+
+```text
+Updating e318421..c960578
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+```
+
+Respuestas: (a) `behind ... by 2 commits`; (b) dos líneas, una por commit; (c) no: como tu `main` no tiene nada propio, hay `Fast-forward` y ningún commit de merge. `fetch` solo mira; `pull` es el que integra. **Error típico:** esperar que `git status` avise de las novedades sin hacer `fetch` antes: no se entera, porque no consulta a GitHub.
+
+### Ejercicio 3.5
+
+La mejor opción es **B**. Razones: (1) quien revisa mira una sola idea a la vez: el arreglo del bug se evalúa por su lógica, y el renombrado por legibilidad, sin que uno tape al otro; (2) si el arreglo del bug tiene un problema, se puede revertir sin perder el renombrado, y `main` sigue andando. La opción C rompe la regla de oro (`main` siempre anda y se cambia por PR); la A mezcla dos ideas y un PR grande se aprueba "a ojo". **Error típico:** pensar que "son pocos cambios, no hace falta PR": el tamaño no cambia el motivo de la revisión.
+
+### Ejercicio 3.6
+
+Título: `Agrega la función maximo(notas)`
+
+```markdown
+## Qué cambia
+Agrega `maximo(notas)` a `notas.py`. No toca `main()` ni `promedio()`.
+
+## Por qué
+El reporte del TP necesita la nota más alta además del promedio.
+
+## Cómo probarlo
+1. `python -c "from notas import maximo; print(maximo([7, 8, 9, 6]))"`
+2. Debe imprimir `9`.
+3. Con lista vacía, `maximo([])` debe imprimir `0` y no explotar.
+
+## Notas para quien revisa
+- Duda: ¿conviene devolver `0` o `None` si no hay notas?
+```
+
+El título dice qué hace en imperativo y específico; la descripción responde qué, por qué y cómo probarlo con un resultado concreto. **Error típico:** títulos tipo `fix` o `cambios`, o describir el qué (que ya está en el diff) y omitir el porqué.
+
+### Ejercicio 3.7
+
+```bash
+git switch -c prueba-conflicto
+sed -i 's|return suma / len(notas)|return suma / max(len(notas), 1)|' notas.py
+git commit -am "Evita dividir por cero"
+git switch main
+sed -i 's|return suma / len(notas)|return round(suma / len(notas), 1)|' notas.py
+git commit -am "Redondea a un decimal"
+git merge prueba-conflicto
+grep -n "<<<<<<<\|>>>>>>>" notas.py
+git merge --abort
+git status
+grep -c "<<<<<<<" notas.py
+```
+
+(Si no tenés `sed`, por ejemplo en Windows, editá la línea a mano.)
+
+```text
+Auto-merging notas.py
+CONFLICT (content): Merge conflict in notas.py
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+```text
+5:<<<<<<< HEAD
+9:>>>>>>> prueba-conflicto
+```
+
+```text
+On branch main
+nothing to commit, working tree clean
+```
+
+```text
+0
+```
+
+`git merge --abort` vuelve al estado previo al merge, mientras no hayas commiteado. **Error típico:** correr `git merge --abort` cuando no hay merge en curso (`fatal: There is no merge to abort (MERGE_HEAD missing).`); o abrir el archivo, borrar solo una línea de marcador y commitear.
+
+### Ejercicio 3.8
+
+```bash
+printf '.env\n.env.*\n!.env.example\n' > .gitignore
+echo "API_KEY=clave-de-mentira" > .env
+git check-ignore -v .env
+git status --short
+```
+
+```text
+.gitignore:1:.env	.env
+?? .gitignore
+```
+
+`check-ignore -v` imprime `archivo:línea:patrón` de la regla que gana, ideal para depurar. `git status` solo muestra `.gitignore` como nuevo; el `.env` no aparece. **Error típico:** agregar el `.env` al `.gitignore` cuando ya estaba commiteado: no hace nada (ver el ejercicio graduado 8). Y si probás con `git add .env`, Git responde `The following paths are ignored by one of your .gitignore files`.
+
+### Ejercicios graduados: Tu primer remoto
+
+```bash
+mkdir mi-remoto && cd mi-remoto
+git init
+echo "# Mi remoto" > README.md
+git add README.md
+git commit -m "Primer commit"
+git branch -M main
+git remote add origin https://github.com/tu-usuario/mi-remoto.git
+git push -u origin main
+git status
+```
+
+```text
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+On branch main
+Your branch is up to date with 'origin/main'.
+```
+
+Se crea el repo vacío en GitHub **sin** README ni licencia, para que no haya historias distintas. **Error típico:** crearlo con README y recibir `! [rejected] main -> main (fetch first)`; ver el recuadro de la sección 5.4.
+
+### Ejercicios graduados: Clone y mirada
+
+```bash
+git clone https://github.com/companiero/tp-promedios.git
+cd tp-promedios
+git remote -v
+git log --oneline -5
+```
+
+```text
+origin	https://github.com/companiero/tp-promedios.git (fetch)
+origin	https://github.com/companiero/tp-promedios.git (push)
+fe8b84c Merge PR rama-c
+345f09a Merge PR rama-b
+41c415a Resuelve conflicto con main
+0f9cebd Resuelve conflicto con main
+662870f Merge PR rama-a
+```
+
+`-5` es lo mismo que `-n 5`. Si el repo tiene menos de cinco commits, imprime los que haya. **Error típico:** correr `git log` fuera de la carpeta clonada (`fatal: not a git repository`).
+
+### Ejercicios graduados: Fetch con ojos
+
+```bash
+git fetch
+git log main..origin/main --oneline
+git diff --stat main origin/main
+```
+
+```text
+c960578 Amplia README
+5aca730 Agrega README
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+```
+
+`git diff --stat` resume qué archivos cambiaron sin integrarlos; con `git diff main origin/main` ves las líneas. Tu rama no se movió. **Error típico:** hacer `git pull` para "mirar": integra sin que hayas visto nada. Y si `git log main..origin/main` sale vacío, falta el `fetch` o tu pareja no subió.
+
+### Ejercicios graduados: PR de una sola idea
+
+```bash
+git switch main
+git pull
+git switch -c mejora/maximo
+```
+
+Agregá en `notas.py`, antes de `main()`:
+
+```python
+def maximo(notas):
+    return max(notas)
+```
+
+```bash
+git commit -am "Agrega maximo(notas)"
+git push -u origin mejora/maximo
+gh pr create --title "Agrega la función maximo(notas)" --body-file descripcion.md
+```
+
+```text
+ * [new branch]      mejora/maximo -> mejora/maximo
+branch 'mejora/maximo' set up to track 'origin/mejora/maximo'.
+```
+
+`gh` imprime la URL del PR (`.../pull/1`). Si tu pareja comenta que `max([])` falla, respondés con un commit en la misma rama:
+
+```bash
+git commit -am "maximo tolera lista vacia"
+git push
+```
+
+El PR se actualiza solo. Con la aprobación, **Merge pull request** (o `gh pr merge 1 --merge --delete-branch`) y después `git switch main` y `git pull`. La parte de GitHub (PR, comentarios, merge) no se pudo probar acá; se probó la parte de Git con un remoto local, y en ese caso `git push` imprime solo el `* [new branch]`, sin el cartel `remote: Create a pull request`. **Error típico:** abrir otro PR para aplicar el cambio pedido, en vez de un commit nuevo en la misma rama.
+
+### Ejercicios graduados: Revisión útil
+
+Un comentario inútil: `está bien`. Uno útil, en la línea de `maximo`:
+
+````markdown
+¿Qué pasa si `notas` viene vacía? `max([])` lanza `ValueError`. ¿Y si usamos un valor por defecto?
+
+```suggestion
+    return max(notas, default=0)
+```
+````
+
+El bloque `suggestion` aparece en GitHub con un botón **Commit suggestion** para que el autor lo aplique con un clic. El autor responde, aplica y, después de un `git pull` en su compu, el cambio queda en la rama. Un buen comentario señala un caso concreto, propone una alternativa y es amable; si algo está bien, decilo también. **Error típico:** criticar a la persona ("esto está mal") en vez del código, o comentar sin proponer nada.
+
+### Ejercicios graduados: Conflicto en solitario
+
+```bash
+git switch -c prueba-conflicto
+sed -i 's|return suma / len(notas)|return suma / max(len(notas), 1)|' notas.py
+git commit -am "Evita dividir por cero"
+git switch main
+sed -i 's|return suma / len(notas)|return round(suma / len(notas), 1)|' notas.py
+git commit -am "Redondea a un decimal"
+git merge prueba-conflicto
+vim notas.py
+```
+
+En Vim: `/<<<<<<<` y Enter; con `dd` borrá las líneas de marcadores y la versión que sobra; dejá `    return round(suma / max(len(notas), 1), 1)`; `:wq`. Después:
+
+```bash
+grep -n "<<<<<<<" notas.py
+git add notas.py
+git commit -m "Merge branch 'prueba-conflicto'"
+git log --oneline --graph
+```
+
+```text
+*   49b6c94 Merge branch 'prueba-conflicto'
+|\
+| * b03b975 Evita dividir por cero
+* | d3ca630 Redondea a un decimal
+|/
+* a860ddd Programa inicial
+```
+
+El `grep` no debe imprimir nada. El rombo del gráfico es el merge: dos caminos que vuelven a juntarse. **Error típico:** salir de Vim con `:q!` y creer que resolviste algo (no se guardó nada), o dejar `=======` en el archivo.
+
+### Ejercicios graduados: Conflicto con tres personas
+
+```bash
+git switch -c rama-a main
+git switch -c rama-b main
+git switch -c rama-c main
+```
+
+Cada rama cambia la línea del `return` de `promedio()` y la lista `notas` de `main()` (por ejemplo `round(suma / len(notas), 1)` con `[7, 8, 9]` en la A, `suma / max(len(notas), 1)` con `[5, 6]` en la B). Cada una la subís con `git push -u origin rama-x` y abrís un PR. Se mergea el PR de `rama-a` (no conflictúa, entra primero). Ahora la B:
+
+```bash
+git switch rama-b
+git fetch
+git merge origin/main
+```
+
+```text
+Auto-merging notas.py
+CONFLICT (content): Merge conflict in notas.py
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Como las dos líneas están cerca, Git las junta en un único bloque de conflicto: resolvé ese bloque combinando (`return round(suma / max(len(notas), 1), 1)` y la lista que corresponda), y después:
+
+```bash
+grep -rn "<<<<<<<" . --exclude-dir=.git
+python notas.py
+git add notas.py
+git commit -m "Resuelve conflicto con main"
+git push
+```
+
+```text
+Promedio: 5.5
+```
+
+El PR de B queda mergeable; se mergea. Se repite lo mismo con `rama-c`: `git fetch`, `git merge origin/main`, resolver, `git add`, `git commit`, `git push`, mergear. Resultado final:
+
+```bash
+git switch main
+git pull
+python notas.py
+```
+
+```text
+Promedio: 9.0
+```
+
+En la descripción de cada PR anotá qué decisión tomaste al resolver. Se probó con ramas y merges en un remoto local; el botón de merge de GitHub no. **Error típico:** querer mergear B y C a la vez: C solo se actualiza después de que B ya entró, por eso hay que traer `origin/main` de nuevo.
+
+### Ejercicios graduados: Simulacro de incidente
+
+```bash
+git init
+echo "print('hola')" > app.py
+echo "API_KEY=clave-de-mentira" > .env
+git add .
+git commit -m "Primer commit (con .env por error)"
+printf '.env\n.env.*\n!.env.example\n' > .gitignore
+git rm --cached .env
+printf 'API_KEY=\n' > .env.example
+git add .gitignore .env.example
+git commit -m "Saca .env del repo y agrega .env.example"
+git ls-files
+git check-ignore -v .env
+```
+
+```text
+rm '.env'
+.env.example
+.gitignore
+app.py
+.gitignore:1:.env	.env
+```
+
+`git rm --cached` saca el archivo del índice pero lo deja en tu disco. `.env` ya no figura en `git ls-files`, y el `.gitignore` lo cubre. Pero `git log --oneline -- .env` sigue mostrando el primer commit: **el secreto está en el historial**. Por eso en un caso real el paso que de verdad te protege es **rotar la clave** en el sitio que la emitió, porque se asume que alguien ya la copió. **Error típico:** agregar `.env` al `.gitignore` y creer que alcanza, cuando el archivo ya estaba trackeado.
+
+## 11. Para seguir aprendiendo
 
 Consultadas para verificar los comandos de este cuadernillo. El texto es propio; ahí encontrás el detalle completo.
 
@@ -1033,4 +1444,3 @@ Consultadas para verificar los comandos de este cuadernillo. El texto es propio;
 - Software Carpentry, "Control de versiones con Git" (es), lecciones "Repositorios remotos en GitHub" y "Conflictos": <https://swcarpentry.github.io/git-novice-es/>
 - Git Credential Manager (repositorio oficial): <https://github.com/git-ecosystem/git-credential-manager>
 
-> **Nota para quien enseña:** los comandos de `gh auth login` y de generación de claves SSH ed25519 se contrastaron con la documentación oficial vigente al preparar el cuadernillo. Si alguna URL cambia, buscá el título en el sitio oficial correspondiente. Los textos de salida de ejemplo (hashes, tiempos) son ilustrativos y en tu pantalla van a variar.

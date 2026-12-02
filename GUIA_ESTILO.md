@@ -21,9 +21,21 @@ Reglas de redacción:
   5. Paso a paso guiado: cada comando en bloque de código, con la salida esperada y qué significa.
   6. Recuadros "Ojo" (errores frecuentes con el mensaje de error textual y cómo se arregla) y "Tip de terminal" / "Tip de Vim" cuando corresponda.
   7. Ejercicios graduados: básicos, intermedios y un desafío, con criterio de "terminaste cuando...". Sin soluciones completas; poné pistas.
-  8. Chuleta final de comandos (tabla de una página).
+  8. Referencia rápida de comandos (tabla de una página).
   9. Para seguir aprendiendo: referencias externas reales y verificadas (título y URL).
 - Comandos exactos y probados mentalmente; versiones actuales (Python 3.12+, uv actual, git 2.40+, rama main).
 - Markdown estándar compatible con pandoc. Recuadros con blockquote: "> **Ojo:** ...".
 - Extensión orientativa: 8 a 15 páginas por cuadernillo.
 - Usar material de internet como referencia y citarlo al final, pero escribir texto propio (no copiar párrafos).
+
+## Ejercicios intercalados y soluciones
+
+- Dentro del texto, después de cada concepto o paso importante, va un ejercicio corto con este formato exacto (el PDF lo convierte en un recuadro verde azulado con un lápiz):
+  `> **Ejercicio N.M · Título corto.** Consigna...` (N = número del cuadernillo, M = correlativo).
+- Cada ejercicio intercalado dice qué hacer, con qué archivo o comando, y cuándo terminaste ("Terminaste cuando...").
+- Al final del cuadernillo va la sección `## Soluciones` con una `### Ejercicio N.M` por cada ejercicio intercalado y también por cada ejercicio de la sección de ejercicios graduados. Cada solución muestra los comandos, la salida esperada y el porqué, y menciona los errores típicos.
+- Antes de escribir una solución con comandos, probala en un directorio temporal (`/tmp/...`) con git y uv reales.
+
+## Recuadros de la guía docente
+
+`> **Énfasis:**`, `> **Situación:**`, `> **Inseguridad:**`, `> **Respuesta sugerida:**` (o `> **Decí:**`), `> **Tiempo:**`, `> **Checklist:**`.

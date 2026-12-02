@@ -4,6 +4,14 @@ local figuras = os.getenv("FIGURAS_DIR") or "latex/figuras"
 local primer_h1_visto = false
 
 local CALLOUTS = {
+  { "^Ejercicio", "cexer", "\\faPencil*" },
+  { "^Situación", "chint", "\\faBolt" },
+  { "^Inseguridad", "cidea", "\\faHeart" },
+  { "^Respuesta sugerida", "ctip", "\\faComments" },
+  { "^Decí", "ctip", "\\faComments" },
+  { "^Énfasis", "cteach", "\\faStar" },
+  { "^Tiempo", "cnote", "\\faClock" },
+  { "^Checklist", "cterm", "\\faTasks" },
   { "^Ojo", "cwarn", "\\faExclamationTriangle" },
   { "^Cuidado", "cwarn", "\\faExclamationTriangle" },
   { "^Si ya subiste", "cwarn", "\\faExclamationTriangle" },

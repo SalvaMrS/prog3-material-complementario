@@ -1,0 +1,1297 @@
+---
+title: "Guía docente: el apunte del profesor"
+subtitle: "Cómo dar el taller: plan, énfasis, situaciones e inseguridades"
+---
+
+# Guía docente
+
+Este es el apunte que me hubiera gustado tener la primera vez que di un taller de herramientas: no qué enseñar (eso está en los cinco cuadernillos), sino **cómo** darlo. Qué tipear, qué decir en voz alta, dónde conviene equivocarse a propósito, qué hacer cuando la compu del laboratorio se reinicia y se lleva todo, y qué contestarle a alguien que te dice bajito "yo no soy de sistemas".
+
+Está escrito para quien da el taller (docente, JTP o ayudante) y para quien lo herede. Si sos ayudante y es tu primera vez: tranqui, nadie nace sabiendo coordinar quince terminales a la vez.
+
+## 1. Cómo usar esta guía y principios del taller
+
+### 1.1. Cómo está organizada
+
+Secciones 2 y 3: checklists previas. Secciones 4 a 7: un capítulo por encuentro (plan minuto a minuto con los ejercicios de cada momento, guion de live coding, énfasis, errores típicos, señales de alarma, cierre y ajustes de tiempo). Sección 8: manual de situaciones, para buscar cuando algo se tuerce. Sección 9: inseguridades de los estudiantes. Secciones 10 a 13: errores del docente, evaluación formativa, IA y registro docente. Sección 14: anexos.
+
+Recuadros: **Énfasis** (lo que no puede faltar), **Tiempo** (reloj y dónde recortar), **Decí** (frases para el aula), **Checklist** (para tildar), **Situación** (algo que pasa y cómo resolverlo), **Inseguridad** (lo que dice o piensa un estudiante) y **Respuesta sugerida** (qué contestar).
+
+Los ejercicios se citan como en los cuadernillos: **1.3** es el ejercicio intercalado 3 del cuadernillo 01 (tiene solución al final del cuadernillo); "graduado 5" es el ejercicio 5 de la sección de ejercicios graduados.
+
+### 1.2. El contexto en dos líneas
+
+Unos 15 estudiantes de 3.er cuatrimestre de la TUIA (FCEIA, UNR), en las clases de consulta de Programación 3. Programan en Python, vieron la terminal y Git en primer año y casi no los usan. **No hay servidor**: cada uno trabaja en su compu (Windows, Linux o macOS) o en una del laboratorio. Cuatro encuentros de 90 minutos en las semanas 2, 4, 6 y 8, ninguno en semana de parcial, con consultas aplicadas en el medio.
+
+| Sem. | Encuentro | Problema de arranque | Cuadernillo |
+|---|---|---|---|
+| 2 | 1 | "En mi máquina anda" | 01 + 00 |
+| 4 | 2 | "Rompí algo que andaba y no sé volver" | 02 + 00 |
+| 6 | 3 | "Los dos tocamos el mismo archivo" | 03 + 00 |
+| 8 | 4 | "Me pasaron un proyecto y no corre" | 04 + 00 |
+
+El cuadernillo 00 ("Terminal y Vim de supervivencia") no tiene encuentro propio: se abre cuando hace falta.
+
+### 1.3. Principios del taller
+
+Son cinco. Si en algún momento dudás qué hacer, volvé acá.
+
+1. **Problema real primero.** Cada encuentro arranca con una situación de la cursada ("en mi máquina anda"), no con una herramienta ("hoy vemos `git log`"). La herramienta aparece como respuesta a algo que ya duele. Si no podés contestar "¿para qué me sirve esto en el TP?", todavía no es momento de mostrarlo.
+2. **El estudiante tipea.** Live coding *participativo*: vos programás en vivo, narrás lo que pensás y la clase dicta o propone el paso siguiente, y cada uno lo escribe en su propia máquina. Nada de copiar y pegar desde el PDF durante el live coding. El conocimiento que buscamos está en los dedos tanto como en la cabeza.
+3. **El error es material.** Los errores (los tuyos y los de ellos) no se esconden: se leen en voz alta, se formula una hipótesis y se prueba. Te vas a equivocar a propósito en lugares planificados y sin querer en otros. Los dos sirven.
+4. **Igualdad de inteligencias.** Tomamos de Rancière el supuesto de que quien no sabe Git no es incapaz: le faltó la ocasión de enfrentarse a un problema que lo necesitara. No hay "los que saben" y "los que no". Hay quien ya tuvo la ocasión y quien todavía no. Esto cambia cómo se responde una pregunta, cómo se arman las parejas y cómo se mira una bitácora. La tensión existe (el taller tiene calendario, consignas y rúbrica), pero se reconoce en lugar de ocultarse.
+5. **Hacer visible el conocimiento tácito.** Moverse con soltura en la terminal es un saber de oficio: no se aprende en una exposición previa sino en prácticas guiadas. Por eso la terminal y Vim se enseñan *al pasar*, cuando aparecen, y por eso proyectamos **las teclas que apretás**: `Esc`, `:wq` o `Ctrl+R` dejan de ser gestos invisibles del experto.
+
+> **Énfasis:** la estructura de cada encuentro es siempre la misma: 30 minutos de problema y live coding, 40 de trabajo en parejas con un problema análogo y 20 de cierre reflexivo. Si un día tenés que recortar, recortá contenido del live coding, nunca el trabajo en parejas ni el cierre.
+
+### 1.4. Las señales y los rituales
+
+- **Tarjetas verde y roja** (o dos post-it de colores pegados en la tapa de la notebook): verde, "terminé / voy bien"; roja, "necesito ayuda". Se usan durante el live coding y la práctica. Te dejan ver de un vistazo cómo va el grupo sin preguntar "¿se entiende?" (pregunta que nadie contesta con sinceridad).
+- **Ticket de salida**: al final, cada uno escribe una cosa aprendida y una cosa confusa (en papel, en un formulario o en la bitácora).
+- **Bitácora**: archivo `bitacora.md` en el repositorio del estudiante, que se completa al cierre de cada encuentro y se entrega como commit. No se usa para vigilar ni para calificar.
+
+## 2. Antes del cuatrimestre
+
+Lo que sigue lleva unas cuatro a seis horas repartidas en dos o tres semanas. Hacelo con tiempo: lo que no se resuelve antes, se resuelve en clase con quince personas mirando.
+
+> **Checklist:** cátedra y material
+>
+> - [ ] Calendario: encuentros en semanas 2, 4, 6 y 8, **ninguno en semana de parcial**; el Encuentro 1 en horario de clase si se puede.
+> - [ ] Acuerdo sobre el ejercicio de Git dentro de un TP (historial de commits como instrumento, con peso bajo).
+> - [ ] Un TP real para el Encuentro 4 (con permiso, anonimizado) o el repositorio de práctica `tp-biblioteca`.
+> - [ ] Un ayudante por encuentro como mínimo; difusión por aula virtual, foro y grupo.
+> - [ ] Decisión explícita sobre GitHub (servicio comercial) y qué datos de estudiantes quedan ahí.
+> - [ ] PDF de los cuadernillos publicados; encuesta diagnóstica (Anexo C de la propuesta) en un formulario con QR; plantilla `bitacora.md`; rúbrica publicada desde el primer encuentro; tarjetas verdes y rojas.
+> - [ ] Línea de base: desde la semana 1, registrar cuánto tiempo de consulta se va en problemas de entorno.
+
+> **Checklist:** laboratorio y proyección
+>
+> - [ ] Laboratorio reservado con proyector. En cada máquina: `git --version` (2.40+), `python --version` o `py --version` (3.12+), `uv --version`.
+> - [ ] Sin `uv` ni admin: probar el instalador de usuario (no pide admin).
+> - [ ] ¿Las máquinas se restauran al reiniciar? Si es así, avisarlo desde el día 1.
+> - [ ] ¿Hay proxy o firewall para `github.com`, `pypi.org` o `astral.sh`? Probar `uv add rich` y un `git clone`.
+> - [ ] `git commit` sin `-m` en el laboratorio: ¿abre Vim, nano o Notepad?
+> - [ ] Wi-Fi de invitado y alargues: quince notebooks con 40 % de batería es un clásico.
+> - [ ] Herramienta de teclas instalada y sabés pausarla (anexo 14.2); probado todo **con el proyector real**, desde la última fila.
+
+> **Checklist:** estudiantes y repositorios (tarea de la semana 1)
+>
+> - [ ] Cuenta de GitHub con un mail que lean y **verificación en dos pasos activada con tiempo**, con los códigos de recuperación guardados. Si se activa el día del Encuentro 3, se pierde media clase.
+> - [ ] Usuario enviado por formulario (para armar parejas e invitar colaboradores). Opcional: `gh` instalado.
+> - [ ] `tp-biblioteca` (o el TP real) publicado con sus problemas intactos y probado desde cero en Windows y Linux.
+> - [ ] Scripts de escenarios del anexo 14.3 probados en tu máquina.
+
+## 3. Antes de cada clase: checklist de 10 minutos
+
+Llegá diez minutos antes. Parece mucho; es lo que separa una clase que arranca a horario de una que arranca con "esperen que no anda el proyector".
+
+> **Checklist:** los 10 minutos previos
+>
+> 1. [ ] Proyector encendido, resolución probada, terminal a 20 pt o más, tema claro.
+> 2. [ ] Herramienta de teclas abierta y visible abajo a un costado. Pausada si vas a escribir una contraseña.
+> 3. [ ] Notificaciones silenciadas (mail, chat, actualizaciones del sistema). Nadie necesita ver tu WhatsApp proyectado.
+> 4. [ ] Una carpeta limpia para la demo (`~/demo-encuentroN`), sin restos de la vez anterior.
+> 5. [ ] Escenarios preparados si el encuentro los usa (conflicto, bug escondido, remoto local): ver anexo 14.3.
+> 6. [ ] Conexión a internet probada: `git ls-remote https://github.com/git/git HEAD` y `uv pip install --dry-run rich` (o simplemente abrir pypi.org).
+> 7. [ ] Pizarrón con el problema de arranque y la hora de cada momento; tarjetas repartidas; este apunte abierto en otra pantalla.
+
+> **Tiempo:** si la clase empieza a las 14:00, a las 14:00 se empieza, aunque falte gente. Quien llega tarde se suma con el cuadernillo y con su pareja. Esperar "a que lleguen todos" castiga a los puntuales y corre el cierre, que es lo primero que se pierde.
+
+## 4. Encuentro 1: "En mi máquina anda"
+
+Semana 2. Cuadernillo 01 (y el 00 cuando aparezca Vim). Si se acordó con la cátedra, en horario de clase.
+
+### 4.1. Objetivo
+
+Que cada estudiante salga con un proyecto pequeño que tiene **entorno reproducible** (con `uv`, o con `venv` y `requirements.txt`), un `.gitignore` que deja afuera el entorno y **al menos tres commits** con mensajes que dicen qué cambió. Y que pueda borrar el entorno y reconstruirlo con un solo comando.
+
+Producto de la consigna: encuesta diagnóstica completa y el proyecto, armado en pareja (uno dicta, otro escribe, y se invierten los roles).
+
+### 4.2. Plan minuto a minuto
+
+| Min. | Momento | Qué pasa | Ejercicios |
+|---|---|---|---|
+| 0-5 | Apertura | Acuerdos, tarjetas verde y roja, ventana de teclas | -- |
+| 5-12 | Problema | Escena "en mi máquina anda": "¿qué no viajó?" | -- |
+| 12-20 | Diagnóstico | Encuesta diagnóstica por QR, individual | -- |
+| 20-30 | Live coding 1 | `ModuleNotFoundError` a propósito; `venv` en 3 minutos | 1.3 en voz alta, antes y después de activar |
+| 30-42 | Live coding 2 | `uv init`, `uv add rich`, `uv run`; `.gitignore`; `init`, `add`, `commit` | 1.2 a mano alzada antes de abrir el `.gitignore`; 1.6 como predicción antes del `git status` |
+| 42-47 | Vim al pasar | `git commit` sin `-m`: `i`, `Esc`, `:wq`, `:q!` | 1.7 todos a la vez, en su máquina |
+| 47-75 | Parejas | Uno dicta, otro escribe; rotan cada 10 minutos | 1.5, después graduados 3 y 5, después el desafío |
+| 75-82 | Prueba de fuego | Borrar `.venv` y reconstruir frente a otra pareja | 1.8 |
+| 82-90 | Cierre | Ronda, bitácora (primer commit), ticket | -- |
+
+Para casa: 1.1 y 1.4, graduados 1, 2, 4 y 6, y 0.4 y 0.5 del cuadernillo 00 para quien salió de Vim "de casualidad".
+
+> **Tiempo:** este encuentro tiene la encuesta, que el resto no tiene. Por eso el live coding se comprime a unos 25 minutos. Si la instalación de `uv` fue tarea de la semana 1, ganás 10 minutos. Si no lo fue, asumí que vas a perder esos 10 minutos instalando.
+
+### 4.3. Guion de live coding
+
+Lo que sigue es un guion, no un libreto: adaptalo a tu forma de hablar. Las líneas **Decí** son sugerencias; los bloques de código son lo que tipeás.
+
+**Paso 1. El síntoma (min 20).** Abrí una carpeta vacía con un `main.py` que importa `requests`.
+
+```bash
+mkdir ~/demo-encuentro1 && cd ~/demo-encuentro1
+printf 'import requests\nprint(requests.__version__)\n' > main.py
+python main.py
+```
+
+> **Decí:** "Esto es lo que le pasó a la compañera del mensaje. Leamos el error juntos, de abajo para arriba. ¿Qué dice la última línea? ¿Qué módulo falta? ¿Por qué en mi compu sí estaba?"
+
+Aquí está la **primera equivocación a propósito**: el error aparece y lo leés en voz alta, sin apuro. Preguntá a la clase qué haría. Alguien va a decir `pip install requests`. No lo hagas todavía.
+
+> **Decí:** "Podríamos hacer `pip install requests` y listo. Funciona. ¿Pero dónde queda instalado? ¿Y cómo se entera la compañera de que hacía falta? Ese es el problema de verdad."
+
+**Paso 2. El camino clásico, rápido (min 23).** Mostrá el `venv` en tres minutos, no más: es el camino que van a encontrar en internet y en proyectos viejos.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install requests
+python main.py
+pip freeze > requirements.txt
+```
+
+Si alguien tiene Windows y PowerShell le bloquea el script, **no lo resuelvas para todos en ese momento**: anotalo en el pizarrón y decí que en dos minutos aparece una forma que no necesita activar nada. (La solución está en la sección 8.)
+
+**Paso 3. El camino con `uv` (min 30).** Cambiá de carpeta y que la clase dicte.
+
+```bash
+cd ~ && uv init --no-package saludador && cd saludador
+ls -a
+uv add rich
+cat pyproject.toml
+uv run main.py
+```
+
+> **Decí:** "No activé nada. `uv run` se encarga. Y miren `pyproject.toml`: `rich` quedó anotado solo. Con `pip` me tenía que acordar yo; con `uv`, el que se acuerda es la herramienta."
+
+Pedí a la clase que, antes de ejecutar `cat pyproject.toml`, **predigan** qué van a ver. La predicción es el anticipo de la bitácora.
+
+**Paso 4. Qué se versiona (min 35).** Hacé `git status` *antes* de mirar el `.gitignore`.
+
+```bash
+git status
+cat .gitignore
+```
+
+> **Decí:** "¿Por qué no aparece `.venv` en la lista? Porque `uv init` ya escribió un `.gitignore`. Hagamos el experimento contrario: ¿qué pasaría si no estuviera?"
+
+**Segunda equivocación a propósito** (opcional, muy efectiva): en la carpeta del `venv` del paso 2, que no tiene `.gitignore`, hacé `git init` y `git status`. Aparece `.venv/` y, si hacés `git add .`, miles de archivos. Mostralo con `git status | wc -l`, reíte un poco y deshacelo con `git rm -r --cached .venv` o borrando el `.git` de esa carpeta de prueba.
+
+**Paso 5. Primer commit (min 38).**
+
+```bash
+git add .
+git status
+git commit -m "Crea proyecto saludador con rich"
+git log --oneline
+```
+
+**Paso 6. Vim al pasar (min 42).** Hacé un cambio en `main.py` y commiteá **sin** `-m`.
+
+```bash
+git commit -am
+```
+
+Ups, eso da error (`-m` pide argumento). **Tercera equivocación, esta vez real o planificada**: leé el error en voz alta y corregí.
+
+```bash
+git commit -a
+```
+
+Se abre Vim. Dejá que la clase vea la pantalla un segundo, en silencio.
+
+> **Decí:** "Esto le pasa a todo el mundo la primera vez. No está colgado: es un editor que tiene modos. Ahora estoy en modo normal: las teclas son órdenes, no letras. Miren la ventana de teclas: aprieto `i` y paso a modo inserción. Escribo el mensaje. `Esc` para volver al modo normal. `:wq` es *write* y *quit*."
+
+Después mostrá la salida de emergencia: otro cambio, `git commit -a`, `Esc`, `:q!`, y leé el mensaje `Aborting commit due to empty commit message.`
+
+> **Decí:** "`:q!` es la puerta de emergencia: salgo sin guardar. Si en algún momento no saben dónde están, `Esc` varias veces y `:q!`. No se rompe nada."
+
+Mencioná que se puede cambiar el editor (`git config --global core.editor "nano"`) y que está en el cuadernillo 01, sección 5.5. No lo cambies vos: que sea una decisión de cada uno.
+
+**Paso 7. La prueba de fuego (min 45).**
+
+```bash
+rm -rf .venv          # PowerShell: Remove-Item -Recurse -Force .venv
+uv sync
+uv run main.py
+```
+
+### 4.4. Qué enfatizar
+
+> **Énfasis:** lo que no puede faltar en este encuentro.
+>
+> - El entorno **no** se versiona; lo que se versiona es la **receta** para reconstruirlo (`pyproject.toml` y `uv.lock`, o `requirements.txt`). Si se van con una sola idea, que sea esta.
+> - `git status` es la brújula. Antes y después de cada `add` y cada `commit`, `git status`. Pedí que lo digan en voz alta como un tic: "status".
+> - En Vim, `Esc` y `:q!` sacan de cualquier lado. Que lo hayan hecho **con sus dedos** una vez, aunque sea.
+> - Un commit es una foto del proyecto con una nota al pie. Desde hoy, el TP tiene historia.
+
+### 4.5. Preguntas para la clase
+
+- "¿Qué cosas tiene instaladas tu compu que la de tu compañera no tiene?" (abre el problema)
+- "Si borro `.venv`, ¿qué pierdo y qué no?" (antes del paso 7)
+- "¿Qué diferencia hay entre `git add` y `git commit`?" (después del paso 5; aparece en la encuesta)
+
+### 4.6. Errores típicos que vas a ver en los ejercicios
+
+Salen de las soluciones del cuadernillo 01. Anticiparlos te deja preguntar en lugar de corregir.
+
+| Ej. | Error típico | Qué preguntar |
+|---|---|---|
+| 1.2 | Ignorar `uv.lock` "porque es generado" | "¿Qué fija `uv.lock` que `pyproject.toml` no fija?" |
+| 1.3 | Crear el entorno y olvidarse de activarlo; luego `ModuleNotFoundError` | "¿Qué Python estás usando? ¿Ves el `(.venv)`?" |
+| 1.5 | Agregar `.env` al `.gitignore` después del commit y creer que alcanza | "¿Qué muestra `git log -- .env`?" |
+| 1.6 | Confundir ` M` (sin preparar) con `M ` (en staging) en `--short` | "¿Qué significa cada columna?" |
+| 1.7 | `:wq` escrito en modo inserción (queda en el texto); `:q` sin `!` da `E37` | "¿En qué modo estás? Mirá la última línea" |
+| 1.8 | Correr `rm -rf .venv` desde otra carpeta | "`pwd` primero: ¿dónde estás parado?" |
+| Grad. 3 | `git add .` sin mirar `status` y meter algo de más | "¿Qué va a entrar en el commit?" |
+| Desafío | Copiar el `.venv` a la otra máquina, o commitear `pyproject.toml` sin `uv.lock` | "¿Qué viajó y qué no?" |
+
+### 4.7. Señales de que no entendieron y cómo reaccionar
+
+| Señal | Qué está pasando | Qué hacer |
+|---|---|---|
+| Varias tarjetas rojas en el paso 3 | `uv` no está instalado o no está en el `PATH` | Pausa de 3 minutos; el ayudante recorre; quien no puede, trabaja en la máquina de la pareja |
+| `git status` muestra cientos de archivos | Commitearon o van a commitear `.venv` | Volver al pizarrón 2 minutos: qué se versiona y qué no |
+| "Me dice que no encuentra `rich`" con `python main.py` | Corren el Python del sistema y no el del entorno | Preguntar: "¿qué Python estás usando?"; mostrar `uv run` o activar |
+| Silencio total después de Vim | Susto, no comprensión | Pedir que todos hagan un commit con Vim *ahora*, en sus máquinas, antes de seguir |
+
+### 4.8. Cierre y ticket de salida
+
+1. **Ronda de 3 minutos**: dos o tres parejas cuentan qué les falló y cómo se dieron cuenta. Priorizá a quien tuvo un error, no a quien le salió todo.
+2. **Bitácora (5 minutos)**: cada uno crea `bitacora.md` con la plantilla, completa la primera entrada y la commitea. Es el primer commit "de verdad" del taller.
+3. **Ticket de salida**: en un papelito o formulario, "una cosa que aprendí hoy" y "una cosa que todavía me confunde".
+4. **Tarea**: versionar el TP en curso con tres commits antes del próximo encuentro (30 a 45 minutos, no más). No es condición para venir.
+
+### 4.9. Si sobra o falta tiempo
+
+**Si sobran 10 minutos:** la pregunta para pensar del cuadernillo (borrar `uv.lock` y ver qué cambia). O mostrar `uv python pin 3.12` y qué hace `.python-version`.
+
+**Si faltan 15 minutos:** saltear el camino clásico del paso 2 (queda en el cuadernillo y en el graduado 1). Nunca saltear el `.gitignore` ni la prueba de fuego.
+
+**Si falta media clase** (se cortó la luz, hubo un acto): live coding solo con `uv` y un commit; el desafío pasa a la consulta aplicada de la semana 3.
+
+## 5. Encuentro 2: "Rompí algo que andaba y no sé volver"
+
+Semana 4. Cuadernillo 02.
+
+### 5.1. Objetivo
+
+Que cada estudiante pueda **mirar la historia** de su proyecto (`log`, `diff`, `show`), **recuperar** una versión que andaba (`restore` o `revert`) y **experimentar en una rama** que solo se integra (`merge`) si funciona. De paso, que empiece a escribir mensajes de commit pensados para otro lector.
+
+Producto: un repositorio con al menos cuatro commits de mensaje claro, una versión recuperada y una rama integrada. Antes de volver atrás, anotar en la bitácora qué versión se quiere recuperar y por qué.
+
+### 5.2. Plan minuto a minuto
+
+| Min. | Momento | Qué pasa | Ejercicios |
+|---|---|---|---|
+| 0-3 | Apertura | La confusión más repetida en los tickets del E1 | -- |
+| 3-8 | Problema | "Ayer andaba, hoy no, y toqué tres archivos" | -- |
+| 8-12 | Modelo mental | Tres lugares (trabajo, staging, repositorio) y HEAD | -- |
+| 12-20 | Live coding 1 | `status`, `log --oneline`, `diff`, `diff --staged`, `show` | 2.2 y 2.3 como predicciones en voz alta |
+| 20-27 | Live coding 2 | Commit que rompe; `revert`; `restore` | 2.4 completado entre todos en el pizarrón |
+| 27-32 | Live coding 3 | Rama `experimento`, `switch`, `merge` | 2.6 como pregunta: "¿qué rama trae a cuál?" |
+| 32-70 | Parejas | Sección 7, "Para romper y arreglar" (7.1 a 7.6) | 2.8 antes del graduado 4; después graduados 4, 5 y 7 |
+| 70-75 | Puesta en común | Una pareja proyecta su `log --graph --all` | -- |
+| 75-90 | Cierre | Tabla de las tres formas de volver atrás; bitácora; ticket | 2.1 resuelto entre todos |
+
+Para casa: 2.5 (los tres resets) y 2.7 (stash), graduados 1 a 3 y 6. Para adelantados: graduados 8 (`bisect`) y 9 (`reflog`).
+
+> **Tiempo:** la sección 7 del cuadernillo lleva unos 25 minutos en parejas. Si a los 20 minutos más de la mitad no pasó del 7.3, interrumpí 3 minutos y hacé el 7.3 en vivo.
+
+### 5.3. Guion de live coding
+
+**Paso 1. Historia de juguete (min 12).** Usá el escenario de la sección 5 del cuadernillo (`practica_git` con `apuntes.txt`). Que dicten.
+
+```bash
+mkdir ~/demo-encuentro2 && cd ~/demo-encuentro2 && git init
+echo "Apuntes del TP" > apuntes.txt
+git add apuntes.txt && git commit -m "Agrega apuntes iniciales"
+echo "Parcial el 12 de mayo" >> apuntes.txt
+git commit -am "Anota fecha del parcial"
+git log --oneline
+```
+
+**Primera equivocación a propósito**: el clásico `>` en lugar de `>>`.
+
+```bash
+echo "Repasar recursión" > apuntes.txt
+cat apuntes.txt
+```
+
+> **Decí:** "Esperen. ¿Dónde está la fecha del parcial? Usé un solo `>` y pisé el archivo entero. Si esto fuera mi TP, sin Git estaría en problemas. ¿Qué me dice Git?"
+
+```bash
+git status
+git diff
+git restore apuntes.txt
+cat apuntes.txt
+```
+
+> **Decí:** "`git diff` me muestra qué cambió respecto del último commit. Las líneas con `-` se fueron, las con `+` llegaron. Y `restore` me devuelve el archivo como estaba en el último commit. **Ojo**: lo que descarto con `restore` no vuelve. Es la única goma de borrar de Git que no tiene papelera."
+
+**Paso 2. Staging y las dos caras de `diff` (min 16).**
+
+```bash
+echo "Repasar recursión" >> apuntes.txt
+git diff
+git add apuntes.txt
+git diff
+git diff --staged
+```
+
+Hacé que **predigan** qué muestra el segundo `git diff` (vacío). La sorpresa enseña más que la explicación.
+
+**Paso 3. El commit que rompe (min 20).** Pasá al escenario `tp_notas` de la sección 7 del cuadernillo, o tené preparado uno con el script del anexo 14.3. Lo importante: un commit con mensaje inocente que rompe `promedio`.
+
+```bash
+git log --oneline
+python notas.py            # falla
+git log --oneline -- notas.py
+git show <hash-sospechoso>
+git revert <hash-sospechoso>
+python notas.py            # anda
+git log --oneline
+```
+
+> **Decí:** "No leo todo el código: leo la historia. ¿Qué commits tocaron `notas.py`? ¿Cuál cambió la línea que falla? `git show` me muestra ese commit. Y `revert` no borra nada: agrega un commit nuevo que hace lo contrario. La historia queda honesta."
+
+Pedí la hipótesis antes de cada `show`: "¿cuál creen que fue?". Alguien va a acertar y alguien no. Las dos cosas están bien.
+
+**Paso 4. Ramas (min 27).**
+
+```bash
+git switch -c experimento
+# cambio en notas.py
+git commit -am "Prueba promedio ponderado"
+git switch main
+cat notas.py               # el cambio no está
+git switch experimento
+cat notas.py               # está
+git switch main
+git merge experimento
+git log --oneline --graph --all
+```
+
+> **Decí:** "Una rama es una línea de tiempo paralela. En `experimento` puedo romper lo que quiera; `main` sigue andando. Si el experimento sale bien, lo integro con `merge`. Si sale mal, borro la rama y acá no pasó nada."
+
+**Segunda equivocación**: intentá `git switch main` con cambios sin commitear que chocan. Leé el error (`Your local changes to the following files would be overwritten by checkout`) y mostrá que hay dos salidas: commitear o `git stash`. Mencioná `stash` sin profundizar (está en la sección 5.10 del cuadernillo y en el graduado 6 y el 2.7).
+
+### 5.4. Qué enfatizar
+
+> **Énfasis:** lo que no puede faltar en este encuentro.
+>
+> - Tres formas de volver atrás, de menos a más peligrosa: `restore` (descarta cambios **sin commitear**), `revert` (deshace un commit **agregando** otro, seguro en repos compartidos), `reset` (mueve la rama, **reescribe** la historia; con respeto y nunca en algo ya subido). Dibujá la tabla en el pizarrón y dejala hasta el final.
+> - Antes de deshacer, **mirar**: `log` y `diff` primero, decisión después. La consigna pide anotar en la bitácora qué versión se quiere recuperar y por qué. Ese es el hábito que buscamos.
+> - Lo que no está commiteado, Git no lo puede salvar. "Commiteá seguido" no es una manía: es un seguro.
+> - El mensaje de commit es escritura técnica para otro lector. Título en imperativo, corto, que diga qué cambia ("Corrige promedio con lista vacía", no "arreglos").
+
+### 5.5. Preguntas para la clase
+
+- "Si `git diff` no muestra nada, ¿significa que no cambié nada?"
+- "¿Qué commit creen que rompió el programa? ¿Qué evidencia tienen?"
+- "¿Por qué `revert` y no borrar el commit?"
+
+### 5.6. Errores típicos que vas a ver en los ejercicios
+
+| Ej. | Error típico | Qué preguntar |
+|---|---|---|
+| 2.1 | Elegir `reset --hard` para algo ya subido (después hace falta `push --force`); usar `restore` para "arreglar" un mensaje | "¿Esto ya lo tiene tu compañera?" |
+| 2.2 | Olvidar el `--` en `git log -- archivo` (`ambiguous argument`) | "¿Qué separa el `--`?" |
+| 2.3 | Creer que el `add` "borró" el cambio porque `git diff` quedó vacío | "¿Dónde está ahora ese cambio?" |
+| 2.4 | `git restore README.md` a secas para sacar de staging: descarta el cambio | "Antes de `restore`, ¿qué muestra `git diff`?" |
+| 2.5 | Confundir `M ` con ` M`; usar `--hard` con cambios sin commitear | "¿Qué de esto no está en ningún commit?" |
+| 2.6 | Pensar que `git merge X` "manda" la rama actual hacia X | "¿Dónde estás parada? ¿Qué traés?" |
+| 2.7 | Confiar en que `stash` guarda también el archivo nuevo sin seguimiento | "¿`borrador.py` estaba en Git?" |
+| 2.8 | Un solo `-m` larguísimo, título de más de 50 caracteres | "¿Se lee en una línea de `log --oneline`?" |
+| Grad. 4 | Tres cambios en un único `commit -am "arreglos"`; `-am` no suma archivos nuevos | "¿Qué hace cada commit?" |
+| Grad. 7 | `reset --hard` en vez de `revert`; valor viejo por `__pycache__` | "¿Se conservaron el tercero y el cuarto?" |
+
+### 5.7. Señales de que no entendieron y cómo reaccionar
+
+| Señal | Qué está pasando | Qué hacer |
+|---|---|---|
+| "Hice `restore` y perdí todo" | Confusión entre `restore` y `restore --staged` | Mostrar las dos en vivo; con `--staged` el archivo sigue modificado |
+| Grafo sin rombo después del merge | Fue fast-forward: no hubo commits nuevos en `main` | Celebrarlo y explicar; repetir con un commit en `main` (graduado 5) |
+| Alguien en *detached HEAD* | Hizo `git switch` o `checkout` a un hash | `git switch main`; explicar HEAD como "usted está aquí" |
+| Usan `reset --hard` para todo | Lo encontraron en internet o se lo dio la IA | Volver a la tabla de las tres formas; mostrar `git reflog` como red |
+
+### 5.8. Cierre y ticket de salida
+
+1. Una pareja proyecta su `git log --oneline --graph --all` y lo narra: "acá rompimos, acá revertimos, acá probamos en una rama". Agradecé públicamente, sobre todo si hubo errores.
+2. Completen juntos la tabla de las tres formas de volver atrás (en el pizarrón, ellos dictan).
+3. Bitácora: entrada del Encuentro 2, con foco en "qué versión quise recuperar y por qué".
+4. Ticket: una cosa aprendida y una confusa.
+5. Tarea: recuperar una versión anterior del TP (o de algún archivo del TP) con `restore` o `revert`, y commitear la bitácora.
+
+### 5.9. Si sobra o falta tiempo
+
+**Si sobra:** `git bisect` en vivo con el escenario del anexo 14.3 (diez commits, uno rompe el test). Es un momento "magia" que engancha a los adelantados. O `git reflog` para rescatar un `reset --hard`.
+
+**Si falta:** recortá `stash` y el segundo merge. El orden de prioridad es: `log` y `diff`, después `revert` y `restore`, después ramas. Si se perdió el encuentro entero por paro o feriado, el Encuentro 2 se reduce al cuadernillo y a la consulta aplicada de la semana 5.
+
+## 6. Encuentro 3: "Los dos tocamos el mismo archivo"
+
+Semana 6. Cuadernillo 03. Es el encuentro que más depende de la red y de las cuentas: prepararlo bien es la mitad del trabajo.
+
+### 6.1. Objetivo
+
+Que cada estudiante **publique** un repositorio en GitHub, **traiga y lleve** cambios (`clone`, `push`, `pull`), trabaje en una **rama propia** con un **pull request** que otra persona revisa y **resuelva un conflicto** conversando con quien escribió la otra versión.
+
+Producto: repositorio compartido, un PR propio revisado y uno ajeno revisado, con al menos un conflicto resuelto. La revisión incluye al menos un comentario que explica el motivo de un cambio.
+
+### 6.2. Plan minuto a minuto
+
+| Min. | Momento | Qué pasa | Ejercicios |
+|---|---|---|---|
+| 0-3 | Apertura | ¿Todos entran a GitHub? Tarjeta roja quien no | -- |
+| 3-7 | Problema | "Te mando el TP por mail, versión final final 2" | -- |
+| 7-10 | Modelo mental | Local y remoto (el Drive compartido); `origin`, `push`, `pull` | -- |
+| 10-15 | Autenticación | `gh auth login` o token (pausar la herramienta de teclas) | -- |
+| 15-22 | Live coding 1 | Repo vacío, `remote add`, `push -u`, mirar la web | 3.1 dictado por la clase; 3.2 como pregunta tras el `-u` |
+| 22-30 | Live coding 2 | Push rechazado, `pull`; rama, PR, comentario, merge | 3.4 como predicción antes del `pull`; 3.5 y 3.6 a mano alzada antes de abrir el PR |
+| 30-70 | Parejas | Ejercicio central, sección 7: Ana y Beto | Quien teme a los conflictos hace antes 3.7 (5 min); quien termina, graduados 4 y 5 |
+| 70-78 | Puesta en común | Una pareja muestra su PR y la conversación | -- |
+| 78-90 | Cierre | Secretos (5 minutos), bitácora, ticket | 3.8 en vivo, en la pantalla del docente |
+
+Para casa: 3.3 y 3.8 (si no se hizo), graduados 1 a 3 y 8. Para adelantados: graduados 6 y 7.
+
+> **Tiempo:** la autenticación puede comerse 20 minutos si no se preparó. Por eso la cuenta y la verificación en dos pasos son tarea de la semana 1 y recordatorio en la semana 5. Si aun así hay problemas, no frenes la clase: quien no puede autenticarse trabaja en la máquina de su pareja y se autentica con el ayudante durante la práctica.
+
+### 6.3. Guion de live coding
+
+**Paso 1. Conectar lo local con lo remoto (min 15).** Creá en la web un repositorio vacío `taller-git-remoto` (sin README, para no generar historias divergentes) y usá el `notas.py` de la sección 5.3 del cuadernillo.
+
+```bash
+mkdir ~/demo-encuentro3 && cd ~/demo-encuentro3 && git init
+# crear notas.py como en la sección 5.3 del cuadernillo
+git add notas.py && git commit -m "Agrega cálculo de promedio"
+git remote add origin https://github.com/<tu-usuario>/taller-git-remoto.git
+git remote -v
+git push -u origin main
+```
+
+Recargá la página del repositorio y dejá que se vea el archivo.
+
+> **Decí:** "`origin` es solo un apodo para esa URL. `push` lleva mis commits al remoto. El `-u` le dice a Git que de ahora en más mi `main` se sigue con el `main` de allá, así la próxima vez alcanza con `git push`."
+
+**Paso 2. La equivocación del push rechazado (min 19).** Editá el README **desde la web** (o pedile a un ayudante que pushee algo). Después, sin hacer `pull`, hacé un commit local y `git push`.
+
+```text
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/...'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally.
+```
+
+> **Decí:** "Git no me deja pisar el trabajo de otro. Leamos el *hint*: el remoto tiene algo que yo no tengo. Primero lo traigo, después llevo lo mío."
+
+```bash
+git pull
+git push
+```
+
+Si el `pull` abre Vim para el mensaje del merge, **mejor todavía**: es Vim al pasar otra vez. `:wq` y listo.
+
+**Paso 3. Rama y pull request (min 22).**
+
+```bash
+git switch -c maximo
+# agregar la función maximo(notas) a notas.py
+git commit -am "Agrega función maximo"
+git push -u origin maximo
+```
+
+En la web: abrí el PR, escribí la descripción con las secciones del cuadernillo (qué cambia, por qué, cómo probarlo), y pedile a un estudiante que lo revise **desde su compu** y deje un comentario en una línea. Respondé el comentario con un commit nuevo en la rama, push, y mirá cómo el PR se actualiza solo. Mergeá.
+
+```bash
+git switch main
+git pull
+git log --oneline --graph
+```
+
+> **Decí:** "El PR no es un trámite: es una conversación sobre el código. La descripción es para alguien que no estuvo en mi cabeza cuando lo escribí."
+
+**Paso 4. Un conflicto, mostrado rápido (min 27).** No hace falta resolverlo entero en el live coding: la práctica lo hace en parejas. Mostrá solo los marcadores con el escenario del anexo 14.3 (`conflicto.sh`), que queda listo en un segundo.
+
+```bash
+bash conflicto.sh ~/demo-conflicto
+cd ~/demo-conflicto
+git status
+cat notas.py
+```
+
+> **Decí:** "Entre `<<<<<<<` y `=======` está lo mío, entre `=======` y `>>>>>>>` lo del otro. Git no sabe cuál está bien porque no es una pregunta técnica: es una pregunta de qué queremos que haga el programa. Por eso se resuelve hablando."
+
+Resolvé dejando las dos ideas (`round(suma / max(len(notas), 1), 1)`), borrá los marcadores, `git add notas.py`, `git commit`. Si querés, mostrá también `git merge --abort` como puerta de emergencia.
+
+### 6.4. Qué enfatizar
+
+> **Énfasis:** lo que no puede faltar en este encuentro.
+>
+> - `pull` antes de empezar, `push` al terminar. Y si el push es rechazado, **no** se fuerza: se trae lo del otro primero. `git push --force` no se usa en el taller.
+> - Un conflicto no es un error ni una falla de Git: es Git preguntando algo que solo las personas pueden decidir. Se resuelve conversando con quien escribió la otra versión.
+> - Cada uno trabaja en **su rama**; `main` se toca solo vía PR. Esta regla sola evita la mitad de los dramas de los TP en grupo.
+> - Los secretos (claves, tokens, `.env`) **nunca** van al repositorio. Si se suben, lo primero es **revocar la clave**, no borrar el archivo.
+
+### 6.5. Preguntas para la clase
+
+- "¿Qué diferencia hay entre `fetch` y `pull`?"
+- "Si los dos cambiamos líneas distintas del mismo archivo, ¿hay conflicto?" (predicción: no)
+- "¿Quién decide cómo se resuelve un conflicto: Git, el que mergea, o los dos autores?"
+
+### 6.6. Errores típicos que vas a ver en los ejercicios
+
+| Ej. | Error típico | Qué preguntar |
+|---|---|---|
+| 3.1 | `git remote add` sin apodo; repetirlo y recibir `remote origin already exists` | "¿Qué nombre le diste a esa URL?" |
+| 3.2 | Repetir `git push origin main` para siempre, sin seguimiento | "¿Qué dice `git status` sobre `origin/main`?" |
+| 3.3 | Olvidar el `cd` y correr Git afuera (`not a git repository`) | "`pwd`: ¿dónde estás?" |
+| 3.4 | Esperar que `git status` avise de novedades sin `fetch` | "¿Cómo se enteraría tu Git sin preguntar al remoto?" |
+| 3.5 | Mezclar arreglo y renombrado en un solo PR | "Si el arreglo falla, ¿podés revertirlo solo?" |
+| 3.7 | `merge --abort` sin merge en curso; borrar solo un marcador y commitear | "¿Queda algún `=======`? `grep` lo dice" |
+| 3.8 | Agregar `.env` al `.gitignore` cuando ya estaba commiteado | "¿Qué muestra `git ls-files`?" |
+| Central | Crear el repo con README y recibir `rejected (fetch first)`; salir de Vim con `:q!` y creer que resolvió | "¿Se guardó la resolución?" |
+
+### 6.7. Señales de que no entendieron y cómo reaccionar
+
+| Señal | Qué está pasando | Qué hacer |
+|---|---|---|
+| `Authentication failed` al hacer push | Pusieron la contraseña de la cuenta; GitHub pide token | `gh auth login` o token personal; sección 5.2 del cuadernillo |
+| Beto no puede pushear | No aceptó la invitación de colaborador | Revisar notificaciones o el mail; Ana reenvía la invitación |
+| Los marcadores `<<<<<<<` quedaron commiteados | Resolvieron sin leer, con `git add` directo | Abrir el archivo, buscar `<<<<<<<`, corregir y nuevo commit; repasar el paso |
+| Nadie tiene conflicto | Editaron líneas distintas | Celebrar (Git fusionó solo) y pedir que repitan tocando **la misma línea** |
+
+### 6.8. Cierre y ticket de salida
+
+1. **Secretos, 5 minutos**: el recuadro de la sección 5.10 del cuadernillo. Mostrá un `.gitignore` con `.env` y un `.env.example`. Contá que hay bots que buscan claves en repos públicos en minutos. Sin dramatizar, pero sin minimizar.
+2. Una pareja muestra su PR: la conversación, el conflicto y cómo lo resolvieron.
+3. Bitácora: entrada del Encuentro 3.
+4. Ticket de salida.
+5. Tarea: revisar un PR de otro equipo con al menos un comentario que proponga algo concreto.
+
+### 6.9. Si sobra o falta tiempo
+
+**Si sobra:** `git fetch` y `git log main..origin/main` para "mirar antes de traer" (graduado 3). O proteger `main` en la configuración del repositorio para que solo se pueda modificar vía PR.
+
+**Si falta:** recortá el paso 4 del live coding (la práctica en parejas lo cubre) y el `fetch`. No recortes el conflicto en parejas ni los cinco minutos de secretos. Este encuentro no se resigna: si se pierde por paro o feriado, se reprograma.
+
+## 7. Encuentro 4: "Me pasaron un proyecto y no corre"
+
+Semana 8. Cuadernillo 04. Integra los tres anteriores sobre un TP real de la materia (acordado con la cátedra) o, si no hay, sobre `tp-biblioteca`.
+
+### 7.1. Objetivo
+
+Que cada pareja **reproduzca** un proyecto ajeno en su máquina de forma metódica (leer, crear entorno, error, hipótesis, prueba), **lo deje reproducible** para otros y **proponga una mejora** por pull request con una descripción que permita entenderla y probarla.
+
+Producto: el proyecto corriendo en la propia máquina y un PR con la mejora justificada. Cada error se anota textual con su hipótesis antes de arreglarlo.
+
+### 7.2. Plan minuto a minuto
+
+| Min. | Momento | Qué pasa | Ejercicios |
+|---|---|---|---|
+| 0-3 | Apertura | "Hoy no hay nada nuevo: hoy usamos todo junto" | -- |
+| 3-7 | Problema | "Está en GitHub, fijate vos" | -- |
+| 7-10 | Método | Leer, entorno, ejecutar, error, hipótesis, prueba, anotar | 4.1 y 4.2 en voz alta con el árbol de decisión |
+| 10-15 | Live coding 1 | `clone` y leer antes de tocar | Graduado 1 entre todos; 4.3 en vivo |
+| 15-25 | Live coding 2 | Primer error y el `pip` en el Python equivocado | 4.4 como pregunta a la clase |
+| 25-30 | Live coding 3 | De `requirements.txt` a `pyproject.toml`; `uv sync` | -- |
+| 30-68 | Parejas | Reproducir, diario de errores, rama, mejora, README, PR | Graduados 2 y 3; 4.5 antes del graduado 4; graduado 6; 4.7 antes del commit; 4.8 antes del README; graduado 7 |
+| 68-78 | Prueba cruzada | Otra pareja clona la rama y sigue solo el README | -- |
+| 78-90 | Cierre | "Mi proyecto es reproducible si...", bitácora, ticket | -- |
+
+Para casa: 4.6 y graduado 5. Optativo: sección 7 (contenedores).
+
+### 7.3. Guion de live coding
+
+**Paso 1. Leer antes de tocar (min 10).**
+
+```bash
+cd ~ && git clone <url-del-repo-de-practica> tp-biblioteca && cd tp-biblioteca
+ls -a
+cat README.md
+ls *.txt *.toml 2>/dev/null
+grep -rn "import" --include="*.py" .
+```
+
+> **Decí:** "Antes de ejecutar nada, leo. ¿Qué archivos declaran dependencias? ¿Hay `uv.lock`? ¿Qué versión de Python pide? Es como leer la receta antes de prender el horno."
+
+Que la clase complete en voz alta la tabla del graduado 1 (detective de archivos).
+
+**Paso 2. El primer error (min 15).**
+
+```bash
+python main.py
+```
+
+Aparece un `ModuleNotFoundError`. Escribí en el pizarrón, en tres columnas: **error textual**, **hipótesis**, **cómo la pruebo**.
+
+**La equivocación a propósito**: instalá con `pip` **fuera** del entorno y corré con `uv run`, o al revés.
+
+```bash
+pip install pandas       # en el Python del sistema (o falla por "externally-managed-environment")
+uv run python main.py    # sigue fallando
+```
+
+> **Decí:** "Instalé pandas y sigue sin encontrarlo. ¿Mi hipótesis estaba mal? No del todo: falta pandas, sí, pero lo instalé en *otro* Python. ¿Cómo lo compruebo? Preguntándole a cada Python dónde está."
+
+```bash
+python -c "import sys; print(sys.executable)"
+uv run python -c "import sys; print(sys.executable)"
+```
+
+Si en Linux aparece `error: externally-managed-environment`, es un regalo: leelo en voz alta y explicá que el sistema se protege de que le instalen cosas encima.
+
+**Paso 3. Dejarlo reproducible (min 25).**
+
+```bash
+uv init --bare
+uv add -r requirements.txt
+uv python pin 3.12
+uv run python main.py
+```
+
+El siguiente error (ruta absoluta o CSV faltante) **no lo resuelvas**: anotalo en el pizarrón con su hipótesis y dejalo para las parejas.
+
+### 7.4. Qué enfatizar
+
+> **Énfasis:** lo que no puede faltar en este encuentro.
+>
+> - El método vale más que el arreglo. Error textual, hipótesis, prueba, anotar. Quien adivina y prueba cosas al azar ("le puse `pip install` a todo hasta que anduvo") llegó, pero no aprendió nada que le sirva para el próximo proyecto.
+> - `ModuleNotFoundError` casi nunca significa "no está instalado en ningún lado": significa "no está en **el Python que estás usando**". Preguntar siempre qué Python.
+> - El README es parte del código. Si la otra pareja se traba siguiendo tu README, ese paso falta o está mal en el README, no en la otra pareja.
+> - Este encuentro usa todo: entornos (E1), ramas e historia (E2), PR y revisión (E3). Nombralo explícitamente cuando aparezca: "esto es lo del Encuentro 2".
+
+### 7.5. Preguntas para la clase
+
+- "¿Qué archivo leerían primero en un proyecto que no conocen?"
+- "¿Qué hipótesis tienen para este error? ¿Cómo la descartarían en menos de un minuto?"
+- "¿Por qué este proyecto anda en la máquina del autor?"
+
+### 7.6. Errores típicos que vas a ver en los ejercicios
+
+| Ej. | Error típico | Qué preguntar |
+|---|---|---|
+| 4.1 | Creer que `pandas>=2.0` fija la versión | "¿Es un piso o un techo?" |
+| 4.2 | `uv sync` en un repo sin `pyproject.toml` | "¿Qué archivo lee `uv sync`?" |
+| 4.3 | Leer `git ls-files` vacío como "la carpeta no existe" | "¿No existe o no está versionada?" |
+| 4.4 | `pip install yaml` y variantes al azar: el paquete es `pyyaml` | "¿El nombre del `import` es el del paquete?" |
+| 4.5 | Ruta relativa suelta (`"data/libros.csv"`) que depende del `cd` | "¿Desde dónde lo ejecutás?" |
+| 4.6 | `uv add` fuera de un proyecto (`No pyproject.toml found`) | "¿Dónde está el `pyproject.toml`?" |
+| 4.7 | Sacar `data/` del `.gitignore` y subir también el CSV de 900 MB | "¿Qué más entra con esa regla?" |
+| 4.8 | Arreglar el README con comandos que solo andan en su máquina | "¿Lo probaste desde una carpeta nueva?" |
+| Grad. 2 | `python main.py` en vez de `uv run python main.py` | "¿Qué Python corre eso?" |
+| Grad. 3 | "No andaba, lo arreglé", sin mensaje textual ni prueba | "¿Cuál fue el error exacto?" |
+| Grad. 6 | `print` sin salir: vuelve el traceback | "¿Qué pasa después del `print`?" |
+
+### 7.7. Señales de que no entendieron y cómo reaccionar
+
+| Señal | Qué está pasando | Qué hacer |
+|---|---|---|
+| "Ya instalé todo y sigue sin andar" | Python equivocado | `sys.executable` en voz alta; `uv run` |
+| Parejas instalando sin anotar | Modo prueba y error | Pedir el diario de errores antes de ayudar: "mostrame tu hipótesis" |
+| `FileNotFoundError` y cambian la ruta a la suya | Arreglan para su máquina, no para todos | Preguntar: "¿y en la mía?"; `pathlib` y `Path(__file__).resolve().parent` |
+| El PR dice "arreglos" | No se escribió para otro lector | Plantilla del cuadernillo: qué cambia, por qué, cómo probarlo |
+
+### 7.8. Cierre integrador y ticket de salida
+
+1. **Cierre integrador**: en el pizarrón, entre todos, completar "mi proyecto es reproducible si..." (sección 9 del cuadernillo). Que dicten ellos.
+2. **Ronda de 5 minutos**: "¿qué de lo que vimos en los cuatro encuentros ya usaron en un TP real?". Anotá las respuestas para el registro docente: es dato del indicador de la propuesta.
+3. **Bitácora**: entrada del Encuentro 4 y una reflexión breve de todo el taller.
+4. **Ticket** y anuncio de la encuesta final (semana 16, puede ser virtual).
+
+### 7.9. Si sobra o falta tiempo
+
+**Si sobra:** contenedores en 10 minutos (sección 7 del cuadernillo), solo como vidriera. O revisar en vivo un PR de una pareja con toda la clase, comentando con criterio y con cariño.
+
+**Si falta:** el PR completo pasa a tarea y a la consulta aplicada. Lo que no se negocia es el método (diario de errores) y la prueba cruzada del README, aunque sea de 5 minutos. Si se pierde el encuentro entero, se traslada a las consultas de las semanas 10 a 14, sobre un TP real.
+
+## 8. Manual de situaciones
+
+No se lee de corrido: se busca. Regla general: **primero el estudiante lee el mensaje en voz alta**, después la hipótesis, después la solución, aunque sepas la respuesta al primer vistazo.
+
+### 8.1. Situaciones técnicas
+
+> **Situación:** en la máquina del laboratorio no se puede instalar `uv` porque "no hay permisos de administrador".
+
+1. El instalador oficial de `uv` instala en la carpeta del usuario y **no** pide admin: probá el comando del cuadernillo 01 (sección 3.3) sin `sudo`.
+2. Si un proxy bloquea `astral.sh`: `python -m pip install --user uv` y después `python -m uv --version`.
+3. Si nada anda, `python -m venv .venv` tampoco pide admin: ese día trabaja con `venv` y `requirements.txt`. Anotalo y pedí que instalen `uv` en la imagen del laboratorio.
+
+> **Situación:** PowerShell no deja activar el entorno: "running scripts is disabled on this system".
+
+1. Es una política de Windows, no un error del estudiante.
+2. Lo más simple: no activar. `uv run main.py` no lo necesita.
+3. Si hace falta: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` (sin admin). Si el dominio lo bloquea, `cmd` con `.venv\Scripts\activate.bat` o Git Bash con `source .venv/Scripts/activate`.
+
+> **Situación:** la computadora del laboratorio se reinicia (o está "congelada") y se pierde todo lo hecho.
+
+1. Avisalo al principio de cada clase si sabés que las máquinas se restauran.
+2. En E1 y E2, antes del cierre, copiar la carpeta (sin `.venv`, con `.git`) a un pendrive o mandarla comprimida por mail. Desde E3, `git push` después de cada paso.
+3. Si ya se perdió: el proyecto de práctica se rehace en 10 minutos con el cuadernillo; mientras, sigue con su pareja. La configuración de Git también se pierde: repetirla al empezar.
+
+> **Situación:** el estudiante commiteó `.venv` (o `__pycache__`) y `git status` muestra miles de archivos.
+
+1. Sin drama: le pasa a casi todos la primera vez.
+2. `echo ".venv/" >> .gitignore`, `git rm -r --cached .venv` y `git commit -m "Deja de versionar el entorno virtual"`.
+3. Si ya se subió, `git push`. No reescribas la historia por esto en un TP.
+
+> **Situación:** alguien subió una clave real (de OpenAI, de una base de datos, un token) a un repositorio público.
+
+1. Calma y velocidad, en privado. **Primero, revocar o rotar la clave** en el sitio que la emitió: es lo único que protege de verdad.
+2. Clave nueva en un `.env` local; `git rm --cached .env`, `.env` al `.gitignore`, `.env.example` sin valores, commit y push. Limpiar el historial es opcional y no reemplaza el paso 1.
+3. Después: "Esto le pasa a gente con años de experiencia. Lo hiciste bien: lo detectaste y lo revocaste."
+
+> **Situación:** el estudiante tiene un conflicto, ve los marcadores `<<<<<<<` y se paraliza: "rompí todo".
+
+1. Sentate al lado sin tomar el teclado. "No rompiste nada: Git te está haciendo una pregunta. Y `git merge --abort` deja todo como antes."
+2. `git status` (`both modified`), abrir el archivo, señalar lo mío, el separador y lo del otro.
+3. "¿Qué querés que haga el programa?" Si la otra versión es de su pareja, que la llame. Editar, borrar marcas, `git add`, `git commit`, correr el programa.
+
+> **Situación:** Vim lo atrapó y está apretando teclas al azar.
+
+1. "Soltá el teclado un segundo." Después `Esc` dos o tres veces, `:q!` y `Enter`.
+2. Si estaba en un commit, se aborta: repetir con `i`, mensaje, `Esc`, `:wq`. Si dice `recording @q`, `q` lo corta.
+3. Si no quiere Vim nunca más: `git config --global core.editor "nano"` (o `"code --wait"`, `"notepad"`). Es legítimo.
+
+> **Situación:** no puede entrar a GitHub porque perdió el segundo factor.
+
+1. Si guardó los códigos de recuperación, entra con uno.
+2. Si no: ese día trabaja como colaborador en el repo y la compu de su pareja, y figura con `Co-authored-by: Nombre <mail>` al final del mensaje de commit.
+3. La recuperación de cuenta se hace fuera de clase y puede tardar días; si no hay forma, cuenta nueva.
+
+> **Situación:** un estudiante no tiene computadora (o no la pudo traer).
+
+1. La encuesta diagnóstica pregunta por equipo: reservá máquinas del laboratorio.
+2. Si no hay, pareja con rotación de teclado cada 10 minutos y `Co-authored-by:` en los commits. La bitácora puede ir en papel.
+3. No lo trates como un caso especial frente a la clase.
+
+> **Situación:** se cae internet en el aula (o no hay Wi-Fi para todos).
+
+1. E1 y E2 funcionan casi enteros sin red: Git es local; si `uv` ya bajó un paquete, `uv add --offline rich` usa la caché.
+2. E3: remoto local con `git init --bare` en una carpeta compartida o pendrive (anexo 14.3). Los PR quedan para la consulta siguiente.
+3. E4: el repo de práctica viaja por pendrive (es una carpeta con su `.git`).
+
+> **Situación:** en el aula hay Windows, macOS y Linux mezclados y cada uno ve algo distinto.
+
+1. En Windows, recomendá **Git Bash**: los comandos de los cuadernillos funcionan casi iguales.
+2. Tené presentes las tres diferencias que más aparecen: activar el entorno, borrar carpetas (`rm -rf` frente a `Remove-Item -Recurse -Force`) y `python3` frente a `py`. Decí "en Windows esto cambia" cada vez.
+3. Armá parejas mixtas: comparar salidas es aprendizaje.
+
+> **Situación:** en Windows, `python` abre la Microsoft Store o dice que no existe.
+
+1. Es el alias de la tienda. Probá `py --version`.
+2. Con `uv` no hace falta el Python del sistema: `uv python install 3.12` y `uv run`.
+3. Para apagar el alias: Configuración, Aplicaciones, Alias de ejecución de aplicaciones.
+
+> **Situación:** al hacer push aparece `Authentication failed` con una contraseña que "es la correcta".
+
+1. GitHub no acepta la contraseña de la cuenta por HTTPS: necesita token o `gh`.
+2. `gh auth login` (sección 5.2 del cuadernillo 03), con la herramienta de teclas pausada; o un token personal pegado como contraseña.
+3. En Windows, si quedó una credencial vieja: Administrador de credenciales, borrar `git:https://github.com`.
+
+> **Situación:** un estudiante quedó en *detached HEAD* y "desaparecieron" sus commits.
+
+1. `git status` lo dice: `HEAD detached at ...`. Sin commits nuevos: `git switch main`.
+2. Con commits nuevos: `git switch -c rescate` antes de salir, y después `merge`.
+3. Si ya salió: `git reflog` muestra el hash; `git switch -c rescate <hash>`.
+
+> **Situación:** hizo `git init` en la carpeta personal y ahora todo su disco aparece en `git status`.
+
+1. `git rev-parse --show-toplevel` dice dónde está la raíz del repo.
+2. Borrar **solo** ese `.git` (`rm -rf ~/.git`), con el estudiante al lado, leyendo el comando en voz alta y verificando la ruta dos veces.
+3. `git init` dentro de la carpeta del proyecto.
+
+### 8.2. Situaciones de aula
+
+> **Situación:** un estudiante va muy adelantado, termina en 15 minutos y se aburre (o hace el trabajo de los demás).
+
+1. Reconocelo y dale los desafíos (graduados 8 y 9 del 02, 6 y 7 del 03, contenedores).
+2. Co-instructor con reglas: ayuda a otra pareja con las manos en los bolsillos, con preguntas.
+3. Que cuente en el cierre el atajo que encontró. No lo uses como ayudante permanente: también vino a aprender.
+
+> **Situación:** un estudiante va muy atrás, todavía está instalando cuando los demás ya commitean.
+
+1. El ayudante se sienta 5 minutos con él. Si no sale, trabaja en la máquina de su pareja y la instalación se resuelve en la consulta.
+2. Recortá el objetivo, no la dignidad: "hoy, si sale un commit entendido, es un éxito".
+3. Recordale que el cuadernillo y la consulta siguiente existen para eso.
+
+> **Situación:** alguien no habla nunca ni levanta la tarjeta roja, aunque se nota que está trabado.
+
+1. No lo expongas con una pregunta frente a todos.
+2. Pasá por su lugar y preguntá algo concreto: "¿qué te dice `git status`?" (mejor que "¿entendés?").
+3. Dale el rol de dictar a su pareja y leé su ticket de salida con atención.
+
+> **Situación:** alguien copia la solución de la IA sin entenderla (por ejemplo, `git reset --hard origin/main`).
+
+1. Sin sospecha ni sermón: "¿qué esperás que haga? ¿qué pasa con tus cambios?".
+2. Si no sabe, que lo pruebe primero en una carpeta de prueba.
+3. Que lo anote en la bitácora según la guía de IA (sección 12): la decisión tiene que ser suya.
+
+> **Situación:** una pareja no funciona: uno hace todo y el otro mira el celular, o discuten, o uno corrige con mala onda.
+
+1. Intervení con la regla, no con la persona: "cambien de rol cada 10 minutos".
+2. Si persiste, rearmá parejas sin escena. Si hay falta de respeto, hablalo en privado y en el momento.
+3. Anotalo en el registro para armar mejor las parejas.
+
+> **Situación:** vinieron cinco personas en lugar de quince.
+
+1. Se da la clase igual, con más participación: cada uno dicta un comando del live coding.
+2. Cada encuentro vale por sí solo: publicá el resumen en el aula virtual.
+3. Preguntá sin culpar qué pasó (horario, difusión, parcial de otra materia) y registralo.
+
+> **Situación:** es semana de parcial de otra materia y llegan cansados pidiendo "¿podemos ver el TP?".
+
+1. Si traen un problema real del TP, **ese es el problema de arranque de hoy**: resolvelo con las herramientas del encuentro.
+2. Núcleo del encuentro en 60 minutos y 30 de consulta aplicada.
+3. La tarea entre clases, opcional esa semana.
+
+> **Situación:** te trabás en vivo: un comando no hace lo que esperabas y no sabés por qué.
+
+1. No lo escondas: es un error real, el mejor material de la clase. "Esperaba X, salió Y. Mi hipótesis es... ¿alguien tiene otra?"
+2. Si en 3 minutos no sale: "lo anoto y lo resuelvo para la próxima", y seguí con la carpeta de respaldo.
+3. En la clase siguiente, contá qué era.
+
+> **Situación:** un estudiante que sabe mucho corrige al docente frente a todos, con tono sobrador.
+
+1. Si tiene razón, "gracias". Si no, probalo en vivo: decide la terminal, no la jerarquía.
+2. "¿Te animás a mostrar cómo lo hacés vos en 2 minutos?" Muchas veces es ganas de ser reconocido.
+3. Si el tono afecta al resto, hablalo en privado.
+
+> **Situación:** surge un comentario burlón ("eso lo sabe hasta mi abuela") o sexista ("las chicas no se llevan con la terminal").
+
+1. Cortalo en el momento, sin escándalo ni ironía: "Acá nadie se ríe de lo que otro no sabe".
+2. Volvé a la tarea enseguida para no poner a la persona afectada en el centro.
+3. Después, en privado con quien lo dijo y, si quiere, con quien lo recibió. Si se repite, a la cátedra.
+
+## 9. Inseguridades de los estudiantes
+
+Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida, en la bitácora o en la cara. Las respuestas son sugerencias para decir con tus palabras. Tres reglas: **no minimizar** ("eso es fácil"), **no exagerar la empatía** (suena a lástima) y **siempre una acción práctica**: la inseguridad baja haciendo algo pequeño que sale bien.
+
+> **Inseguridad:** "La terminal me da miedo. Es una pantalla negra que no me dice nada."
+
+> **Respuesta sugerida:** "Tiene sentido: no tiene botones que te muestren qué se puede hacer. Pero hace exactamente lo que le pedís. Probemos tres comandos que no pueden romper nada: `pwd`, `ls` y `cd`."
+>
+> *Acción:* que los escriba y diga en voz alta qué contestó la máquina, con la referencia rápida del cuadernillo 00 abierta.
+
+> **Inseguridad:** "Voy a romper algo. Si toco un comando mal se me borra todo."
+
+> **Respuesta sugerida:** "Casi nada de lo que hacemos borra cosas. Los dos comandos que sí pueden (`rm` y `git reset --hard`) te los señalo cuando aparezcan. Y Git existe justamente para romper y volver."
+>
+> *Acción:* que rompa algo a propósito en un proyecto de prueba y lo recupere con `restore` o `revert`.
+
+> **Inseguridad:** "Todos saben menos yo."
+
+> **Respuesta sugerida:** "Lo que ves es que otros tipean rápido, no lo que saben. La mayoría vio esto en primero y no lo volvió a usar. Cuando miremos la encuesta, fijate cuántos marcaron lo mismo que vos."
+>
+> *Acción:* mostrá, anonimizado, un resultado de la encuesta que muestre la duda compartida, y armá pareja con alguien de ritmo parecido.
+
+> **Inseguridad:** "Me da vergüenza preguntar."
+
+> **Respuesta sugerida:** "Para eso está la tarjeta roja: la levantás y voy, sin que digas nada en voz alta. Y si preguntás, ayudás a otros tres que no se animaron."
+>
+> *Acción:* en el primer encuentro, preguntá vos algo "básico" en voz alta para habilitar, y usá el ticket de salida como canal anónimo.
+
+> **Inseguridad:** "No soy de sistemas. Yo vine por la inteligencia artificial, no por esto."
+
+> **Respuesta sugerida:** "Todo proyecto de IA que vas a tocar vive en un repo, tiene un entorno con dependencias y lo hace un equipo. Estas herramientas son la cocina donde se hace la IA."
+>
+> *Acción:* mostrá el `pyproject.toml` y el historial de un proyecto de IA conocido, y señalá lo mismo que acaban de usar.
+
+> **Inseguridad:** "La IA lo hace mejor que yo. ¿Para qué aprendo esto?"
+
+> **Respuesta sugerida:** "La IA te da el comando. No te dice si es el correcto para tu caso ni qué hacer cuando falla. Es muy buena ayudante para quien sabe qué pedirle y qué revisar."
+>
+> *Acción:* que le pregunte a la IA por un problema del encuentro y, antes de ejecutar, te explique qué va a hacer la respuesta.
+
+> **Inseguridad:** "Git es demasiado para un TP de tres semanas."
+
+> **Respuesta sugerida:** "Para un TP alcanzan cuatro comandos: `status`, `add`, `commit` y `log`. Y la primera vez que recuperes una versión que andaba la noche antes de la entrega, me vas a escribir para agradecer."
+>
+> *Acción:* versionar el TP actual con tres commits esta semana. Solo eso.
+
+> **Inseguridad:** "Si me equivoco en el repo público, todos lo van a ver."
+
+> **Respuesta sugerida:** "Sí, y está bien: todos los repos públicos están llenos de errores y arreglos. Lo que se ve bien es corregir con un buen mensaje. Y para practicar sin público, el repo puede ser privado."
+>
+> *Acción:* mostrá un historial real con commits "Fix typo" o reverts, mejor si es el tuyo.
+
+> **Inseguridad:** "No entiendo inglés técnico. Los mensajes de error no los entiendo."
+
+> **Respuesta sugerida:** "Git y Python usan siempre las mismas veinte palabras: *not found*, *rejected*, *conflict*, *permission denied*. En dos clases las reconocés."
+>
+> *Acción:* armá con la clase un glosario de mensajes en el pizarrón a medida que aparecen.
+
+> **Inseguridad:** "Soy mujer en un aula de varones y no me animo a preguntar ni a tipear frente a ellos."
+
+> **Respuesta sugerida (en privado):** "Gracias por decírmelo. Tu lugar acá es el mismo que el de cualquiera y, si en algún momento sentís que no, quiero saberlo. Armamos tu pareja con alguien con quien estés cómoda, y con la tarjeta roja voy sin que tengas que hablar delante de todos."
+>
+> *Acción:* cuidá quién tiene la palabra y el rol de dictar, cortá en el momento cualquier comentario descalificador y nombrá sus aportes con su nombre. No la pongas de ejemplo "de mujer en tecnología" si no lo pidió.
+
+> **Inseguridad:** "Ya lo vi en primero y no me acuerdo de nada. Debería saberlo."
+
+> **Respuesta sugerida:** "Es lo esperable: lo que no se usa se olvida, y en primero no tenías un problema que lo necesitara. No hay que acordarse: hay que saber dónde buscarlo."
+>
+> *Acción:* que tenga la referencia rápida del cuadernillo abierta y busque ahí antes de preguntar.
+
+> **Inseguridad:** "Linux no es para mí. Yo uso Windows y no pienso cambiar."
+
+> **Respuesta sugerida:** "No hace falta que cambies: todo el taller funciona en Windows. Lo que sí vas a encontrar es Linux en los servidores donde corre la IA."
+>
+> *Acción:* decí en voz alta la variante de Windows cada vez que cambie, y armá pareja con alguien de Windows la primera vez.
+
+> **Inseguridad:** "Mis mensajes de commit son horribles, me da vergüenza mi historial."
+
+> **Respuesta sugerida:** "Todo el mundo empezó con commits que decían 'asd'. No se corrige el pasado: se escribe mejor el próximo."
+>
+> *Acción:* que escriba el próximo commit con título en imperativo (ejercicio 2.8) y elogiá ese commit concreto.
+
+> **Inseguridad:** "Tengo miedo de romper el trabajo de mi compañero si hago push."
+
+> **Respuesta sugerida:** "Es un miedo sano, y Git está de tu lado: si el remoto tiene algo que no tenés, el push se rechaza. Lo único que pisa es `--force`, y no lo usamos."
+>
+> *Acción:* que provoque un push rechazado a propósito en el ejercicio de parejas.
+
+> **Inseguridad:** "Los conflictos me paralizan. Veo esas flechitas y no sé qué hacer."
+
+> **Respuesta sugerida:** "Un conflicto es Git preguntándote '¿cuál de las dos querés?'. No es un error tuyo. Y `git merge --abort` vuelve todo como estaba."
+>
+> *Acción:* el ejercicio 3.7, o el script `conflicto.sh` del anexo 14.3, resuelto tres veces seguidas: a la tercera es rutina.
+
+> **Inseguridad:** "Vim es para genios. Nunca lo voy a usar."
+
+> **Respuesta sugerida:** "No necesitás usarlo: necesitás saber salir, `Esc` y `:q!`. Si después te gusta, genial; si no, cambiás el editor de Git."
+>
+> *Acción:* un commit con Vim, una vez (ejercicio 1.7), y después que decida.
+
+> **Inseguridad:** "Si pregunto algo básico van a pensar que no merezco estar en tercer año."
+
+> **Respuesta sugerida:** "Las preguntas básicas son las más difíciles de hacer y las que más sirven. Yo todavía busco cosas que uso todas las semanas."
+>
+> *Acción:* respondé al inicio del encuentro siguiente las preguntas de los tickets, sin decir de quién eran.
+
+> **Inseguridad:** "No tengo tiempo. Trabajo y curso, no puedo sumar otra cosa."
+
+> **Respuesta sugerida:** "No te sumamos exigencias: las tareas son de 30 a 45 minutos y no son condición para venir. La idea es recuperar el tiempo que hoy perdés peleando con el entorno."
+>
+> *Acción:* priorizá con esa persona E1 y E3, y señalale los cuadernillos para lo demás.
+
+> **Inseguridad:** "Copio los comandos pero no entiendo qué hacen. Me siento un fraude."
+
+> **Respuesta sugerida:** "Que te des cuenta quiere decir que estás mirando. Antes de dar `Enter`, decime qué esperás que pase. Si acertás, lo entendiste; si no, aprendiste algo."
+>
+> *Acción:* que complete el campo "qué predije" de la bitácora para dos comandos de la clase.
+
+> **Inseguridad:** "Yo programo bien, pero esto de las herramientas no me sale. Es perder tiempo."
+
+> **Respuesta sugerida:** "Son dos saberes distintos, y el segundo se aprende usándolo. Lo que hoy te cuesta 20 minutos, en tres semanas te cuesta 20 segundos."
+>
+> *Acción:* dale el graduado 8 del cuadernillo 02 (encontrar el commit que rompió un test).
+
+> **Inseguridad:** "Mi pareja sabe más y no me deja tipear. Yo solo miro."
+
+> **Respuesta sugerida (a la pareja):** "Acá el teclado rota cada 10 minutos, y el que sabe más dicta. Dictar es más difícil: tenés que poder explicar."
+>
+> *Acción:* anunciá en voz alta para todo el grupo "¡cambio de teclado!" cada 10 minutos.
+
+## 10. Errores del docente a evitar
+
+Todos los cometemos. La tabla sirve para reconocerlos a tiempo, no para culparse.
+
+| Error | Cómo se ve | Antídoto |
+|---|---|---|
+| Maldición del conocimiento | "Hacé un commit" te parece una acción; para quien empieza son cinco decisiones | Ensayá el guion en una cuenta de usuario limpia; desactivá alias y prompt "tuneado"; preguntá "¿qué esperan que pase?" antes de ejecutar |
+| Ir rápido | La clase mira o tipea, pero no las dos cosas | Un comando por vez; esperá tarjetas verdes de la **mayoría**; contá hasta cinco después de cada salida |
+| Tipear sin narrar | Live coding como video sin audio | Decí qué vas a hacer y por qué *antes* de tipear; nombrá las teclas ("Escape, dos puntos, w, q"); narrá la hipótesis cuando algo falla |
+| Resolver por el alumno | Agarrás el teclado y lo arreglás en diez segundos | Manos en los bolsillos; preguntas en lugar de respuestas; si hay que mostrar, en **tu** pantalla. Excepción: riesgo real de perder trabajo (`rm -rf` mal apuntado, un secreto público) |
+| Jerga sin explicar | *Staging*, *HEAD*, *upstream*, *fast-forward* sin definir | Definición en una frase y analogía la primera vez ("HEAD es el 'usted está aquí' del mapa"); glosario en el pizarrón; no traducir forzado |
+| Preguntar "¿se entiende?" | Nadie dice que no | Pedí que muestren: "¿qué les dice `git log`?" |
+| Elogiar la velocidad | El resto entiende que lo importante es ser rápido | Elogiá el método: "qué bueno que leíste el error antes de buscar" |
+| Comerse el cierre o llenar el silencio | El cierre desaparece; nadie piensa | Cortá el live coding, no el cierre; después de una pregunta, esperá diez segundos |
+
+## 11. Evaluación formativa
+
+El taller no pone nota propia. La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. Si la cátedra incorporó el ejercicio de Git en un TP, el **historial de commits del TP** es el instrumento principal, con peso bajo en la nota del TP.
+
+### 11.1. Qué mirar en el historial de commits
+
+Un historial se lee en dos minutos con estos comandos (sobre un clon del repo del equipo):
+
+```bash
+git log --oneline --graph --all | head -40
+git shortlog -sn --all
+git log --pretty=format:'%ad %an %s' --date=short | head -30
+git log --stat -5
+```
+
+| Qué mirar | Qué preguntarse | Señal de alarma |
+|---|---|---|
+| Frecuencia | ¿Hay commits a lo largo de las semanas o todo el último día? | Un solo commit gigante "TP terminado" |
+| Autoría | ¿Aportan todos los integrantes? | Un integrante con cero commits (puede ser legítimo: preguntar) |
+| Mensajes | ¿Se entiende la historia leyendo solo los títulos? | "asd", "cambios", "final", "final2" |
+| Tamaño | ¿Cada commit hace una cosa? | Commits que tocan 30 archivos sin relación |
+| Qué se versiona | ¿Hay `.venv`, `__pycache__`, `.env`, datos pesados? | Entorno o secretos en el repo |
+| Ramas y PR | ¿Se trabajó en ramas? ¿Hay PR con revisión? | Todo directo a `main` en un equipo de tres |
+| Recuperaciones | ¿Hay `revert` o arreglos explícitos? | Ninguno no es alarma; muchos sin explicación, sí |
+
+> **Énfasis:** el historial muestra el proceso, no el talento. Un equipo con commits torpes pero frecuentes y honestos está mucho mejor que uno con un único commit perfecto. Mirá la tendencia, no la foto.
+
+> **Ojo:** cero commits de alguien no prueba que no trabajó (pudo dictar, programar en pareja o commitear desde la cuenta del otro). Antes de concluir, preguntá. Para eso está `Co-authored-by:`.
+
+### 11.2. Rúbrica breve de tres niveles
+
+Se comparte con los estudiantes desde el primer encuentro. Versión resumida de la rúbrica de la propuesta, con los criterios que el taller trabaja en forma directa:
+
+| Criterio | En proceso | Logrado | Autónomo |
+|---|---|---|---|
+| Entornos y dependencias | Instala siguiendo una receta | Reproduce un proyecto ajeno con su entorno | Diagnostica fallas y deja el proyecto reproducible para otros |
+| Git individual | Hace commits sueltos | Historial legible; recupera versiones | Usa ramas para organizarse y explica sus decisiones |
+| Git colaborativo | Publica y trae cambios con ayuda | Abre y revisa PR, resuelve conflictos | Coordina al equipo y revisa con comentarios que enseñan |
+| Terminal | Ejecuta comandos con la guía a mano | Se mueve y ejecuta sus programas sin ayuda | Resuelve problemas de permisos o rutas y ayuda a otros |
+| Documentación | Anota qué hizo | Anota qué probó, qué falló y por qué eligió | Justifica sus decisiones ante otros |
+| Uso de la IA | Pide la solución directamente | Explica el problema, usa la IA para entender y adapta | Verifica, descarta lo que no sirve y registra por qué |
+
+### 11.3. Cómo dar devoluciones
+
+- **Pronto y concreto**: en la consulta aplicada siguiente, sobre un commit, un mensaje o un PR ("este commit mezcla dos cosas; ¿cómo lo partirías?").
+- **Con la rúbrica a la vista y una cosa a la vez**: un punto fuerte y un paso siguiente.
+- **Por el canal del oficio**: un comentario en el PR o en el commit, para que practiquen recibir revisiones.
+- **Nunca sobre la bitácora como juicio**: se lee para ajustar la enseñanza, no para corregir a la persona.
+
+Fórmula que funciona:
+
+> **Decí:** "Vi que [algo concreto que hizo bien]. Eso sirve porque [por qué importa]. Para el próximo, probá [un paso concreto]. ¿Te parece?"
+
+## 12. Uso de IA en el aula
+
+Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ingenuo y, además, contradictorio. La propuesta adopta una **guía de uso responsable** con tres reglas, que se presentan en el Encuentro 1 y se recuerdan en cada uno.
+
+### 12.1. Las tres reglas
+
+1. **Primero la hipótesis propia.** Antes de consultar, anotar en la bitácora qué se cree que pasó y qué se probó. Es el antídoto contra la ilusión de competencia.
+2. **Pedir pistas, no soluciones,** mientras se aprende la herramienta: que el asistente explique el error y sugiera qué verificar, pero que el comando lo decida y lo ejecute el estudiante. Cuando el procedimiento ya se domina, pedir la solución es legítimo.
+3. **Registrar qué se aceptó y por qué**: qué propuso el asistente, qué se adaptó, qué se descartó y cómo se verificó.
+
+> **Énfasis:** la guía parte de la confianza, no de la sospecha. No buscamos "cazar" a quien usa IA: buscamos que quien la usa siga pensando. La evidencia (Bastani et al., 2025; Prather et al., 2024) sugiere que el chat sin restricciones puede perjudicar el aprendizaje de quien se traba, y que las pistas evitan ese daño. Ninguno de los estudios trata de Git: presentalo como exploratorio.
+
+### 12.2. Qué permitir y qué no
+
+| Situación | ¿IA? | Cómo |
+|---|---|---|
+| Entender un mensaje de error | Sí | Pegar el error y pedir que lo explique, no que lo arregle |
+| Recordar la sintaxis de un comando ya visto | Sí | Es como buscar en la referencia rápida |
+| Resolver el conflicto del ejercicio de parejas | No durante la práctica | El objetivo es la conversación con la pareja |
+| Escribir la descripción del PR | Con cuidado | Puede ayudar a ordenar, pero la tiene que poder defender |
+| Ejecutar un comando que no se entiende | No | Primero entenderlo; si es destructivo, probarlo en una carpeta de prueba |
+| Escribir la bitácora | No | Es el registro del propio razonamiento |
+
+### 12.3. Prompts buenos y malos
+
+Mostralos en el Encuentro 1 y dejalos publicados.
+
+| Malo | Por qué | Mejor |
+|---|---|---|
+| "arreglame esto" (y pegar el error) | Pide la solución sin contexto ni hipótesis | "Estoy aprendiendo Git. Me aparece este error: [error]. Creo que pasa porque [hipótesis]. ¿Es correcta? No me des el comando, decime qué debería verificar." |
+| "cómo hago un commit" | Demasiado general; respuesta genérica | "Hice `git add notas.py` y `git status` sigue mostrando el archivo en rojo. ¿Qué puede estar pasando?" |
+| "dame el código del TP" | Delegar el aprendizaje entero | "Te paso mi función. ¿Ves algún caso en que falle? Dame una pista, no la corrección." |
+| "resolveme el conflicto" | Saltea la decisión, que es lo que hay que aprender | "Tengo este conflicto: [marcadores]. Explicame qué significa cada parte. La decisión la tomo yo con mi compañero." |
+| "¿cómo vuelvo atrás en Git?" | Va a proponer `reset --hard` sin saber tu situación | "Tengo cambios sin commitear que quiero descartar en un archivo, pero quiero conservar el resto. ¿Qué opciones hay y qué riesgo tiene cada una?" |
+
+> **Decí:** "Una buena pregunta a la IA tiene tres partes: qué intentaba hacer, qué pasó (el error textual) y qué creo que pasa. Y termina con qué tipo de ayuda quiero: pista o explicación."
+
+### 12.4. Cuando la IA se equivoca
+
+Es material excelente. Si alguien trae una respuesta incorrecta o peligrosa (`git push --force`, `sudo pip install`, `chmod 777`), proyectala con permiso y analizala con la clase: ¿qué hubiera pasado?, ¿cómo nos damos cuenta antes de ejecutarla?
+
+## 13. Registro docente e investigación-acción
+
+El taller es también una investigación-acción: diagnóstico, intervención, reflexión, reformulación. El registro docente es lo que convierte la experiencia en algo que se puede pensar y mejorar. Diez minutos después de cada clase, en caliente. Si lo dejás para mañana, mañana ya te olvidaste lo importante.
+
+### 13.1. Plantilla de registro post-clase
+
+Copiala en un archivo por encuentro (por ejemplo, `registro/2026-encuentro1.md`, en un lugar privado, porque puede tener datos de estudiantes).
+
+```text
+# Registro: Encuentro N, fecha
+Datos: asistentes __/__, ayudantes __, sistemas (Win/Linux/Mac/lab),
+       hora real de cada momento (live coding / parejas / cierre)
+Qué pasó: qué salió y qué no según el plan, y por qué creo que pasó;
+          errores técnicos (mensaje textual y cuántos); situaciones de aula
+Qué funcionó: un momento en que vi que entendían; una equivocación
+              a propósito o una pregunta que funcionó
+Qué no funcionó: dónde perdí al grupo; qué me trabó a mí
+Tickets: las 3 cosas aprendidas y las 3 confusas más repetidas
+Indicadores: minutos de consulta en problemas de entorno; equipos con
+             TP en repositorio y aportes de todos
+Qué cambio para la próxima: un cambio en el material (archivo, sección)
+                            y uno en cómo doy la clase
+```
+
+> **Énfasis:** la sección más importante es "qué cambio para la próxima". Si no tiene un cambio concreto (un archivo, una sección, un minuto del plan), el registro es un diario, no una herramienta.
+
+### 13.2. Del registro al CHANGELOG del repositorio
+
+Los cuadernillos viven en un repositorio público que registra cada cambio. El circuito es:
+
+1. **Registro privado**: lo que pasó, con detalle.
+2. **Decisión**: qué cambio del material se desprende (por ejemplo, "el 60 % se trabó en la activación en PowerShell: subir la nota de `Set-ExecutionPolicy` al paso 5.1 del cuadernillo 01").
+3. **Cambio en una rama** del repositorio del taller, con un commit claro.
+4. **Entrada en `CHANGELOG.md`**, con el formato del archivo: fecha, qué cambió y **por qué**. El porqué viene del registro, anonimizado.
+5. **Pull request**, idealmente revisado por un ayudante o un colega de la cátedra. Se compila y se publican los PDF nuevos.
+
+Ejemplo de entrada:
+
+```text
+## 2026-04-15: ajustes tras el Encuentro 1
+
+- Cuadernillo 01, sección 5.1: el bloqueo de scripts de PowerShell
+  pasa al paso principal (6 de 14 estudiantes con Windows se trabaron).
+```
+
+> **Ojo:** el CHANGELOG es público. Nada de nombres, notas ni situaciones personales. "Un estudiante subió una clave" sí; quién, nunca.
+
+Así se practica con el material lo mismo que se enseña: historial legible, cambios justificados y revisión por pares. Es la mejor demostración de que el oficio se usa, no solo se predica.
+
+## 14. Anexos
+
+### 14.1. Frases útiles para el aula
+
+| Para | Frases |
+|---|---|
+| Abrir el error | "Leamos el mensaje en voz alta, de abajo para arriba." "¿Qué esperabas que pasara? ¿Qué pasó?" "¿Qué te dice `git status`?" "Tirame una hipótesis, aunque sea loca." |
+| Devolver la pregunta sin dejar solo | "¿Dónde lo buscarías? Abramos la referencia rápida juntos." "¿Qué cambió desde la última vez que anduvo?" "Decíselo a tu pareja como si no supiera nada." |
+| Normalizar el error | "Esto le pasa a todo el mundo la primera vez." "No rompiste nada que no se pueda arreglar." "Buenísimo este error: ¿te molesta si lo mostramos a todos?" |
+| Marcar el ritmo | "Tarjeta verde cuando lo tengan en su pantalla." "¡Cambio de teclado!" "Dos minutos más y cerramos esta parte." |
+| Cerrar | "¿Qué hicimos hoy, por qué y de qué otra forma lo podríamos haber hecho?" "Una cosa que aprendieron, una que les quedó confusa." "Lo que hoy les costó, la semana que viene lo usamos en el TP." |
+| Cuando falla la tecnología | "Hoy la tecnología nos falló, que es justo lo que pasa en el oficio. Veamos qué podemos hacer con lo que hay." |
+
+### 14.2. Mostrar las teclas pulsadas y proyectar bien
+
+Cuando proyectás la terminal o Vim, la clase no ve **qué tecla** apretás, y con Vim eso lo cambia todo (`Esc`, `:wq`, `dd`). Una herramienta que muestre las teclas en pantalla evita el clásico "¿qué apretaste?" y hace visible el conocimiento tácito.
+
+| Sistema | Herramienta | Instalación | Notas |
+|---|---|---|---|
+| Linux con X11 | `screenkey` | Debian/Ubuntu: `sudo apt-get install screenkey`; Arch: `sudo pacman -S screenkey`; Fedora: `sudo dnf install screenkey` | Solo captura aplicaciones X11. No ve las teclas de apps nativas de Wayland. |
+| Linux con Wayland | `showmethekey` | Arch: `sudo pacman -S showmethekey`; Fedora: habilitar el COPR `pesader/showmethekey` y `sudo dnf install showmethekey`; otras: ver el repositorio | Lee los eventos con libinput, no depende del servidor gráfico. Se abre con `showmethekey-gtk`. Pide contraseña (polkit) para leer los dispositivos de entrada. |
+| macOS | `KeyCastr` | `brew install --cask keycastr` | En macOS 10.15 o más nuevo, habilitarlo en Ajustes > Privacidad y seguridad > Monitorización de entrada. |
+| Windows | `Carnac` | Chocolatey: `cinst carnac`, o bajar el instalador zip desde la página de releases y ejecutar `Setup.exe` | Requiere .NET 4.5.2. Se actualiza solo. |
+
+Cómo saber si estás en X11 o Wayland: `echo $XDG_SESSION_TYPE` imprime `x11` o `wayland`.
+
+Prueba rápida de `screenkey` con ajustes: `screenkey --show-settings` abre el diálogo para elegir posición y tamaño (útil si no hay ícono en la bandeja). En `showmethekey`, la ventana de teclas se activa con el interruptor de la app; en Wayland puede que haya que fijarla "siempre visible" con las reglas de ventana del compositor (el repositorio de la herramienta tiene los pasos para GNOME, KDE, Sway y Hyprland).
+
+> **Ojo:** estas herramientas muestran **todo** lo que tecleás, incluidas contraseñas. Pausalas (o cerralas) antes de entrar a una cuenta, de pegar un token o de usar `sudo`. En `showmethekey`, apretar `Alt` dos veces pausa; en `screenkey` se puede desactivar desde el ícono.
+
+Consejos de proyección:
+
+- **Fuente grande:** 20 a 24 pt como mínimo en la terminal; desde la última fila tiene que leerse. `Ctrl +` y `Ctrl -` (o `Ctrl+Shift++`) amplían y reducen en la mayoría de las terminales.
+- **Tema claro y alto contraste:** el proyector deslava los colores. Fondo claro, texto oscuro, sin grises tenues ni verde sobre negro.
+- **Prompt corto:** `PS1='$ '` en bash; en PowerShell, `function prompt { "PS> " }`. Se pierde al cerrar la terminal, que es lo que querés.
+- **Ventana de teclas visible:** abajo y a un costado, sin tapar el código.
+- **Un solo comando por vez:** escribí despacio, dejá que se vea el resultado y recién ahí seguí.
+- **Pantalla limpia:** `clear` o `Ctrl+L` antes de cada ejemplo nuevo.
+- **Vim:** `:set number` muestra números de línea; sirve para señalar "mirá la línea 12".
+- **Probar antes:** ensayo con el proyector real, porque la resolución cambia lo que se ve.
+
+**Autenticación en GitHub (Encuentro 3).** Los comandos de `gh auth login` y de generación de claves SSH ed25519 del cuadernillo 03 se contrastaron con la documentación oficial vigente al prepararlo. Antes del encuentro, revisá que las URL sigan vivas; si alguna cambió, buscá el título en el sitio oficial correspondiente. Avisá a la clase que los textos de salida de ejemplo (hashes, códigos, tiempos) son ilustrativos y en su pantalla van a variar. En el taller la opción principal es HTTPS con `gh` o token; SSH queda para el material asincrónico.
+
+### 14.3. Referencia rápida de comandos para el docente
+
+**Diagnóstico rápido de una máquina** (copiar en el pizarrón el primer día):
+
+```bash
+git --version && python --version && uv --version
+git config --global --list
+echo $XDG_SESSION_TYPE          # x11 o wayland (para la herramienta de teclas)
+```
+
+**Preparar la proyección:**
+
+```bash
+PS1='$ '                         # prompt corto en bash
+clear                            # o Ctrl+L
+screenkey &                      # Linux X11
+showmethekey-gtk &               # Linux Wayland
+```
+
+**Escenario de conflicto en un segundo** (`conflicto.sh`). Deja un repo en pleno merge con conflicto en `notas.py`. Probado con Git 2.40+ en Linux; en macOS cambiá `sed -i` por `sed -i ''`.
+
+```bash
+#!/usr/bin/env bash
+# Uso: bash conflicto.sh [carpeta]
+set -euo pipefail
+dir="${1:-/tmp/demo-conflicto}"
+rm -rf "$dir" && mkdir -p "$dir" && cd "$dir"
+git init -q -b main
+cat > notas.py <<'PY'
+def promedio(notas):
+    suma = sum(notas)
+    return suma / len(notas)
+
+
+print("Promedio:", promedio([6, 7, 8, 9]))
+PY
+git add notas.py && git commit -qm "Agrega promedio"
+git switch -qc evita-cero
+sed -i 's|return suma / len(notas)|return suma / max(len(notas), 1)|' notas.py
+git commit -qam "Evita dividir por cero"
+git switch -q main
+sed -i 's|return suma / len(notas)|return round(suma / len(notas), 1)|' notas.py
+git commit -qam "Redondea a un decimal"
+git merge evita-cero || true
+```
+
+Resultado: `git status` muestra `both modified: notas.py` y el archivo tiene los marcadores con las dos versiones de la línea del `return`. Para repetirlo, volvé a correr el script: borra la carpeta y la arma de nuevo.
+
+**Remoto local, sin GitHub ni internet** (para practicar push, pull y conflictos entre dos "personas" en la misma máquina, o entre dos máquinas con una carpeta compartida):
+
+```bash
+mkdir -p /tmp/taller && cd /tmp/taller
+git init --bare -b main remoto.git
+git clone remoto.git ana
+git clone remoto.git beto
+cd ana && echo "hola" > a.txt && git add a.txt
+git commit -m "Primer commit" && git push -u origin main
+cd ../beto && git pull
+```
+
+Ahora `ana` y `beto` son dos clones del mismo remoto: lo que uno pushea, el otro lo trae. Para un conflicto remoto, que los dos cambien la misma línea de `a.txt`, pushee uno y después el otro.
+
+**Escenario "el detective"** (diez commits, el sexto rompe el test; para `git bisect`):
+
+```bash
+mkdir -p /tmp/detective && cd /tmp/detective && git init -q -b main
+printf 'def doble(x):\n    return x * 2\n' > calc.py
+printf 'from calc import doble\nassert doble(3) == 6\n' > test_calc.py
+git add . && git commit -qm "Agrega doble y su test"
+for i in $(seq 1 9); do
+  echo "# cambio $i" >> calc.py
+  [ "$i" -eq 6 ] && sed -i 's/x \* 2/x * 2 + (x > 2)/' calc.py
+  git commit -qam "Cambio menor $i"
+done
+python3 test_calc.py            # falla con AssertionError
+git bisect start HEAD HEAD~9
+git bisect run python3 test_calc.py
+git bisect reset
+```
+
+`git bisect run` termina diciendo cuál es el primer commit malo ("Cambio menor 6"). Los mensajes de commit son inocentes a propósito: obliga a mirar los diffs.
+
+### 14.4. Plan B si falla la tecnología
+
+| Falla | Plan B inmediato | Plan C |
+|---|---|---|
+| No anda el proyector | Grupo alrededor de una notebook grande o compartir pantalla por videollamada a las notebooks de la clase | Pizarrón: escribir comandos y salidas a mano, y que ellos los ejecuten |
+| No anda la herramienta de teclas | Narrar cada tecla en voz alta y escribir las combinaciones en el pizarrón | Referencia rápida del cuadernillo 00 proyectada al lado |
+| No hay internet | E1 y E2 offline (Git es local; `uv` con caché); E3 con remoto local (`git init --bare`) | Reprogramar la parte de GitHub para la consulta aplicada |
+| GitHub caído o bloqueado | Remoto local en una carpeta compartida o pendrive | Practicar PR en la consulta siguiente |
+| PyPI bloqueado (no baja paquetes) | Usar solo la biblioteca estándar en la demo (`json`, `csv`, `pathlib`) | Traer las dependencias en un pendrive (`uv` cachea en la carpeta del usuario) |
+| Laboratorio sin `uv` ni permisos | Camino clásico con `venv`, que no pide admin | `python -m pip install --user uv` |
+| Mitad del grupo sin máquina | Parejas o tríos con rotación de teclado cada 10 minutos | Live coding más largo con dictado de la clase |
+| Se corta la luz | Discusión en pizarrón: diagramas de las tres áreas, ramas y conflictos; ejercicios en papel ("¿qué muestra `git log` después de esto?") | Encuentro reprogramado según el orden de prioridad (E1 y E3 no se resignan) |
+| Tu notebook muere en vivo | Carpeta de demo en un pendrive o en GitHub, y la máquina de un ayudante o del laboratorio | Que un estudiante voluntario proyecte su máquina y vos dictás |
+
+> **Énfasis:** el plan B más importante no es técnico: es **tener el guion en papel**. Si sabés qué querés que aprendan y en qué orden, cualquier pizarrón alcanza para dar la clase.
+

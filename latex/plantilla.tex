@@ -47,6 +47,8 @@
 \titleformat{\section}{\Large\bfseries\color{tinta}}{}{0pt}{\seccion}[{\color{acento}\titlerule[1.2pt]}]
 \newcommand{\seccion}[1]{\seccionaux#1\relax}
 \def\seccionaux#1. #2\relax{\ifx\relax#2\relax #1\else\tcbox[on line,colback=acento,colframe=acento,arc=3pt,boxsep=1pt,left=4pt,right=4pt,top=1pt,bottom=1pt]{\color{white}#1}\hspace{6pt}#2\fi}
+% Cada sección arranca en página nueva (salvo la primera, que sigue a la intro)
+\newcommand{\sectionbreak}{\ifnum\value{section}>0 \clearpage\fi}
 \titleformat{\subsection}{\large\bfseries\color{acento}}{}{0pt}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{tinta}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{16pt}{8pt}
@@ -90,7 +92,7 @@
   left=30pt}
 \colorlet{cwarn}{red!75!black}\colorlet{ctip}{green!55!black}\colorlet{cterm}{blue!70!black}
 \colorlet{cvim}{violet}\colorlet{chint}{orange!85!black}\colorlet{cidea}{magenta!70!black}
-\colorlet{cnote}{gray!80!black}\colorlet{cteach}{cyan!60!black}
+\colorlet{cnote}{gray!80!black}\colorlet{cexer}{teal!70!black}\colorlet{cteach}{cyan!60!black}
 
 $for(header-includes)$
 $header-includes$
@@ -136,7 +138,8 @@ $highlighting-macros$
 \tcbox[on line,colback=ctip!7,colframe=ctip,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{ctip}\faLightbulb\ \color{tinta}Tip}\
 \tcbox[on line,colback=cterm!7,colframe=cterm,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{cterm}\faTerminal\ \color{tinta}Terminal}\
 \tcbox[on line,colback=cvim!7,colframe=cvim,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{cvim}\faEdit\ \color{tinta}Vim}\
-\tcbox[on line,colback=chint!7,colframe=chint,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{chint}\faSearch\ \color{tinta}Pista}\par}
+\tcbox[on line,colback=chint!7,colframe=chint,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{chint}\faSearch\ \color{tinta}Pista}\
+\tcbox[on line,colback=cexer!7,colframe=cexer,boxrule=0pt,leftrule=3pt,arc=3pt]{\color{cexer}\faPencil*\ \color{tinta}Ejercicio}\par}
 
 \vfill
 {\footnotesize\color{gris} Material complementario de cátedra de uso libre · Licencia CC BY-SA 4.0 · Fuente y cambios: \url{$repo$}\par}
