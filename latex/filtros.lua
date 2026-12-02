@@ -126,6 +126,17 @@ function Table(tbl)
   return tbl
 end
 
+local repo_dir = os.getenv("REPO_DIR") or "."
+
+-- Párrafo con una sola imagen: captura centrada, con marco suave y epígrafe.
+function Para(el)
+  if #el.content ~= 1 or el.content[1].t ~= "Image" then return nil end
+  local im = el.content[1]
+  local ruta = im.src:gsub("^%.%./", "")
+  local epigrafe = pandoc.write(pandoc.Pandoc({ pandoc.Plain(im.caption) }), "latex")
+  return raw("\\begin{captura}{" .. repo_dir .. "/" .. ruta .. "}\n" .. epigrafe .. "\n\\end{captura}")
+end
+
 function Pandoc(doc)
   local bloques = {}
   local titulo = nil
@@ -145,5 +156,5 @@ end
 
 return {
   { Pandoc = Pandoc },
-  { CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table },
+  { CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table, Para = Para },
 }

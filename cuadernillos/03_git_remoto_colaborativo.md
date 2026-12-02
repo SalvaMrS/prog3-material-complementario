@@ -205,6 +205,8 @@ GitHub te muestra una página con instrucciones y una URL del estilo `https://gi
 
 > **Ojo:** si marcaste "Add a README" por costumbre, el repo remoto ya tiene un commit y tu primer `push` va a fallar. Más abajo vemos ese error y cómo se arregla.
 
+![Captura real: la portada de un repositorio público en GitHub (el de este taller). Arriba, las pestañas Code, Issues y Pull requests; a la derecha, la descripción y las versiones publicadas.](../capturas/03_github_repo.png)
+
 ### 5.2 Autenticarte (opción principal: HTTPS)
 
 Elegí **una** de las dos formas.
@@ -417,6 +419,8 @@ Refrescá la página de tu repo en GitHub: aparece tu código.
 > **Ojo:** `fatal: Authentication failed` o `remote: Support for password authentication was removed`. Usaste la contraseña de la cuenta. Volvé a la sección 5.2 y autenticate con `gh auth login`, GCM o SSH.
 
 > **Ojo:** `fatal: remote origin already exists.` Ya habías agregado `origin`. Cambiá la URL con `git remote set-url origin <url-nueva>`.
+
+![Captura real: después del `push`, los commits aparecen en GitHub, con autor, fecha y hash.](../capturas/03_github_commits.png)
 
 ### 5.5 `git clone`: traerte un repo ajeno (o el tuyo en otra compu)
 
@@ -750,6 +754,12 @@ git merge --abort
 Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nada. Es seguro mientras el merge siga sin commitear. Después volvés a `git status` y verificás que quedó limpio.
 
 > **Tip:** para ver quién cambió qué antes de decidir, `git log --merge --oneline` y `git diff` ayudan. Y hablar con la otra persona ayuda más que los dos.
+
+![Captura real: `git merge` avisa que hay un conflicto en `notas.py`.](../capturas/03_conflicto_merge.png)
+
+![Captura real: `git status` durante el conflicto: `both modified` marca el archivo a resolver.](../capturas/03_conflicto_status.png)
+
+![Captura real: el archivo en conflicto abierto en Vim. Entre `<<<<<<< HEAD` y `=======` está tu versión; entre `=======` y `>>>>>>> redondeo`, la de la otra rama.](../capturas/03_conflicto_vim.png)
 
 ### 5.10 Recuadro: no subas secretos
 

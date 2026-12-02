@@ -3,6 +3,12 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: capturas reales
+
+- Capturas reales de terminal (git, uv, Vim con un commit y con un conflicto) generadas con `scripts/capturas_terminal.py`: corre los comandos de verdad dentro de tmux y guarda la pantalla.
+- Capturas reales de GitHub (portada del repo, commits y un pull request) con `scripts/capturas_github.py`.
+- Cada captura lleva un epígrafe que explica qué mirar.
+
 ## 2026-12-02: primera versión pública
 
 - Cinco cuadernillos: terminal y Vim de supervivencia (transversal) y encuentros 1 a 4.

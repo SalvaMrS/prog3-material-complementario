@@ -29,7 +29,8 @@ Cada cambio que se sube a `main` recompila los PDF automáticamente (GitHub Acti
 ```
 cuadernillos/   fuentes en Markdown (lo que se edita)
 latex/          plantilla LaTeX, filtro de pandoc, logos y configuración de diagramas
-scripts/        compilar.sh
+scripts/        compilar.sh, capturas_terminal.py, capturas_github.py
+capturas/       capturas reales (PNG) que usan los cuadernillos
 GUIA_ESTILO.md  cómo se escriben los cuadernillos
 ```
 

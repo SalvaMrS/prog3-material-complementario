@@ -317,6 +317,8 @@ git log --author="Tu Nombre"     # solo los de una persona
 git log -p -1                    # el último commit con el diff completo
 ```
 
+![Captura real: `git log --oneline --graph --all` con una rama (`redondeo`) que se integró a `main`.](../capturas/02_log_graph.png)
+
 ### 5.3 `git diff`: qué cambió
 
 Modificá el archivo sin commitear:
@@ -367,6 +369,8 @@ git diff --staged
 | `git diff main mejora` | dos ramas |
 
 > **Ojo:** "hice `git diff` y no sale nada, pero sé que cambié el archivo". Casi seguro está en staging: probá `git diff --staged`. También pasa con archivos nuevos que todavía no se agregaron (Git no los compara hasta que los conoce).
+
+![Captura real: `git diff` muestra en rojo la línea que se fue y en verde la que llegó.](../capturas/02_git_diff.png)
 
 ### 5.4 `git show`: mirar un commit
 
