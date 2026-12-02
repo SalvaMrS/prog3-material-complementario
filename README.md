@@ -9,11 +9,19 @@ Autor: Salvador Sanchez. Licencia: [CC BY-SA 4.0](LICENSE).
 
 | Cuadernillo | Tema |
 |---|---|
-| [00 · Terminal y Vim de supervivencia](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/00_terminal_y_vim_supervivencia.pdf) | Chuleta transversal |
+| [00 · Terminal y Vim de supervivencia](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/00_terminal_y_vim_supervivencia.pdf) | Referencia rápida de comandos |
 | [01 · En mi máquina anda](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/01_entornos_virtuales_y_git.pdf) | Entornos virtuales (`venv`, `uv`) y Git desde el día uno |
 | [02 · Rompí algo que andaba](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/02_git_local.pdf) | Git local: historial, ramas y volver atrás |
 | [03 · Los dos tocamos el mismo archivo](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/03_git_remoto_colaborativo.pdf) | GitHub, pull requests y conflictos |
 | [04 · Me pasaron un proyecto y no corre](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/04_proyecto_reproducible.pdf) | Proyecto reproducible sobre un TP real |
+
+Cada cuadernillo trae ejercicios intercalados y, al final, la sección **Soluciones**.
+
+## Material docente
+
+| Documento | Para qué |
+|---|---|
+| [05 · Guía docente](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/05_guia_docente.pdf) | Plan de cada encuentro, guion de live coding, énfasis, manual de situaciones, inseguridades de los estudiantes y respuestas sugeridas, evaluación formativa y registro docente |
 
 Cada cambio que se sube a `main` recompila los PDF automáticamente (GitHub Actions) y los publica en
 [Releases](https://github.com/SalvaMrS/prog3-taller-herramientas/releases).

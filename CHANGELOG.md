@@ -3,6 +3,15 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: ejercicios, soluciones y guía docente
+
+- Ejercicios intercalados en todos los cuadernillos (formato "Ejercicio N.M"), con la sección Soluciones al final. Las soluciones con comandos se probaron con git y uv reales.
+- Soluciones también para los ejercicios graduados que ya existían.
+- Nueva guía docente (05): plan minuto a minuto de cada encuentro, guion de live coding, manual de situaciones, inseguridades de los estudiantes con respuestas sugeridas, evaluación formativa, uso de IA y registro docente.
+- El contenido dirigido al docente (herramientas para mostrar teclas y notas de enseñanza) se movió de los apuntes de alumnos a la guía docente.
+- "Chuleta" pasa a llamarse "Referencia rápida de comandos".
+- Cada sección empieza en una página nueva.
+
 ## 2026-12-02: capturas reales
 
 - Capturas reales de terminal (git, uv, Vim con un commit y con un conflicto) generadas con `scripts/capturas_terminal.py`: corre los comandos de verdad dentro de tmux y guarda la pantalla.

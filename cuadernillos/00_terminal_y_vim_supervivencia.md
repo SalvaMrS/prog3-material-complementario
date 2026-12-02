@@ -1,11 +1,11 @@
 ---
 title: "Terminal y Vim de supervivencia"
-subtitle: "Chuleta transversal para todo el taller"
+subtitle: "Referencia rápida de comandos para todo el taller"
 ---
 
 # Terminal y Vim de supervivencia
 
-Chuleta transversal para el taller. Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
+Referencia rápida para todo el taller. Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
 
 > **Analogía:** la terminal es el mostrador de un negocio de barrio: le pedís las cosas por su nombre exacto y el que atiende hace justo lo que dijiste, ni más ni menos. Por eso es poderosa y por eso hay que hablarle claro.
 
@@ -48,6 +48,8 @@ $ pwd
 /home/ana/tp-biblioteca/src
 ```
 
+> **Ejercicio 0.1 · Armá la estructura de un TP.** En una carpeta de pruebas, creá `tp-prueba` con una subcarpeta `src`, un archivo `main.py` y otro `src/utils.py` vacío. Copiá `main.py` como `copia.py` y después renombrá `copia.py` a `respaldo.py`. *Terminaste cuando* `ls` dentro de `tp-prueba` muestra `main.py`, `respaldo.py` y `src`, y `ls src` muestra `utils.py`.
+
 ### 1.2. `rm`: la advertencia
 
 > **Ojo: `rm` no tiene papelera.** Lo que borrás con `rm` desaparece, no va a la papelera de reciclaje. Y `rm -r` borra carpetas enteras sin preguntar. Antes de borrar:
@@ -56,6 +58,8 @@ $ pwd
 > - Fijate bien en qué carpeta estás con `pwd`.
 > - **Nunca** copies y pegues un `rm -rf` de internet sin entenderlo. `rm -rf /` o `rm -rf ~` son los clásicos que arruinan tardes (y carreras).
 > - Si está en Git y estaba commiteado, se recupera. Si no, no. Otra razón para commitear seguido.
+
+> **Ejercicio 0.2 · Predecí qué se lleva `rm`.** En una carpeta de pruebas hay tres archivos: `a.tmp`, `b.tmp` y `keep.py`. Antes de ejecutar nada, escribí qué te imprimen `ls *.tmp` y, después, `ls` tras correr `rm *.tmp`. Después comprobalo con los comandos reales. *Terminaste cuando* tu predicción coincide con la salida y podés explicar para qué sirve correr primero `ls` con el mismo patrón.
 
 ### 1.3. Moverse rápido
 
@@ -103,6 +107,8 @@ Ejemplos, parado en `/home/ana/tp-biblioteca`:
 | `../otro-proyecto` | `/home/ana/otro-proyecto` |
 
 Una ruta absoluta funciona en una sola máquina. Una relativa funciona en cualquiera. Por eso en el código siempre **relativas** (esa es la historia del Encuentro 4).
+
+> **Ejercicio 0.3 · ¿Adónde apunta?** Parado en `/home/ana/tp-biblioteca/src`, decí cuál es la ruta absoluta de cada una: `..`, `../../otro-proyecto`, `./utils.py` y `~/main.py`. *Terminaste cuando* tenés las cuatro respuestas y verificaste al menos una creando las carpetas en `/tmp` y usando `realpath ../..` (en PowerShell, `Resolve-Path ../..`).
 
 > **Ojo:** en Windows las rutas usan `\` y en Linux/macOS `/`. En Git Bash y en la mayoría del código Python podés usar `/` en todos lados. Si una ruta tiene espacios, ponela entre comillas: `cd "Mis Documentos"`.
 
@@ -185,6 +191,8 @@ Hacés `git commit` sin `-m` y se abre Vim con el archivo del mensaje.
 
 Si te arrepentís del commit: dejá el mensaje vacío (o `:q!`) y Git aborta con `Aborting commit due to empty commit message.`
 
+> **Ejercicio 0.4 · Tu primer mensaje en Vim.** Abrí un archivo nuevo con `vim mensaje.txt`, escribí `Agrega validacion de datos`, guardá y salí. Después mostrá el contenido con `cat`. *Terminaste cuando* `cat mensaje.txt` imprime exactamente tu frase y sabés qué tecla apretaste justo antes de escribir `:wq`.
+
 ### 2.4. Cómo salir de Vim (con humor)
 
 Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay hasta una pregunta famosa de Stack Overflow con más de dos millones de visitas. No te va a pasar a vos:
@@ -199,39 +207,11 @@ Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay 
 
 > **Tip de Vim:** si querés evitarte todo esto, configurá otro editor para Git: `git config --global core.editor "nano"` (o `"code --wait"` para VS Code). Pero saber salir de Vim sigue valiendo: te lo vas a cruzar en servidores, en `ssh` y en pantallas de otros.
 
----
-
-## 3. Sección para el docente: mostrar las teclas pulsadas
-
-Cuando proyectás la terminal o Vim, el público no ve **qué tecla** apretás, y con Vim eso lo cambia todo (`Esc`, `:wq`, `dd`). Una herramienta que muestre las teclas en pantalla evita el clásico "¿qué apretaste?".
-
-| Sistema | Herramienta | Instalación | Notas |
-|---|---|---|---|
-| Linux con X11 | `screenkey` | Debian/Ubuntu: `sudo apt-get install screenkey`<br/>Arch: `sudo pacman -S screenkey`<br/>Fedora: `sudo dnf install screenkey` | Solo captura aplicaciones X11. No ve las teclas de apps nativas de Wayland. |
-| Linux con Wayland | `showmethekey` | Arch: `sudo pacman -S showmethekey`<br/>Fedora: habilitar el COPR `pesader/showmethekey` y `sudo dnf install showmethekey`<br/>Otras: ver el repositorio | Lee los eventos con libinput, no depende del servidor gráfico. Se abre con `showmethekey-gtk`. Pide contraseña (polkit) para leer los dispositivos de entrada. |
-| macOS | `KeyCastr` | `brew install --cask keycastr` | En macOS 10.15 o más nuevo, habilitarlo en Ajustes > Privacidad y seguridad > Monitorización de entrada. |
-| Windows | `Carnac` | Chocolatey: `cinst carnac`, o bajar el instalador zip desde la página de releases y ejecutar `Setup.exe` | Requiere .NET 4.5.2. Se actualiza solo. |
-
-Cómo saber si estás en X11 o Wayland: `echo $XDG_SESSION_TYPE` imprime `x11` o `wayland`.
-
-Prueba rápida de `screenkey` con ajustes: `screenkey --show-settings` abre el diálogo para elegir posición y tamaño (útil si no hay ícono en la bandeja). Para `showmethekey`: ventana de teclas en pantalla con el interruptor de la app; en el escritorio de Wayland puede que haya que fijarla "siempre visible" con las reglas de ventana de tu compositor (en el repositorio están los pasos para GNOME, KDE, Sway y Hyprland).
-
-> **Ojo:** estas herramientas muestran **todo** lo que tecleás, incluidas contraseñas. Pausalas (o cerralas) antes de entrar a una cuenta o de usar `sudo`. En `showmethekey`, apretar `Alt` dos veces pausa; en `screenkey` se puede desactivar desde el ícono.
-
-### Consejos de proyección
-
-- **Fuente grande:** en la terminal, 20 a 24 pt como mínimo. Desde la última fila del aula tiene que leerse. Para ampliar y reducir rápido: `Ctrl +` y `Ctrl -` (o `Ctrl+Shift++`) en la mayoría de las terminales.
-- **Tema claro y alto contraste:** un proyector deslava los colores. Fondo claro con texto oscuro, sin grises tenues ni verde sobre negro.
-- **Prompt corto:** un prompt largo (usuario, máquina, ruta completa, rama) se come el ancho de la pantalla. Probá `PS1='$ '` en bash, y en PowerShell `function prompt { "PS> " }`. Se pierde al cerrar la terminal, que es lo que querés.
-- **Ventana de teclas visible:** ubicala abajo y a un costado, sin tapar el código.
-- **Un solo comando por vez:** escribí despacio, dejá que se vea el resultado y recién ahí seguí.
-- **Pantalla limpia:** `clear` o `Ctrl+L` antes de cada ejemplo nuevo.
-- **Vim:** `:set number` muestra números de línea; sirve para señalar "mirá la línea 12".
-- **Probar antes:** hacé un ensayo con el proyector real, que la resolución cambia lo que se ve.
+> **Ejercicio 0.5 · Elegí cómo salir.** Abriste `vim main.py` por error, tipeaste un par de teclas y modificaste el archivo sin querer. Elegí cuál de estas opciones usás para irte sin tocar nada y justificá por qué las otras no sirven o son riesgosas: `:q`, `:wq`, `:q!` y `ZZ`. *Terminaste cuando* elegiste una, nombraste el mensaje que da `:q` en este caso y comprobaste en una copia de prueba que `main.py` queda igual.
 
 ---
 
-## 4. Chuleta de una hoja
+## 3. Referencia rápida en una hoja
 
 | Terminal | | Vim | |
 |---|---|---|---|
@@ -250,13 +230,116 @@ Prueba rápida de `screenkey` con ajustes: `screenkey --show-settings` abre el d
 
 ---
 
+## 4. Soluciones
+
+Probadas con comandos reales en una carpeta temporal. Intentá antes por tu cuenta: la terminal perdona más de lo que parece (salvo `rm`).
+
+### Ejercicio 0.1
+
+```bash
+mkdir -p tp-prueba/src
+cd tp-prueba
+touch main.py src/utils.py
+cp main.py copia.py
+mv copia.py respaldo.py
+ls
+ls src
+```
+
+Salida esperada:
+
+```text
+main.py  respaldo.py  src
+utils.py
+```
+
+`mkdir -p` crea también las carpetas intermedias; `cp` deja el original y `mv` renombra. En PowerShell: `New-Item main.py` en lugar de `touch`. Error típico: hacer `touch src/utils.py` antes de que exista `src`, que da `touch: cannot touch 'src/utils.py': No such file or directory`.
+
+### Ejercicio 0.2
+
+```bash
+touch a.tmp b.tmp keep.py
+ls *.tmp
+rm *.tmp
+ls
+```
+
+```text
+a.tmp  b.tmp
+keep.py
+```
+
+La terminal expande `*.tmp` a la lista de archivos que coinciden, así que `ls *.tmp` te muestra exactamente lo que `rm *.tmp` va a borrar. Eso es lo que hace útil la prueba previa. Error típico: escribir `rm * .tmp` (con un espacio de más): borra **todo** y después se queja de `.tmp`.
+
+### Ejercicio 0.3
+
+| Ruta | Absoluta |
+|---|---|
+| `..` | `/home/ana/tp-biblioteca` |
+| `../../otro-proyecto` | `/home/ana/otro-proyecto` |
+| `./utils.py` | `/home/ana/tp-biblioteca/src/utils.py` |
+| `~/main.py` | `/home/ana/main.py` |
+
+Para verificar con carpetas de prueba:
+
+```bash
+mkdir -p /tmp/ana/tp-biblioteca/src /tmp/ana/otro-proyecto
+cd /tmp/ana/tp-biblioteca/src
+realpath ../../otro-proyecto
+```
+
+```text
+/tmp/ana/otro-proyecto
+```
+
+Cada `..` sube un nivel; `.` es la carpeta actual; `~` es tu carpeta personal sin importar dónde estés. Error típico: contar mal los `..` (uno sube a `tp-biblioteca`, dos a `ana`).
+
+### Ejercicio 0.4
+
+```bash
+vim mensaje.txt
+```
+
+Dentro de Vim: `i`, escribir la frase, `Esc`, `:wq` y `Enter`. Después:
+
+```bash
+cat mensaje.txt
+```
+
+```text
+Agrega validacion de datos
+```
+
+Justo antes de `:wq` apretás `Esc` para volver al modo Normal: los comandos con `:` no se escriben en modo Insertar. Error típico: escribir `:wq` sin haber apretado `Esc` y encontrar el texto `:wq` dentro del archivo. En ese caso, `Esc`, borrá la línea con `dd` y repetí.
+
+### Ejercicio 0.5
+
+La opción es `:q!` (con `Enter`), después de `Esc`. Las otras:
+
+- `:q`: Vim se niega con `E37: No write since last change (add ! to override)`, justamente porque hay cambios.
+- `:wq` y `ZZ`: guardan los cambios accidentales, lo contrario de lo que querés.
+
+Para comprobarlo:
+
+```bash
+cp main.py prueba.py
+vim prueba.py
+cmp main.py prueba.py && echo igual
+```
+
+Después de modificar y salir con `:q!`:
+
+```text
+igual
+```
+
+`cmp` no imprime nada si los archivos son idénticos, así que el `echo` confirma que no cambió. Error típico: cerrar la terminal a los manotazos; con `Esc` y `:q!` alcanza.
+
+---
+
 ## 5. Referencias
 
 - Vim, manual de usuario, "Capítulo 2: Editing a little bit": <https://vimhelp.org/usr_02.txt.html>
 - Vim, índice de ayuda: <https://vimhelp.org/>
-- screenkey, repositorio y README: <https://gitlab.com/screenkey/screenkey>
-- showmethekey, repositorio y README: <https://github.com/AlynxZhou/showmethekey>
-- KeyCastr, repositorio: <https://github.com/keycastr/keycastr>
-- Carnac, repositorio: <https://github.com/Code52/carnac>
 - Microsoft Learn, alias de PowerShell (`about_Aliases`): <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_aliases>
 - GNU Coreutils, manual (ls, cp, mv, rm): <https://www.gnu.org/software/coreutils/manual/>

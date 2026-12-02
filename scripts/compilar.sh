@@ -15,6 +15,7 @@ etiqueta() {
     02) echo "Encuentro 2|7C3AED" ;;
     03) echo "Encuentro 3|059669" ;;
     04) echo "Encuentro 4|D97706" ;;
+    05) echo "Guía docente|0F766E" ;;
     *)  echo "Cuadernillo|2563EB" ;;
   esac
 }
