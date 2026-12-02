@@ -1,11 +1,13 @@
 ---
-title: "Encuentro 4: Me pasaron un proyecto y no corre"
+title: "Módulo 4: Me pasaron un proyecto y no corre"
 subtitle: "Proyecto reproducible sobre un TP real: uv, README y pull request"
 ---
 
-# Encuentro 4: "Me pasaron un proyecto y no corre"
+# Módulo 4: "Me pasaron un proyecto y no corre"
 
 Integración sobre un TP real: reproducir un proyecto ajeno con `uv`, escribir un buen README y proponer una mejora por pull request.
+
+Módulo 4 del material complementario de Programación 3, TUIA (FCEIA, UNR). Es autosuficiente: lo trabajás por tu cuenta, a tu ritmo, y traés tus dudas a la clase de consulta.
 
 ---
 
@@ -37,7 +39,7 @@ Esto le pasa a todo el mundo, y casi nunca es culpa de nadie en particular: el p
 
 ## 2. Qué vas a lograr
 
-Al terminar este encuentro vas a poder:
+Al terminar este módulo vas a poder:
 
 1. Leer un repositorio ajeno y **detectar cómo declara sus dependencias** (`requirements.txt`, `pyproject.toml`, `uv.lock`).
 2. **Reproducir el entorno** con `uv` en pocos comandos, incluyendo la versión de Python correcta.
@@ -45,11 +47,13 @@ Al terminar este encuentro vas a poder:
 4. **Escribir un README** que diga cómo instalar, cómo correr y cómo probar.
 5. **Mejorar el proyecto en una rama** y proponer el cambio con un **pull request**.
 
+Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
+
 ---
 
 ## 3. Antes de empezar
 
-Este encuentro integra todo lo anterior. Necesitás tener funcionando:
+Este módulo integra todo lo anterior. Necesitás tener funcionando:
 
 | Herramienta | Para qué | Cómo verificar |
 |---|---|---|
@@ -97,9 +101,9 @@ Después, una sola vez: `gh auth login`. Si no querés instalar `gh`, el PR se p
 
 ### El proyecto de práctica
 
-Para el taller el docente te va a pasar el enlace a un repositorio de práctica, un TP ficticio llamado `tp-biblioteca` (un programa que lee un CSV de libros y muestra estadísticas). Tiene a propósito varios problemas. En esta guía lo llamamos `tp-biblioteca`; reemplazá la URL por la que te den.
+Para practicar se usa un repositorio de práctica (pedí el enlace en la clase de consulta), un TP ficticio llamado `tp-biblioteca` (un programa que lee un CSV de libros y muestra estadísticas). Tiene a propósito varios problemas. En esta guía lo llamamos `tp-biblioteca`; reemplazá la URL por la que te den.
 
-> **Ojo:** nunca ejecutes código desconocido de internet en tu máquina sin mirarlo antes. Con un TP del taller o de un compañero no hay problema, pero acostumbrate a *leer antes de correr*. Justamente de eso trata el primer paso.
+> **Ojo:** nunca ejecutes código desconocido de internet en tu máquina sin mirarlo antes. Con un TP de práctica o de un compañero no hay problema, pero acostumbrate a *leer antes de correr*. Justamente de eso trata el primer paso.
 
 ---
 
@@ -177,7 +181,7 @@ La idea: si hay `pyproject.toml` (y mejor aún `uv.lock`), `uv sync` hace todo. 
 
 ### 4.4. Diagnóstico: leer el error, formular hipótesis
 
-El método es siempre el mismo, y es lo más valioso de este encuentro:
+El método es siempre el mismo, y es lo más valioso de este módulo:
 
 1. **Leé el error de abajo hacia arriba.** La última línea dice *qué* pasó; las de arriba dicen *dónde*.
 2. **Copiá el mensaje textual**, no lo parafrasees.
@@ -275,7 +279,7 @@ Installed 12 packages in 1.2s
  ...
 ```
 
-Qué significa: `uv venv` creó la carpeta `.venv` (el entorno virtual del Encuentro 1) y `uv pip install -r` instaló la lista. Fijate que dice qué Python eligió: guardá ese dato.
+Qué significa: `uv venv` creó la carpeta `.venv` (el entorno virtual del Módulo 1) y `uv pip install -r` instaló la lista. Fijate que dice qué Python eligió: guardá ese dato.
 
 Para correr sin activar el entorno, usá `uv run`:
 
@@ -283,7 +287,7 @@ Para correr sin activar el entorno, usá `uv run`:
 uv run python main.py
 ```
 
-Si preferís activarlo a mano como en el Encuentro 1:
+Si preferís activarlo a mano como en el Módulo 1:
 
 ```bash
 source .venv/bin/activate        # Linux y macOS
@@ -494,7 +498,7 @@ Comparación rápida:
 
 ### Paso 6: arreglar y comprobar que anda
 
-Con las hipótesis confirmadas, vamos a trabajar **en una rama**, no en `main` (Encuentro 2). Antes, por si no sos colaborador del repo, hacé un **fork** en GitHub (botón *Fork*) y cloná *tu* fork. Si el repo es tuyo, salteá el fork.
+Con las hipótesis confirmadas, vamos a trabajar **en una rama**, no en `main` (Módulo 2). Antes, por si no sos colaborador del repo, hacé un **fork** en GitHub (botón *Fork*) y cloná *tu* fork. Si el repo es tuyo, salteá el fork.
 
 ```bash
 git switch -c mejora/reproducibilidad
@@ -629,7 +633,7 @@ Checklist de calidad del README:
 
 ### Paso 8: commits, push y pull request
 
-Hacemos commits chicos y con mensaje claro (Encuentros 1 y 2):
+Hacemos commits chicos y con mensaje claro (Módulos 1 y 2):
 
 ```bash
 git add main.py data/ .gitignore
@@ -649,7 +653,7 @@ Salida típica de cada commit:
 
 > **Tip de Vim:** si escribís `git commit` sin `-m`, se abre un editor (a menudo Vim). Escribí el mensaje con `i`, apretá `Esc`, y guardá y salí con `:wq`. Si te trabaste, mirá el cuadernillo 00, *Terminal y Vim de supervivencia*.
 
-Subimos la rama (Encuentro 3):
+Subimos la rama (Módulo 3):
 
 ```bash
 git push -u origin mejora/reproducibilidad

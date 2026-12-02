@@ -3,6 +3,13 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: enfoque de material complementario
+
+- El material deja de presentarse como un taller aparte: es material complementario de Programación 3 para las clases de consulta.
+- Cada cuadernillo pasa a ser un "Módulo N" (antes "Encuentro N").
+- Nuevo **Banco de dudas** para el alumno: errores frecuentes por mensaje textual, por qué pasan, cómo se resuelven y qué traer a la consulta.
+- Guía docente: nuevo capítulo de atención de consultas (protocolo, escalera de ayuda, preguntas diagnósticas, consultas simultáneas y asincrónicas, registro de dudas).
+
 ## 2026-12-02: ejercicios, soluciones y guía docente
 
 - Ejercicios intercalados en todos los cuadernillos (formato "Ejercicio N.M"), con la sección Soluciones al final. Las soluciones con comandos se probaron con git y uv reales.

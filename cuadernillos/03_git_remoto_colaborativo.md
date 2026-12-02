@@ -1,13 +1,13 @@
 ---
-title: "Encuentro 3: Los dos tocamos el mismo archivo"
+title: "Módulo 3: Los dos tocamos el mismo archivo"
 subtitle: "Git remoto y colaborativo con GitHub"
 ---
 
-# Encuentro 3: "Los dos tocamos el mismo archivo"
+# Módulo 3: "Los dos tocamos el mismo archivo"
 
 **Git remoto y colaborativo con GitHub**
 
-Taller de consulta de Programación 3, TUIA (FCEIA, UNR).
+Módulo 3 del material complementario de Programación 3, TUIA (FCEIA, UNR). Es autosuficiente: lo trabajás por tu cuenta, a tu ritmo, y traés tus dudas a la clase de consulta.
 
 ## 1. Problema de arranque
 
@@ -15,19 +15,21 @@ Lunes a la noche. Vos y tu compañera de TP tienen que entregar el miércoles. E
 
 Nadie sabe cuál es el bueno. Alguien pisa el trabajo del otro, y el que pisó dice "pero en mi máquina andaba".
 
-Git local (Encuentro 2) te salva a vos de vos mismo. Para salvarte **del equipo** (en el buen sentido) hace falta un lugar común donde vivan los cambios de todos y reglas claras para combinarlos. Ese lugar es un **repositorio remoto**, y hoy usamos GitHub.
+Git local (Módulo 2) te salva a vos de vos mismo. Para salvarte **del equipo** (en el buen sentido) hace falta un lugar común donde vivan los cambios de todos y reglas claras para combinarlos. Ese lugar es un **repositorio remoto**, y hoy usamos GitHub.
 
 > Spoiler: los conflictos de merge no son un error ni un castigo. Son Git diciéndote "acá dos personas opinaron distinto y necesito que decidas vos". Hoy los vamos a provocar a propósito, para que cuando aparezcan de verdad no te agarren de sorpresa.
 
 ## 2. Qué vas a lograr
 
-Al terminar este encuentro vas a poder:
+Al terminar este módulo vas a poder:
 
 1. Crear una cuenta y un repositorio en GitHub, y autenticarte desde la terminal sin ponerle la contraseña cada cinco minutos.
 2. Conectar un repo local con uno remoto (`git remote`, `git push -u`) y traerte cambios ajenos (`git clone`, `git fetch`, `git pull`).
 3. Trabajar con ramas y **pull requests**: abrir uno, revisarlo con comentarios, aprobarlo y mergearlo.
 4. Reconocer un conflicto de merge, leer los marcadores `<<<<<<<`, resolverlo y terminar el merge (o abortarlo).
 5. Escribir una descripción de PR que otra persona pueda leer sin tener que preguntarte nada, y no subir nunca un secreto por accidente.
+
+Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
 
 ## 3. Antes de empezar
 
@@ -83,7 +85,7 @@ gh version 2.x.x (2026-xx-xx)
 
 ### 3.3 Presentarte ante Git (una sola vez)
 
-Si lo hiciste en el Encuentro 1, saltealo. Si no:
+Si lo hiciste en el Módulo 1, saltealo. Si no:
 
 ```bash
 git config --global user.name "Tu Nombre"
@@ -196,16 +198,16 @@ En esta parte lo hacés solo/a. El ejercicio central de a dos viene después (se
 2. Confirmá el mail (te llega un código).
 3. Activá la verificación en dos pasos (Settings, "Password and authentication"). Es el momento de hacerlo, no después de que te hackeen.
 4. Arriba a la derecha, botón **+**, **New repository**.
-   - Repository name: `taller-git-remoto`
+   - Repository name: `practica-git-remoto`
    - Visibilidad: **Public** (más simple para el ejercicio en parejas) o Private.
    - **No** marques "Add a README" ni `.gitignore`: vamos a subir un repo que ya existe en tu compu y GitHub debe estar vacío.
 5. **Create repository.**
 
-GitHub te muestra una página con instrucciones y una URL del estilo `https://github.com/tu-usuario/taller-git-remoto.git`. Dejala abierta.
+GitHub te muestra una página con instrucciones y una URL del estilo `https://github.com/tu-usuario/practica-git-remoto.git`. Dejala abierta.
 
 > **Ojo:** si marcaste "Add a README" por costumbre, el repo remoto ya tiene un commit y tu primer `push` va a fallar. Más abajo vemos ese error y cómo se arregla.
 
-![Captura real: la portada de un repositorio público en GitHub (el de este taller). Arriba, las pestañas Code, Issues y Pull requests; a la derecha, la descripción y las versiones publicadas.](../capturas/03_github_repo.png)
+![Captura real: la portada de un repositorio público en GitHub (el de este material). Arriba, las pestañas Code, Issues y Pull requests; a la derecha, la descripción y las versiones publicadas.](../capturas/03_github_repo.png)
 
 ### 5.2 Autenticarte (opción principal: HTTPS)
 
@@ -320,13 +322,13 @@ Con SSH, las URL de los repos son `git@github.com:usuario/repo.git` en vez de `h
 Armamos un programa Python chiquito.
 
 ```bash
-mkdir taller-git-remoto
-cd taller-git-remoto
+mkdir practica-git-remoto
+cd practica-git-remoto
 git init
 ```
 
 ```text
-Initialized empty Git repository in /.../taller-git-remoto/.git/
+Initialized empty Git repository in /.../practica-git-remoto/.git/
 ```
 
 Creá `notas.py` con este contenido:
@@ -382,13 +384,13 @@ git branch -M main
 Ahora el vínculo con GitHub. Copiá la URL de tu repo vacío:
 
 ```bash
-git remote add origin https://github.com/tu-usuario/taller-git-remoto.git
+git remote add origin https://github.com/tu-usuario/practica-git-remoto.git
 git remote -v
 ```
 
 ```text
-origin  https://github.com/tu-usuario/taller-git-remoto.git (fetch)
-origin  https://github.com/tu-usuario/taller-git-remoto.git (push)
+origin  https://github.com/tu-usuario/practica-git-remoto.git (fetch)
+origin  https://github.com/tu-usuario/practica-git-remoto.git (push)
 ```
 
 Significa: "existe un remoto apodado `origin`, y lo uso para bajar (fetch) y para subir (push)". `git remote add` no sube nada todavía; solo guarda el apodo.
@@ -405,7 +407,7 @@ git push -u origin main
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
 Writing objects: 100% (4/4), 412 bytes | 412.00 KiB/s, done.
-To https://github.com/tu-usuario/taller-git-remoto.git
+To https://github.com/tu-usuario/practica-git-remoto.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
@@ -430,7 +432,7 @@ Refrescá la página de tu repo en GitHub: aparece tu código.
 
 ```bash
 cd ..
-git clone https://github.com/tu-usuario/taller-git-remoto.git copia-de-prueba
+git clone https://github.com/tu-usuario/practica-git-remoto.git copia-de-prueba
 ```
 
 ```text
@@ -536,7 +538,7 @@ git push -u origin mejora/redondear-promedio
 
 ```text
 remote: Create a pull request for 'mejora/redondear-promedio' on GitHub by visiting:
-remote:      https://github.com/tu-usuario/taller-git-remoto/pull/new/mejora/redondear-promedio
+remote:      https://github.com/tu-usuario/practica-git-remoto/pull/new/mejora/redondear-promedio
  * [new branch]      mejora/redondear-promedio -> mejora/redondear-promedio
 ```
 
@@ -550,9 +552,9 @@ gh pr create --title "Redondea el promedio a 2 decimales" --body "Ver descripci�
 ```
 
 ```text
-Creating pull request for mejora/redondear-promedio into main in tu-usuario/taller-git-remoto
+Creating pull request for mejora/redondear-promedio into main in tu-usuario/practica-git-remoto
 
-https://github.com/tu-usuario/taller-git-remoto/pull/1
+https://github.com/tu-usuario/practica-git-remoto/pull/1
 ```
 
 Con `gh pr create` sin flags, te hace las preguntas de forma interactiva. Otros comandos útiles: `gh pr list`, `gh pr view 1`, `gh pr checkout 1` (para probar el PR de otra persona en tu compu).
@@ -839,13 +841,13 @@ El programa es el `notas.py` de la sección 5.3. Los dos van a modificar **la mi
 
 ### Paso 0: preparación
 
-1. **Ana** tiene el repo `taller-git-remoto` del paso 5 (con `main` subido). Si no, rehacé los pasos 5.3 y 5.4.
+1. **Ana** tiene el repo `practica-git-remoto` del paso 5 (con `main` subido). Si no, rehacé los pasos 5.3 y 5.4.
 2. Ana invita a Beto: en GitHub, repo, **Settings**, **Collaborators**, **Add people**, y pone el usuario de Beto. (Alternativa: `gh api` o simplemente hacerlo desde la web.) Beto acepta la invitación (le llega un mail, o entra desde sus notificaciones).
 3. **Beto** clona el repo:
 
    ```bash
-   git clone https://github.com/usuario-de-ana/taller-git-remoto.git
-   cd taller-git-remoto
+   git clone https://github.com/usuario-de-ana/practica-git-remoto.git
+   cd practica-git-remoto
    ```
 
 4. Los dos verifican que corre: `python notas.py` debe imprimir `Promedio: 7.5`.
@@ -1085,15 +1087,15 @@ Los corchetes `[origin/main]` son la prueba de que el seguimiento quedó. **Erro
 ### Ejercicio 3.3
 
 ```bash
-git clone https://github.com/tu-usuario/taller-git-remoto.git tp-copia
+git clone https://github.com/tu-usuario/practica-git-remoto.git tp-copia
 cd tp-copia
 git remote -v
 git branch -vv
 ```
 
 ```text
-origin	https://github.com/tu-usuario/taller-git-remoto.git (fetch)
-origin	https://github.com/tu-usuario/taller-git-remoto.git (push)
+origin	https://github.com/tu-usuario/practica-git-remoto.git (fetch)
+origin	https://github.com/tu-usuario/practica-git-remoto.git (push)
 * main e318421 [origin/main] Programa inicial
 ```
 

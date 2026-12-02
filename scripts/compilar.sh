@@ -10,12 +10,13 @@ if git rev-parse --short HEAD >/dev/null 2>&1; then VERSION="$VERSION · $(git r
 
 etiqueta() {
   case "$1" in
-    00) echo "Material transversal|64748B" ;;
-    01) echo "Encuentro 1|2563EB" ;;
-    02) echo "Encuentro 2|7C3AED" ;;
-    03) echo "Encuentro 3|059669" ;;
-    04) echo "Encuentro 4|D97706" ;;
+    00) echo "Referencia transversal|64748B" ;;
+    01) echo "Módulo 1|2563EB" ;;
+    02) echo "Módulo 2|7C3AED" ;;
+    03) echo "Módulo 3|059669" ;;
+    04) echo "Módulo 4|D97706" ;;
     05) echo "Guía docente|0F766E" ;;
+    06) echo "Banco de dudas|BE185D" ;;
     *)  echo "Cuadernillo|2563EB" ;;
   esac
 }
@@ -35,7 +36,7 @@ for md in "${archivos[@]}"; do
     -V etiqueta="$etq" -V color="$color" -V assets="$PWD/latex/assets" \
     -V materia="Programación 3" \
     -V carrera="Tecnicatura Universitaria en Inteligencia Artificial" \
-    -V espacio="Taller de herramientas de trabajo · Clases de consulta" \
+    -V espacio="Material complementario · Clases de consulta" \
     -V autor="Salvador Sanchez" \
     -V institucion="Facultad de Ciencias Exactas, Ingeniería y Agrimensura · Universidad Nacional de Rosario" \
     -V version="$VERSION" -V repo="$REPO_URL" \

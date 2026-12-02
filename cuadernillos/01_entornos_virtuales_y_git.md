@@ -1,11 +1,13 @@
 ---
-title: "Encuentro 1: En mi máquina anda"
+title: "Módulo 1: En mi máquina anda"
 subtitle: "Entornos virtuales (venv y uv) y Git desde el día uno"
 ---
 
-# Encuentro 1: "En mi máquina anda"
+# Módulo 1: "En mi máquina anda"
 
 Entornos virtuales con `venv` y `uv`, y Git desde el día uno.
+
+Módulo 1 del material complementario de Programación 3, TUIA (FCEIA, UNR). Es autosuficiente: lo trabajás por tu cuenta, a tu ritmo, y traés tus dudas a la clase de consulta.
 
 ## 1. Problema de arranque
 
@@ -28,19 +30,21 @@ Le contestás lo de siempre: **"Qué raro, en mi máquina anda."** Ella te conte
 
 Y hay un cuarto problema, más silencioso: ayer cambiaste tres archivos, rompiste algo, y ahora no te acordás cuál era la versión que andaba. Eso lo resuelve **Git**.
 
-Este encuentro ataca los dos problemas juntos, porque son hermanos: **un proyecto reproducible es un proyecto cuyo código está versionado y cuyo entorno se puede reconstruir con un solo comando**.
+Este módulo ataca los dos problemas juntos, porque son hermanos: **un proyecto reproducible es un proyecto cuyo código está versionado y cuyo entorno se puede reconstruir con un solo comando**.
 
 ![Captura real: el mismo síntoma con otra librería. Python no encuentra `pandas` porque nunca se instaló en este entorno.](../capturas/01_modulenotfound.png)
 
 ## 2. Qué vas a lograr
 
-Al terminar este encuentro vas a poder:
+Al terminar este módulo vas a poder:
 
 1. Explicar qué es un entorno virtual y crear uno con `python -m venv` y con `uv`.
 2. Armar un proyecto con `uv init`, agregarle dependencias con `uv add` y correrlo con `uv run`.
 3. Configurar Git por primera vez y versionar un proyecto con `git init`, `git status`, `git add` y `git commit`.
 4. Escribir un `.gitignore` y justificar por qué `.venv` no se versiona y `uv.lock` sí.
 5. Reproducir el proyecto de otra persona con `uv sync` y sobrevivir al editor Vim cuando Git lo abre sin avisar.
+
+Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
 
 ## 3. Antes de empezar
 
