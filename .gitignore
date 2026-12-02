@@ -1,0 +1,6 @@
+build/
+pdf/
+latex/figuras/
+node_modules/
+.env
+*.log

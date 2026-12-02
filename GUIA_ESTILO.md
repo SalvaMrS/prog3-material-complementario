@@ -1,0 +1,29 @@
+# Guía de estilo de los cuadernillos
+
+Contexto: taller en las clases de consulta de Programación 3, TUIA (FCEIA, UNR). Unos 15 estudiantes de 3.er cuatrimestre que programan en Python. Ya usaron la terminal y vieron Git en el 1.er cuatrimestre, pero no lo usan. No hay servidor: cada estudiante trabaja en su propia computadora (Windows, Linux o macOS) o en una del laboratorio de la facultad.
+
+Secuencia del taller:
+1. Encuentro 1: entornos virtuales (venv y uv) y Git desde el día uno (init, add, commit, .gitignore).
+2. Encuentro 2: Git local (log, diff, restore, ramas, merge, volver atrás).
+3. Encuentro 3: Git remoto y colaborativo (GitHub, clone, push, pull, pull requests, conflictos).
+4. Encuentro 4: integración sobre un TP real (reproducir un proyecto ajeno con uv, PR con mejora).
+Transversal: la terminal y Vim se enseñan al pasar, cuando aparecen (por ejemplo, git commit sin -m abre Vim).
+
+Reglas de redacción:
+- Español rioplatense, tuteo con voseo ("abrí", "probá"). Tono cercano y claro, como un ayudante que explica bien.
+- Súper didáctico: cada concepto con una analogía, un ejemplo concreto y qué se ve en pantalla.
+- Humor liviano: 1 o 2 chistes o comentarios graciosos por sección, nunca a costa del estudiante.
+- Estructura de cada cuadernillo:
+  1. Problema de arranque (una situación real de la cursada, ej. "en mi máquina anda").
+  2. Qué vas a lograr (3 a 5 objetivos concretos).
+  3. Antes de empezar (requisitos e instalación en Windows, Linux y macOS).
+  4. Conceptos con diagramas en texto o mermaid.
+  5. Paso a paso guiado: cada comando en bloque de código, con la salida esperada y qué significa.
+  6. Recuadros "Ojo" (errores frecuentes con el mensaje de error textual y cómo se arregla) y "Tip de terminal" / "Tip de Vim" cuando corresponda.
+  7. Ejercicios graduados: básicos, intermedios y un desafío, con criterio de "terminaste cuando...". Sin soluciones completas; poné pistas.
+  8. Chuleta final de comandos (tabla de una página).
+  9. Para seguir aprendiendo: referencias externas reales y verificadas (título y URL).
+- Comandos exactos y probados mentalmente; versiones actuales (Python 3.12+, uv actual, git 2.40+, rama main).
+- Markdown estándar compatible con pandoc. Recuadros con blockquote: "> **Ojo:** ...".
+- Extensión orientativa: 8 a 15 páginas por cuadernillo.
+- Usar material de internet como referencia y citarlo al final, pero escribir texto propio (no copiar párrafos).
