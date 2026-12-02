@@ -1,11 +1,11 @@
 ---
 title: "Terminal y Vim de supervivencia"
-subtitle: "Referencia rápida de comandos para todo el taller"
+subtitle: "Referencia rápida de comandos para todo el material complementario"
 ---
 
 # Terminal y Vim de supervivencia
 
-Referencia rápida para todo el taller. Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
+Referencia rápida para todo el material complementario de Programación 3, pensada para consultarla por tu cuenta y traer tus dudas a la clase de consulta. Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
 
 > **Analogía:** la terminal es el mostrador de un negocio de barrio: le pedís las cosas por su nombre exacto y el que atiende hace justo lo que dijiste, ni más ni menos. Por eso es poderosa y por eso hay que hablarle claro.
 
@@ -106,7 +106,7 @@ Ejemplos, parado en `/home/ana/tp-biblioteca`:
 | `src/utils.py` | `/home/ana/tp-biblioteca/src/utils.py` |
 | `../otro-proyecto` | `/home/ana/otro-proyecto` |
 
-Una ruta absoluta funciona en una sola máquina. Una relativa funciona en cualquiera. Por eso en el código siempre **relativas** (esa es la historia del Encuentro 4).
+Una ruta absoluta funciona en una sola máquina. Una relativa funciona en cualquiera. Por eso en el código siempre **relativas** (esa es la historia del Módulo 4).
 
 > **Ejercicio 0.3 · ¿Adónde apunta?** Parado en `/home/ana/tp-biblioteca/src`, decí cuál es la ruta absoluta de cada una: `..`, `../../otro-proyecto`, `./utils.py` y `~/main.py`. *Terminaste cuando* tenés las cuatro respuestas y verificaste al menos una creando las carpetas en `/tmp` y usando `realpath ../..` (en PowerShell, `Resolve-Path ../..`).
 

@@ -1,19 +1,22 @@
 ---
-title: "Guía docente: el apunte del profesor"
-subtitle: "Cómo dar el taller: plan, énfasis, situaciones e inseguridades"
+title: "Guía docente"
+subtitle: "Cómo dictar el material complementario y atender las dudas de cada alumno"
 ---
 
 # Guía docente
 
-Este es el apunte que me hubiera gustado tener la primera vez que di un taller de herramientas: no qué enseñar (eso está en los cinco cuadernillos), sino **cómo** darlo. Qué tipear, qué decir en voz alta, dónde conviene equivocarse a propósito, qué hacer cuando la compu del laboratorio se reinicia y se lleva todo, y qué contestarle a alguien que te dice bajito "yo no soy de sistemas".
+Este es el apunte para dictar el **material complementario de Programación 3** en las **clases de consulta**. No es una materia aparte ni un curso paralelo: son cuatro módulos de herramientas (entornos, Git local, Git remoto y un proyecto reproducible) que se trabajan en el horario de consulta, pegados a los TP de la materia. Qué enseñar ya está en los módulos y en el banco de dudas; esta guía cuenta **cómo** hacerlo y sirve para dos cosas:
 
-Está escrito para quien da el taller (docente, JTP o ayudante) y para quien lo herede. Si sos ayudante y es tu primera vez: tranqui, nadie nace sabiendo coordinar quince terminales a la vez.
+1. **Dictar cada módulo en una clase de consulta**: qué tipear, qué decir en voz alta, dónde conviene equivocarse a propósito y qué hacer cuando la compu del laboratorio se reinicia y se lleva todo.
+2. **Resolver la duda de cada alumno**: cómo atender una consulta individual sin quitarle el teclado, cómo diagnosticar con preguntas, cómo manejar diez manos levantadas a la vez y qué contestarle a alguien que te dice bajito "yo no soy de sistemas".
 
-## 1. Cómo usar esta guía y principios del taller
+Está escrita para quien atiende las consultas (docente, JTP o ayudante) y para quien lo herede. Si sos ayudante y es tu primera vez: tranqui, nadie nace sabiendo coordinar quince terminales a la vez.
+
+## 1. Cómo usar esta guía y principios de trabajo
 
 ### 1.1. Cómo está organizada
 
-Secciones 2 y 3: checklists previas. Secciones 4 a 7: un capítulo por encuentro (plan minuto a minuto con los ejercicios de cada momento, guion de live coding, énfasis, errores típicos, señales de alarma, cierre y ajustes de tiempo). Sección 8: manual de situaciones, para buscar cuando algo se tuerce. Sección 9: inseguridades de los estudiantes. Secciones 10 a 13: errores del docente, evaluación formativa, IA y registro docente. Sección 14: anexos.
+La guía responde a las dos preguntas de arriba. Para **dictar cada módulo**: secciones 2 y 3, checklists previas; secciones 4 a 7, un capítulo por módulo (plan minuto a minuto de la clase de consulta con los ejercicios de cada momento, guion de live coding, énfasis, errores típicos, señales de alarma, cierre y ajustes de tiempo). Para **resolver las dudas de cada alumno**: sección 8, atención de consultas (el capítulo central: protocolo, preguntas diagnósticas, escalera de ayuda y registro); sección 9, manual de situaciones, para buscar cuando algo se tuerce; sección 10, inseguridades de los estudiantes. Secciones 11 a 14: errores del docente, evaluación formativa, IA y registro docente. Sección 15: anexos.
 
 Recuadros: **Énfasis** (lo que no puede faltar), **Tiempo** (reloj y dónde recortar), **Decí** (frases para el aula), **Checklist** (para tildar), **Situación** (algo que pasa y cómo resolverlo), **Inseguridad** (lo que dice o piensa un estudiante) y **Respuesta sugerida** (qué contestar).
 
@@ -21,34 +24,34 @@ Los ejercicios se citan como en los cuadernillos: **1.3** es el ejercicio interc
 
 ### 1.2. El contexto en dos líneas
 
-Unos 15 estudiantes de 3.er cuatrimestre de la TUIA (FCEIA, UNR), en las clases de consulta de Programación 3. Programan en Python, vieron la terminal y Git en primer año y casi no los usan. **No hay servidor**: cada uno trabaja en su compu (Windows, Linux o macOS) o en una del laboratorio. Cuatro encuentros de 90 minutos en las semanas 2, 4, 6 y 8, ninguno en semana de parcial, con consultas aplicadas en el medio.
+Unos 15 estudiantes de 3.er cuatrimestre de la TUIA (FCEIA, UNR), en las clases de consulta de Programación 3. Programan en Python, vieron la terminal y Git en primer año y casi no los usan. **No hay servidor**: cada uno trabaja en su compu (Windows, Linux o macOS) o en una del laboratorio. Cuatro módulos, cada uno dictado en una clase de consulta de 90 minutos en las semanas 2, 4, 6 y 8, ninguna en semana de parcial, con consultas aplicadas en el medio.
 
-| Sem. | Encuentro | Problema de arranque | Cuadernillo |
+| Sem. | Módulo | Problema de arranque | Cuadernillo |
 |---|---|---|---|
 | 2 | 1 | "En mi máquina anda" | 01 + 00 |
 | 4 | 2 | "Rompí algo que andaba y no sé volver" | 02 + 00 |
 | 6 | 3 | "Los dos tocamos el mismo archivo" | 03 + 00 |
 | 8 | 4 | "Me pasaron un proyecto y no corre" | 04 + 00 |
 
-El cuadernillo 00 ("Terminal y Vim de supervivencia") no tiene encuentro propio: se abre cuando hace falta.
+El cuadernillo 00 ("Terminal y Vim de supervivencia") no tiene clase de consulta propia: se abre cuando hace falta.
 
-### 1.3. Principios del taller
+### 1.3. Principios de trabajo
 
 Son cinco. Si en algún momento dudás qué hacer, volvé acá.
 
-1. **Problema real primero.** Cada encuentro arranca con una situación de la cursada ("en mi máquina anda"), no con una herramienta ("hoy vemos `git log`"). La herramienta aparece como respuesta a algo que ya duele. Si no podés contestar "¿para qué me sirve esto en el TP?", todavía no es momento de mostrarlo.
+1. **Problema real primero.** Cada módulo arranca con una situación de la cursada ("en mi máquina anda"), no con una herramienta ("hoy vemos `git log`"). La herramienta aparece como respuesta a algo que ya duele. Si no podés contestar "¿para qué me sirve esto en el TP?", todavía no es momento de mostrarlo.
 2. **El estudiante tipea.** Live coding *participativo*: vos programás en vivo, narrás lo que pensás y la clase dicta o propone el paso siguiente, y cada uno lo escribe en su propia máquina. Nada de copiar y pegar desde el PDF durante el live coding. El conocimiento que buscamos está en los dedos tanto como en la cabeza.
 3. **El error es material.** Los errores (los tuyos y los de ellos) no se esconden: se leen en voz alta, se formula una hipótesis y se prueba. Te vas a equivocar a propósito en lugares planificados y sin querer en otros. Los dos sirven.
-4. **Igualdad de inteligencias.** Tomamos de Rancière el supuesto de que quien no sabe Git no es incapaz: le faltó la ocasión de enfrentarse a un problema que lo necesitara. No hay "los que saben" y "los que no". Hay quien ya tuvo la ocasión y quien todavía no. Esto cambia cómo se responde una pregunta, cómo se arman las parejas y cómo se mira una bitácora. La tensión existe (el taller tiene calendario, consignas y rúbrica), pero se reconoce en lugar de ocultarse.
+4. **Igualdad de inteligencias.** Tomamos de Rancière el supuesto de que quien no sabe Git no es incapaz: le faltó la ocasión de enfrentarse a un problema que lo necesitara. No hay "los que saben" y "los que no". Hay quien ya tuvo la ocasión y quien todavía no. Esto cambia cómo se responde una pregunta, cómo se arman las parejas y cómo se mira una bitácora. La tensión existe (el material complementario tiene calendario, consignas y rúbrica), pero se reconoce en lugar de ocultarse.
 5. **Hacer visible el conocimiento tácito.** Moverse con soltura en la terminal es un saber de oficio: no se aprende en una exposición previa sino en prácticas guiadas. Por eso la terminal y Vim se enseñan *al pasar*, cuando aparecen, y por eso proyectamos **las teclas que apretás**: `Esc`, `:wq` o `Ctrl+R` dejan de ser gestos invisibles del experto.
 
-> **Énfasis:** la estructura de cada encuentro es siempre la misma: 30 minutos de problema y live coding, 40 de trabajo en parejas con un problema análogo y 20 de cierre reflexivo. Si un día tenés que recortar, recortá contenido del live coding, nunca el trabajo en parejas ni el cierre.
+> **Énfasis:** la estructura de cada clase de consulta en la que se dicta un módulo es siempre la misma: 30 minutos de problema y live coding, 40 de trabajo en parejas con un problema análogo y 20 de cierre reflexivo. Si un día tenés que recortar, recortá contenido del live coding, nunca el trabajo en parejas ni el cierre.
 
 ### 1.4. Las señales y los rituales
 
 - **Tarjetas verde y roja** (o dos post-it de colores pegados en la tapa de la notebook): verde, "terminé / voy bien"; roja, "necesito ayuda". Se usan durante el live coding y la práctica. Te dejan ver de un vistazo cómo va el grupo sin preguntar "¿se entiende?" (pregunta que nadie contesta con sinceridad).
 - **Ticket de salida**: al final, cada uno escribe una cosa aprendida y una cosa confusa (en papel, en un formulario o en la bitácora).
-- **Bitácora**: archivo `bitacora.md` en el repositorio del estudiante, que se completa al cierre de cada encuentro y se entrega como commit. No se usa para vigilar ni para calificar.
+- **Bitácora**: archivo `bitacora.md` en el repositorio del estudiante, que se completa al cierre de cada clase de consulta y se entrega como commit. No se usa para vigilar ni para calificar.
 
 ## 2. Antes del cuatrimestre
 
@@ -56,12 +59,12 @@ Lo que sigue lleva unas cuatro a seis horas repartidas en dos o tres semanas. Ha
 
 > **Checklist:** cátedra y material
 >
-> - [ ] Calendario: encuentros en semanas 2, 4, 6 y 8, **ninguno en semana de parcial**; el Encuentro 1 en horario de clase si se puede.
+> - [ ] Calendario: clases de consulta de los módulos en semanas 2, 4, 6 y 8, **ninguna en semana de parcial**; la del Módulo 1 en horario de clase si se puede.
 > - [ ] Acuerdo sobre el ejercicio de Git dentro de un TP (historial de commits como instrumento, con peso bajo).
-> - [ ] Un TP real para el Encuentro 4 (con permiso, anonimizado) o el repositorio de práctica `tp-biblioteca`.
-> - [ ] Un ayudante por encuentro como mínimo; difusión por aula virtual, foro y grupo.
+> - [ ] Un TP real para el Módulo 4 (con permiso, anonimizado) o el repositorio de práctica `tp-biblioteca`.
+> - [ ] Un ayudante por clase de consulta como mínimo; difusión por aula virtual, foro y grupo.
 > - [ ] Decisión explícita sobre GitHub (servicio comercial) y qué datos de estudiantes quedan ahí.
-> - [ ] PDF de los cuadernillos publicados; encuesta diagnóstica (Anexo C de la propuesta) en un formulario con QR; plantilla `bitacora.md`; rúbrica publicada desde el primer encuentro; tarjetas verdes y rojas.
+> - [ ] PDF de los cuadernillos publicados; encuesta diagnóstica (Anexo C de la propuesta) en un formulario con QR; plantilla `bitacora.md`; rúbrica publicada desde la primera clase de consulta; tarjetas verdes y rojas.
 > - [ ] Línea de base: desde la semana 1, registrar cuánto tiempo de consulta se va en problemas de entorno.
 
 > **Checklist:** laboratorio y proyección
@@ -72,14 +75,14 @@ Lo que sigue lleva unas cuatro a seis horas repartidas en dos o tres semanas. Ha
 > - [ ] ¿Hay proxy o firewall para `github.com`, `pypi.org` o `astral.sh`? Probar `uv add rich` y un `git clone`.
 > - [ ] `git commit` sin `-m` en el laboratorio: ¿abre Vim, nano o Notepad?
 > - [ ] Wi-Fi de invitado y alargues: quince notebooks con 40 % de batería es un clásico.
-> - [ ] Herramienta de teclas instalada y sabés pausarla (anexo 14.2); probado todo **con el proyector real**, desde la última fila.
+> - [ ] Herramienta de teclas instalada y sabés pausarla (anexo 15.2); probado todo **con el proyector real**, desde la última fila.
 
 > **Checklist:** estudiantes y repositorios (tarea de la semana 1)
 >
-> - [ ] Cuenta de GitHub con un mail que lean y **verificación en dos pasos activada con tiempo**, con los códigos de recuperación guardados. Si se activa el día del Encuentro 3, se pierde media clase.
+> - [ ] Cuenta de GitHub con un mail que lean y **verificación en dos pasos activada con tiempo**, con los códigos de recuperación guardados. Si se activa el día de la consulta del Módulo 3, se pierde media clase.
 > - [ ] Usuario enviado por formulario (para armar parejas e invitar colaboradores). Opcional: `gh` instalado.
 > - [ ] `tp-biblioteca` (o el TP real) publicado con sus problemas intactos y probado desde cero en Windows y Linux.
-> - [ ] Scripts de escenarios del anexo 14.3 probados en tu máquina.
+> - [ ] Scripts de escenarios del anexo 15.3 probados en tu máquina.
 
 ## 3. Antes de cada clase: checklist de 10 minutos
 
@@ -90,16 +93,16 @@ Llegá diez minutos antes. Parece mucho; es lo que separa una clase que arranca 
 > 1. [ ] Proyector encendido, resolución probada, terminal a 20 pt o más, tema claro.
 > 2. [ ] Herramienta de teclas abierta y visible abajo a un costado. Pausada si vas a escribir una contraseña.
 > 3. [ ] Notificaciones silenciadas (mail, chat, actualizaciones del sistema). Nadie necesita ver tu WhatsApp proyectado.
-> 4. [ ] Una carpeta limpia para la demo (`~/demo-encuentroN`), sin restos de la vez anterior.
-> 5. [ ] Escenarios preparados si el encuentro los usa (conflicto, bug escondido, remoto local): ver anexo 14.3.
+> 4. [ ] Una carpeta limpia para la demo (`~/demo-moduloN`), sin restos de la vez anterior.
+> 5. [ ] Escenarios preparados si el módulo los usa (conflicto, bug escondido, remoto local): ver anexo 15.3.
 > 6. [ ] Conexión a internet probada: `git ls-remote https://github.com/git/git HEAD` y `uv pip install --dry-run rich` (o simplemente abrir pypi.org).
 > 7. [ ] Pizarrón con el problema de arranque y la hora de cada momento; tarjetas repartidas; este apunte abierto en otra pantalla.
 
 > **Tiempo:** si la clase empieza a las 14:00, a las 14:00 se empieza, aunque falte gente. Quien llega tarde se suma con el cuadernillo y con su pareja. Esperar "a que lleguen todos" castiga a los puntuales y corre el cierre, que es lo primero que se pierde.
 
-## 4. Encuentro 1: "En mi máquina anda"
+## 4. Módulo 1: "En mi máquina anda"
 
-Semana 2. Cuadernillo 01 (y el 00 cuando aparezca Vim). Si se acordó con la cátedra, en horario de clase.
+Clase de consulta de la semana 2. Cuadernillo 01 (y el 00 cuando aparezca Vim). Si se acordó con la cátedra, en horario de clase. Las dudas que queden abiertas se atienden con el protocolo de la sección 8.
 
 ### 4.1. Objetivo
 
@@ -123,7 +126,7 @@ Producto de la consigna: encuesta diagnóstica completa y el proyecto, armado en
 
 Para casa: 1.1 y 1.4, graduados 1, 2, 4 y 6, y 0.4 y 0.5 del cuadernillo 00 para quien salió de Vim "de casualidad".
 
-> **Tiempo:** este encuentro tiene la encuesta, que el resto no tiene. Por eso el live coding se comprime a unos 25 minutos. Si la instalación de `uv` fue tarea de la semana 1, ganás 10 minutos. Si no lo fue, asumí que vas a perder esos 10 minutos instalando.
+> **Tiempo:** este módulo tiene la encuesta, que el resto no tiene. Por eso el live coding se comprime a unos 25 minutos. Si la instalación de `uv` fue tarea de la semana 1, ganás 10 minutos. Si no lo fue, asumí que vas a perder esos 10 minutos instalando.
 
 ### 4.3. Guion de live coding
 
@@ -132,7 +135,7 @@ Lo que sigue es un guion, no un libreto: adaptalo a tu forma de hablar. Las lín
 **Paso 1. El síntoma (min 20).** Abrí una carpeta vacía con un `main.py` que importa `requests`.
 
 ```bash
-mkdir ~/demo-encuentro1 && cd ~/demo-encuentro1
+mkdir ~/demo-modulo1 && cd ~/demo-modulo1
 printf 'import requests\nprint(requests.__version__)\n' > main.py
 python main.py
 ```
@@ -221,7 +224,7 @@ uv run main.py
 
 ### 4.4. Qué enfatizar
 
-> **Énfasis:** lo que no puede faltar en este encuentro.
+> **Énfasis:** lo que no puede faltar en este módulo.
 >
 > - El entorno **no** se versiona; lo que se versiona es la **receta** para reconstruirlo (`pyproject.toml` y `uv.lock`, o `requirements.txt`). Si se van con una sola idea, que sea esta.
 > - `git status` es la brújula. Antes y después de cada `add` y cada `commit`, `git status`. Pedí que lo digan en voz alta como un tic: "status".
@@ -261,9 +264,9 @@ Salen de las soluciones del cuadernillo 01. Anticiparlos te deja preguntar en lu
 ### 4.8. Cierre y ticket de salida
 
 1. **Ronda de 3 minutos**: dos o tres parejas cuentan qué les falló y cómo se dieron cuenta. Priorizá a quien tuvo un error, no a quien le salió todo.
-2. **Bitácora (5 minutos)**: cada uno crea `bitacora.md` con la plantilla, completa la primera entrada y la commitea. Es el primer commit "de verdad" del taller.
+2. **Bitácora (5 minutos)**: cada uno crea `bitacora.md` con la plantilla, completa la primera entrada y la commitea. Es el primer commit "de verdad" del módulo.
 3. **Ticket de salida**: en un papelito o formulario, "una cosa que aprendí hoy" y "una cosa que todavía me confunde".
-4. **Tarea**: versionar el TP en curso con tres commits antes del próximo encuentro (30 a 45 minutos, no más). No es condición para venir.
+4. **Tarea**: versionar el TP en curso con tres commits antes de la próxima consulta (30 a 45 minutos, no más). No es condición para venir.
 
 ### 4.9. Si sobra o falta tiempo
 
@@ -273,9 +276,9 @@ Salen de las soluciones del cuadernillo 01. Anticiparlos te deja preguntar en lu
 
 **Si falta media clase** (se cortó la luz, hubo un acto): live coding solo con `uv` y un commit; el desafío pasa a la consulta aplicada de la semana 3.
 
-## 5. Encuentro 2: "Rompí algo que andaba y no sé volver"
+## 5. Módulo 2: "Rompí algo que andaba y no sé volver"
 
-Semana 4. Cuadernillo 02.
+Clase de consulta de la semana 4. Cuadernillo 02.
 
 ### 5.1. Objetivo
 
@@ -287,7 +290,7 @@ Producto: un repositorio con al menos cuatro commits de mensaje claro, una versi
 
 | Min. | Momento | Qué pasa | Ejercicios |
 |---|---|---|---|
-| 0-3 | Apertura | La confusión más repetida en los tickets del E1 | -- |
+| 0-3 | Apertura | La confusión más repetida en los tickets del Módulo 1 | -- |
 | 3-8 | Problema | "Ayer andaba, hoy no, y toqué tres archivos" | -- |
 | 8-12 | Modelo mental | Tres lugares (trabajo, staging, repositorio) y HEAD | -- |
 | 12-20 | Live coding 1 | `status`, `log --oneline`, `diff`, `diff --staged`, `show` | 2.2 y 2.3 como predicciones en voz alta |
@@ -306,7 +309,7 @@ Para casa: 2.5 (los tres resets) y 2.7 (stash), graduados 1 a 3 y 6. Para adelan
 **Paso 1. Historia de juguete (min 12).** Usá el escenario de la sección 5 del cuadernillo (`practica_git` con `apuntes.txt`). Que dicten.
 
 ```bash
-mkdir ~/demo-encuentro2 && cd ~/demo-encuentro2 && git init
+mkdir ~/demo-modulo2 && cd ~/demo-modulo2 && git init
 echo "Apuntes del TP" > apuntes.txt
 git add apuntes.txt && git commit -m "Agrega apuntes iniciales"
 echo "Parcial el 12 de mayo" >> apuntes.txt
@@ -344,7 +347,7 @@ git diff --staged
 
 Hacé que **predigan** qué muestra el segundo `git diff` (vacío). La sorpresa enseña más que la explicación.
 
-**Paso 3. El commit que rompe (min 20).** Pasá al escenario `tp_notas` de la sección 7 del cuadernillo, o tené preparado uno con el script del anexo 14.3. Lo importante: un commit con mensaje inocente que rompe `promedio`.
+**Paso 3. El commit que rompe (min 20).** Pasá al escenario `tp_notas` de la sección 7 del cuadernillo, o tené preparado uno con el script del anexo 15.3. Lo importante: un commit con mensaje inocente que rompe `promedio`.
 
 ```bash
 git log --oneline
@@ -381,7 +384,7 @@ git log --oneline --graph --all
 
 ### 5.4. Qué enfatizar
 
-> **Énfasis:** lo que no puede faltar en este encuentro.
+> **Énfasis:** lo que no puede faltar en este módulo.
 >
 > - Tres formas de volver atrás, de menos a más peligrosa: `restore` (descarta cambios **sin commitear**), `revert` (deshace un commit **agregando** otro, seguro en repos compartidos), `reset` (mueve la rama, **reescribe** la historia; con respeto y nunca en algo ya subido). Dibujá la tabla en el pizarrón y dejala hasta el final.
 > - Antes de deshacer, **mirar**: `log` y `diff` primero, decisión después. La consigna pide anotar en la bitácora qué versión se quiere recuperar y por qué. Ese es el hábito que buscamos.
@@ -422,19 +425,19 @@ git log --oneline --graph --all
 
 1. Una pareja proyecta su `git log --oneline --graph --all` y lo narra: "acá rompimos, acá revertimos, acá probamos en una rama". Agradecé públicamente, sobre todo si hubo errores.
 2. Completen juntos la tabla de las tres formas de volver atrás (en el pizarrón, ellos dictan).
-3. Bitácora: entrada del Encuentro 2, con foco en "qué versión quise recuperar y por qué".
+3. Bitácora: entrada del Módulo 2, con foco en "qué versión quise recuperar y por qué".
 4. Ticket: una cosa aprendida y una confusa.
 5. Tarea: recuperar una versión anterior del TP (o de algún archivo del TP) con `restore` o `revert`, y commitear la bitácora.
 
 ### 5.9. Si sobra o falta tiempo
 
-**Si sobra:** `git bisect` en vivo con el escenario del anexo 14.3 (diez commits, uno rompe el test). Es un momento "magia" que engancha a los adelantados. O `git reflog` para rescatar un `reset --hard`.
+**Si sobra:** `git bisect` en vivo con el escenario del anexo 15.3 (diez commits, uno rompe el test). Es un momento "magia" que engancha a los adelantados. O `git reflog` para rescatar un `reset --hard`.
 
-**Si falta:** recortá `stash` y el segundo merge. El orden de prioridad es: `log` y `diff`, después `revert` y `restore`, después ramas. Si se perdió el encuentro entero por paro o feriado, el Encuentro 2 se reduce al cuadernillo y a la consulta aplicada de la semana 5.
+**Si falta:** recortá `stash` y el segundo merge. El orden de prioridad es: `log` y `diff`, después `revert` y `restore`, después ramas. Si se perdió la clase de consulta entera por paro o feriado, el Módulo 2 se reduce al cuadernillo y a la consulta aplicada de la semana 5.
 
-## 6. Encuentro 3: "Los dos tocamos el mismo archivo"
+## 6. Módulo 3: "Los dos tocamos el mismo archivo"
 
-Semana 6. Cuadernillo 03. Es el encuentro que más depende de la red y de las cuentas: prepararlo bien es la mitad del trabajo.
+Clase de consulta de la semana 6. Cuadernillo 03. Es el módulo que más depende de la red y de las cuentas: prepararlo bien es la mitad del trabajo.
 
 ### 6.1. Objetivo
 
@@ -462,13 +465,13 @@ Para casa: 3.3 y 3.8 (si no se hizo), graduados 1 a 3 y 8. Para adelantados: gra
 
 ### 6.3. Guion de live coding
 
-**Paso 1. Conectar lo local con lo remoto (min 15).** Creá en la web un repositorio vacío `taller-git-remoto` (sin README, para no generar historias divergentes) y usá el `notas.py` de la sección 5.3 del cuadernillo.
+**Paso 1. Conectar lo local con lo remoto (min 15).** Creá en la web un repositorio vacío `practica-git-remoto` (sin README, para no generar historias divergentes) y usá el `notas.py` de la sección 5.3 del cuadernillo.
 
 ```bash
-mkdir ~/demo-encuentro3 && cd ~/demo-encuentro3 && git init
+mkdir ~/demo-modulo3 && cd ~/demo-modulo3 && git init
 # crear notas.py como en la sección 5.3 del cuadernillo
 git add notas.py && git commit -m "Agrega cálculo de promedio"
-git remote add origin https://github.com/<tu-usuario>/taller-git-remoto.git
+git remote add origin https://github.com/<tu-usuario>/practica-git-remoto.git
 git remote -v
 git push -u origin main
 ```
@@ -514,7 +517,7 @@ git log --oneline --graph
 
 > **Decí:** "El PR no es un trámite: es una conversación sobre el código. La descripción es para alguien que no estuvo en mi cabeza cuando lo escribí."
 
-**Paso 4. Un conflicto, mostrado rápido (min 27).** No hace falta resolverlo entero en el live coding: la práctica lo hace en parejas. Mostrá solo los marcadores con el escenario del anexo 14.3 (`conflicto.sh`), que queda listo en un segundo.
+**Paso 4. Un conflicto, mostrado rápido (min 27).** No hace falta resolverlo entero en el live coding: la práctica lo hace en parejas. Mostrá solo los marcadores con el escenario del anexo 15.3 (`conflicto.sh`), que queda listo en un segundo.
 
 ```bash
 bash conflicto.sh ~/demo-conflicto
@@ -529,9 +532,9 @@ Resolvé dejando las dos ideas (`round(suma / max(len(notas), 1), 1)`), borrá l
 
 ### 6.4. Qué enfatizar
 
-> **Énfasis:** lo que no puede faltar en este encuentro.
+> **Énfasis:** lo que no puede faltar en este módulo.
 >
-> - `pull` antes de empezar, `push` al terminar. Y si el push es rechazado, **no** se fuerza: se trae lo del otro primero. `git push --force` no se usa en el taller.
+> - `pull` antes de empezar, `push` al terminar. Y si el push es rechazado, **no** se fuerza: se trae lo del otro primero. `git push --force` no se usa en este material.
 > - Un conflicto no es un error ni una falla de Git: es Git preguntando algo que solo las personas pueden decidir. Se resuelve conversando con quien escribió la otra versión.
 > - Cada uno trabaja en **su rama**; `main` se toca solo vía PR. Esta regla sola evita la mitad de los dramas de los TP en grupo.
 > - Los secretos (claves, tokens, `.env`) **nunca** van al repositorio. Si se suben, lo primero es **revocar la clave**, no borrar el archivo.
@@ -568,7 +571,7 @@ Resolvé dejando las dos ideas (`round(suma / max(len(notas), 1), 1)`), borrá l
 
 1. **Secretos, 5 minutos**: el recuadro de la sección 5.10 del cuadernillo. Mostrá un `.gitignore` con `.env` y un `.env.example`. Contá que hay bots que buscan claves en repos públicos en minutos. Sin dramatizar, pero sin minimizar.
 2. Una pareja muestra su PR: la conversación, el conflicto y cómo lo resolvieron.
-3. Bitácora: entrada del Encuentro 3.
+3. Bitácora: entrada del Módulo 3.
 4. Ticket de salida.
 5. Tarea: revisar un PR de otro equipo con al menos un comentario que proponga algo concreto.
 
@@ -576,11 +579,11 @@ Resolvé dejando las dos ideas (`round(suma / max(len(notas), 1), 1)`), borrá l
 
 **Si sobra:** `git fetch` y `git log main..origin/main` para "mirar antes de traer" (graduado 3). O proteger `main` en la configuración del repositorio para que solo se pueda modificar vía PR.
 
-**Si falta:** recortá el paso 4 del live coding (la práctica en parejas lo cubre) y el `fetch`. No recortes el conflicto en parejas ni los cinco minutos de secretos. Este encuentro no se resigna: si se pierde por paro o feriado, se reprograma.
+**Si falta:** recortá el paso 4 del live coding (la práctica en parejas lo cubre) y el `fetch`. No recortes el conflicto en parejas ni los cinco minutos de secretos. Este módulo no se resigna: si se pierde la consulta por paro o feriado, se reprograma.
 
-## 7. Encuentro 4: "Me pasaron un proyecto y no corre"
+## 7. Módulo 4: "Me pasaron un proyecto y no corre"
 
-Semana 8. Cuadernillo 04. Integra los tres anteriores sobre un TP real de la materia (acordado con la cátedra) o, si no hay, sobre `tp-biblioteca`.
+Clase de consulta de la semana 8. Cuadernillo 04. Integra los tres anteriores sobre un TP real de la materia (acordado con la cátedra) o, si no hay, sobre `tp-biblioteca`.
 
 ### 7.1. Objetivo
 
@@ -657,12 +660,12 @@ El siguiente error (ruta absoluta o CSV faltante) **no lo resuelvas**: anotalo e
 
 ### 7.4. Qué enfatizar
 
-> **Énfasis:** lo que no puede faltar en este encuentro.
+> **Énfasis:** lo que no puede faltar en este módulo.
 >
 > - El método vale más que el arreglo. Error textual, hipótesis, prueba, anotar. Quien adivina y prueba cosas al azar ("le puse `pip install` a todo hasta que anduvo") llegó, pero no aprendió nada que le sirva para el próximo proyecto.
 > - `ModuleNotFoundError` casi nunca significa "no está instalado en ningún lado": significa "no está en **el Python que estás usando**". Preguntar siempre qué Python.
 > - El README es parte del código. Si la otra pareja se traba siguiendo tu README, ese paso falta o está mal en el README, no en la otra pareja.
-> - Este encuentro usa todo: entornos (E1), ramas e historia (E2), PR y revisión (E3). Nombralo explícitamente cuando aparezca: "esto es lo del Encuentro 2".
+> - Este módulo usa todo: entornos (M1), ramas e historia (M2), PR y revisión (M3). Nombralo explícitamente cuando aparezca: "esto es lo del Módulo 2".
 
 ### 7.5. Preguntas para la clase
 
@@ -698,21 +701,207 @@ El siguiente error (ruta absoluta o CSV faltante) **no lo resuelvas**: anotalo e
 ### 7.8. Cierre integrador y ticket de salida
 
 1. **Cierre integrador**: en el pizarrón, entre todos, completar "mi proyecto es reproducible si..." (sección 9 del cuadernillo). Que dicten ellos.
-2. **Ronda de 5 minutos**: "¿qué de lo que vimos en los cuatro encuentros ya usaron en un TP real?". Anotá las respuestas para el registro docente: es dato del indicador de la propuesta.
-3. **Bitácora**: entrada del Encuentro 4 y una reflexión breve de todo el taller.
+2. **Ronda de 5 minutos**: "¿qué de lo que vimos en los cuatro módulos ya usaron en un TP real?". Anotá las respuestas para el registro docente: es dato del indicador de la propuesta.
+3. **Bitácora**: entrada del Módulo 4 y una reflexión breve de todo el material complementario.
 4. **Ticket** y anuncio de la encuesta final (semana 16, puede ser virtual).
 
 ### 7.9. Si sobra o falta tiempo
 
 **Si sobra:** contenedores en 10 minutos (sección 7 del cuadernillo), solo como vidriera. O revisar en vivo un PR de una pareja con toda la clase, comentando con criterio y con cariño.
 
-**Si falta:** el PR completo pasa a tarea y a la consulta aplicada. Lo que no se negocia es el método (diario de errores) y la prueba cruzada del README, aunque sea de 5 minutos. Si se pierde el encuentro entero, se traslada a las consultas de las semanas 10 a 14, sobre un TP real.
+**Si falta:** el PR completo pasa a tarea y a la consulta aplicada. Lo que no se negocia es el método (diario de errores) y la prueba cruzada del README, aunque sea de 5 minutos. Si se pierde la clase de consulta entera, se traslada a las consultas de las semanas 10 a 14, sobre un TP real.
 
-## 8. Manual de situaciones
+## 8. Atención de consultas: cómo resolver la duda de cada alumno
+
+Este es el capítulo central de la guía. Los módulos se dictan una vez; las dudas aparecen todas las semanas, en la clase de consulta, en el foro, por mail y en el pasillo. Y cada duda bien atendida enseña más que un live coding entero, porque llega cuando al alumno le duele.
+
+La meta no es que el error desaparezca: es que el alumno **salga sabiendo cómo encontrarlo solo la próxima vez**. Si la consulta termina con el problema resuelto y el alumno sin saber qué pasó, resolviste un ticket, no una duda.
+
+> **Énfasis:** las manos del alumno en el teclado. Vos ponés las preguntas; el alumno pone los dedos. Si en algún momento estás tipeando en su máquina, algo salió mal (salvo la excepción de la sección 11: riesgo real de perder trabajo o de exponer un secreto).
+
+### 8.1. El protocolo en ocho pasos
+
+Sirve para una consulta de dos minutos y para una de veinte. Con la práctica, los pasos 1 a 4 se hacen en un minuto.
+
+1. **Escuchar y pedir que muestre la pantalla.** "Contame qué querías hacer y mostrame dónde estás." No aceptes el relato de memoria ("me tiró un error rarísimo"): el error real casi nunca es el que se recuerda.
+2. **Reproducir el error.** Que vuelva a ejecutar el último comando, tal cual. Si no se reproduce, ya aprendiste algo: el problema estaba en un paso anterior o en otra terminal.
+3. **Leer el mensaje juntos, empezando por la última línea.** En Python, la última línea del *traceback* dice qué pasó; las anteriores, dónde. En Git, el mensaje suele traer la sugerencia (`hint:`) adentro. Que lo lea **él** en voz alta.
+4. **Pedirle una hipótesis.** "¿Qué creés que está pasando?" Cualquier hipótesis sirve, incluso una equivocada: es la que se va a poner a prueba.
+5. **Guiar con preguntas en lugar de tomar el teclado.** "¿Qué te dice `git status`?", "¿qué Python estás usando?", "¿en qué carpeta estás?". Si hay que mostrar algo, se muestra en **tu** pantalla o en el pizarrón, nunca en la suya.
+6. **Verificar.** Que ejecute de nuevo lo que fallaba y vea que ahora anda. "Creo que ya está" no cuenta: cuenta la salida en pantalla.
+7. **Que explique qué pasó.** En una o dos frases: "el error era que..., lo vi en..., lo arreglé con...". Si no puede explicarlo, la duda no está cerrada aunque el programa ande.
+8. **Registrar la duda.** Una línea en la planilla de la sección 8.7. Treinta segundos. Es la materia prima del banco de dudas y del registro docente.
+
+> **Decí:** "No te lo arreglo yo porque mañana, a las once de la noche, antes de la entrega, no voy a estar. Vamos a hacerlo de forma que lo puedas repetir solo."
+
+> **Tiempo:** si una consulta individual pasa de 10 minutos en clase, anotala, dejale una pista y pasá a la siguiente. Volvés en cinco. Diez minutos con uno son diez minutos sin los otros catorce.
+
+### 8.2. Preguntas diagnósticas por tipo de duda
+
+Antes de proponer nada, ubicá de qué familia es la duda. Estas preguntas no son para que vos averigües la respuesta: son para que **el alumno** la encuentre al contestarlas.
+
+**Entorno (Python, venv, uv)**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué Python estás usando? Mostrame `which python` (o `where python` en Windows)." | Python del sistema en lugar del entorno |
+| "¿El entorno está activado? ¿Qué dice el *prompt*?" | `ModuleNotFoundError` con el paquete instalado |
+| "¿Instalaste con `uv add` o con `pip install` suelto?" | Dependencias que no quedaron en `pyproject.toml` |
+| "¿En qué carpeta estás? Mostrame `pwd`." | Comandos corridos fuera del proyecto |
+| "¿Qué pasa si corrés con `uv run`?" | Separar el problema del entorno del problema del código |
+
+**Git local**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué te dice `git status`?" | Casi todo: rama, cambios sin agregar, conflictos a medias |
+| "¿Qué muestra `git log --oneline -5`?" | Commits que no están donde creía, HEAD desprendido |
+| "¿Qué cambió desde el último commit que andaba? `git diff`." | El cambio que rompió |
+| "¿En qué rama estás y en cuál querías estar?" | Trabajo hecho en la rama equivocada |
+| "¿Hay algo en `.gitignore` que no debería estar, o al revés?" | `.venv` versionado o archivos que "desaparecen" |
+
+**Remoto (GitHub, push, pull)**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué dice `git remote -v`?" | Remoto mal configurado o repositorio ajeno |
+| "¿Hiciste `pull` antes de empezar?" | Push rechazado por historias que divergen |
+| "¿Cómo te autenticás: `gh`, token o SSH?" | `Authentication failed` por contraseña de la cuenta |
+| "¿Qué dice exactamente el rechazo del push?" | `non-fast-forward` frente a permisos |
+| "¿Lo que ves en la web es la misma rama que tenés local?" | Cambios subidos a otra rama |
+
+**Conflicto**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué archivos aparecen en `git status` como *both modified*?" | Dónde está el conflicto |
+| "Entre `<<<<<<<` y `=======`, ¿de quién es ese código? ¿Y después?" | Si entiende qué es "lo mío" y "lo del otro" |
+| "¿Cuál de las dos versiones tiene que quedar, o es una mezcla?" | La decisión, que es de contenido y no de Git |
+| "¿Corriste el programa después de resolver?" | Conflictos "resueltos" que no compilan |
+
+**Reproducibilidad (el proyecto de otro no corre)**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué dice el README que hay que hacer? ¿Lo seguiste al pie de la letra?" | README incompleto o pasos salteados |
+| "¿Hay `pyproject.toml` y `uv.lock`? ¿Corriste `uv sync`?" | Dependencias sin instalar o sin fijar |
+| "¿Qué versión de Python pide el proyecto y cuál tenés?" | `.python-version` ignorado |
+| "¿El error aparece en tu máquina y en la del autor?" | Rutas absolutas, archivos sin versionar, `.env` faltante |
+
+**IA (la respuesta del asistente no anduvo o empeoró las cosas)**
+
+| Pregunta | Qué destapa |
+|---|---|
+| "¿Qué le preguntaste exactamente? Mostrame el *prompt*." | Preguntas sin contexto ni mensaje de error |
+| "¿Qué esperabas que hiciera ese comando antes de correrlo?" | Comandos ejecutados sin entenderlos |
+| "¿Ese comando borra o reescribe algo? ¿Cómo lo sabés?" | `reset --hard`, `push --force`, `rm -rf` |
+| "¿Podés probarlo primero en una carpeta de prueba?" | El hábito de experimentar sin riesgo |
+
+> **Situación:** el alumno contesta "no sé" a todas las preguntas.
+>
+> Bajá una: en lugar de "¿qué Python estás usando?", "escribí `which python` y leeme lo que sale". Una pregunta que se contesta leyendo la pantalla siempre tiene respuesta.
+
+### 8.3. La escalera de ayuda
+
+No todas las dudas necesitan la misma ayuda. Empezá siempre por el escalón más bajo y subí de a uno.
+
+| Escalón | Qué hacés | Ejemplo |
+|---|---|---|
+| 1. Pista mínima | Una pregunta o una palabra que apunta a dónde mirar | "Leé de nuevo la última línea del error." |
+| 2. Pista fuerte | Nombrás el concepto o el comando, sin decir cómo aplicarlo | "Esto tiene que ver con qué Python está corriendo. Fijate en el cuadernillo 01, sección del entorno." |
+| 3. Ejemplo paralelo | Mostrás en **tu** pantalla un caso análogo, no el suyo | Armás en `/tmp` un conflicto de juguete y lo resolvés en voz alta; después vuelve a su archivo |
+| 4. Resolver juntos | Él tipea, vos dictás paso a paso y explicás cada uno | "Escribí `git restore --staged notas.py`. ¿Qué creés que hizo?" |
+
+**Cuándo subir de escalón:**
+
+- **Por tiempo**: si después de 3 o 4 minutos en un escalón no hay avance, subí uno. En la última media hora de la consulta, o con una entrega al día siguiente, se puede arrancar en el escalón 2.
+- **Por frustración**: si aparece el "no sirvo para esto", el suspiro largo o la mirada al celular, subí un escalón ya. La frustración que se acumula no enseña: tapa.
+- **Por riesgo**: si hay trabajo que se puede perder o un secreto expuesto, se salta directo al escalón 4.
+- **Nunca más allá del 4**: no existe el escalón "lo hago yo". Aun en el 4, los dedos son del alumno.
+
+> **Énfasis:** después de resolver en el escalón 3 o 4, bajá de nuevo: "ahora probá vos solo con este otro caso". Es lo que convierte la ayuda en aprendizaje.
+
+### 8.4. Muchas consultas a la vez
+
+En una clase de consulta con quince personas, lo normal es que haya cinco manos levantadas y dos ayudantes. Algunas reglas que ordenan el caos:
+
+- **Cola visible.** Una columna en el pizarrón con los nombres en orden de llegada, o la tarjeta roja levantada. Se atiende en orden y todos ven cuándo les toca. Elimina la ansiedad de "¿se habrá olvidado de mí?" y la ventaja de quien insiste más fuerte.
+- **Tarjetas.** La roja (necesito ayuda) se queda arriba mientras espera; mientras tanto, el alumno sigue con el banco de dudas o con otro ejercicio. La verde avisa que ya salió solo: se tacha de la cola.
+- **Agrupar dudas iguales.** Si tres personas tienen el mismo error, frená dos minutos y resolvelo en el pizarrón **para todos**, con el protocolo en voz alta: leer el mensaje, hipótesis, prueba. Es más rápido que tres consultas y le sirve también a los que no preguntaron.
+- **Parejas que se ayudan.** Antes de llamarte, se consulta a la pareja o a la mesa de al lado. Regla: quien ayuda lo hace con las manos en los bolsillos, igual que vos.
+- **Ayudantes repartidos por zonas**, no por demanda: cada uno recorre su mitad del aula y también se acerca a quien no levantó la mano.
+
+> **Situación:** hay ocho personas en la cola y faltan 20 minutos.
+>
+> Mirá la cola y agrupá: casi seguro hay dos o tres familias de error. Resolvé la más repetida en el pizarrón, mandá las que están en el banco de dudas a su entrada ("la 14, leela y en cinco minutos me contás") y atendé individualmente lo que queda.
+
+> **Decí:** "Si alguien tiene el mismo error que acabamos de ver, levante la verde cuando le ande. Si sigue sin andar, la roja."
+
+### 8.5. Consultas asincrónicas: foro y mail
+
+Muchas dudas llegan fuera del horario, casi siempre la noche anterior a una entrega. Se atienden con los mismos principios, adaptados.
+
+1. **Pedir la plantilla de "buena consulta"** del banco de dudas (06): qué quería hacer, qué comando corrió, el mensaje de error **completo y en texto** (no foto del monitor), qué probó y qué sistema usa. Muchas veces, al completarla, el alumno encuentra la respuesta solo. Eso no es una evasiva: es el objetivo.
+2. **Responder con pasos, no con el archivo corregido.** "Corré `git status` y fijate si aparece *both modified*; si aparece, abrí ese archivo y buscá `<<<<<<<`." Nunca mandes el `.py` arreglado ni el comando mágico sin explicación.
+3. **Pedir que confirme** qué pasó y cómo lo resolvió (los pasos 6 y 7 del protocolo, a distancia).
+4. **Publicar la respuesta para todos**, en el foro, **sin datos personales**: ni nombres, ni usuarios de GitHub, ni rutas con el nombre de la persona (`C:\Users\juan.perez\...` pasa a `C:\Users\<usuario>\...`), ni fragmentos del TP que permitan identificar al grupo.
+
+> **Situación:** un alumno manda por mail el proyecto comprimido con "no anda, ¿me lo arreglás?".
+>
+> No lo abras para arreglarlo. Respondé con la plantilla de buena consulta y una pregunta diagnóstica de la sección 8.2. Si a la segunda vuelta sigue trabado, invitalo a la próxima clase de consulta con la pantalla abierta.
+
+> **Ojo:** si en una consulta aparece una clave, un token o una contraseña (en un `.env` pegado, en una captura, en un repositorio público), avisá de inmediato y en privado, pedí que la revoque y no la reproduzcas en la respuesta pública.
+
+### 8.6. Remitir al banco de dudas
+
+El **Banco de dudas (06)** es el material del alumno para resolver problemas solo antes de consultar. La consulta tiene que empujar hacia él, no reemplazarlo.
+
+- **Que aprenda a buscar su error ahí.** Antes de dar la respuesta, preguntá: "¿lo buscaste en el banco de dudas?". Si no, buscalo **con** él: copiar la última línea del error y buscarla en el PDF (`Ctrl+F`). La segunda vez lo va a hacer solo.
+- **Si la duda está**, la respuesta es el número de entrada: "es la 14". Después, protocolo normal para verificar que la entrada alcanzó.
+- **Si la duda no está**, es una buena noticia: el material tiene un hueco. Se redacta una entrada nueva (síntoma con el mensaje textual, causa, pasos para resolverla, cómo evitarla), se agrega al banco en una rama y queda registrada en el `CHANGELOG.md` del repositorio, como cualquier otro cambio (sección 14.2).
+- **Si la entrada existía pero no sirvió**, también se corrige: el mensaje estaba distinto, faltaba el caso de Windows, el paso era ambiguo.
+
+Así cada consulta alimenta el material, y el material le ahorra consultas a la cohorte siguiente. Es el ciclo de mejora de la investigación-acción: diagnosticar (la planilla), intervenir (la entrada nueva), reflexionar (¿bajaron las consultas sobre ese tema?) y reformular.
+
+> **Decí:** "Tu error no estaba en el banco. Felicitaciones: el año que viene alguien lo va a resolver solo gracias a vos."
+
+### 8.7. Plantilla de registro de consultas
+
+Una fila por consulta. Una planilla compartida entre docentes y ayudantes, en un lugar privado (aunque no lleve nombres, el contexto puede identificar a alguien).
+
+| Fecha | Módulo | Síntoma (mensaje o descripción breve) | Causa | Minutos | Escalón | ¿Estaba en el banco? |
+|---|---|---|---|---|---|---|
+| 2026-04-08 | 1 | `ModuleNotFoundError: No module named 'rich'` | Python del sistema, entorno sin activar | 4 | 1 | Sí (entrada 3) |
+| 2026-04-22 | 3 | Push rechazado, `non-fast-forward` | No hizo `pull` antes de empezar | 7 | 2 | Sí, pero no lo buscó |
+| 2026-04-22 | 3 | Conflicto en `notas.py` tras `pull` | Los dos editaron la misma función | 12 | 3 | No: entrada nueva |
+
+Lo que se mira al final de cada mes, y lo que pasa al registro docente (sección 14):
+
+- Las tres causas más frecuentes y si están en el banco.
+- Los minutos totales en problemas de entorno (es el indicador de línea de base del checklist de la sección 2).
+- Cuántas consultas llegaron al escalón 4: si son muchas sobre un mismo tema, el problema está en cómo se dictó el módulo, no en los alumnos.
+- Cuántas dudas estaban en el banco y no se buscaron: si son muchas, hay que enseñar a usarlo, no escribir más entradas.
+
+### 8.8. Errores al atender dudas
+
+| Error | Cómo se ve | Antídoto |
+|---|---|---|
+| Resolver por el alumno | Le pedís el teclado "un segundito" y en diez segundos anda; él no sabe qué pasó | Las manos del alumno en el teclado; si hay que mostrar, en tu pantalla y en un ejemplo paralelo |
+| Decir "es fácil" | Para quien no le sale, "es fácil" significa "y vos no podés" | "Es un error muy común", "a todos nos pasó", "este mensaje confunde a cualquiera" |
+| Ignorar al que no pregunta | La cola se llena con los mismos tres y hay alguien trabado en silencio | Recorrer el aula sin esperar la tarjeta; preguntar "¿qué te dice `git status`?" a quien no levantó la mano |
+| Responder solo al más rápido | Contestás al primero que grita la respuesta y la clase aprende que pensar en voz alta no vale | Esperar diez segundos; pedir la respuesta a otra persona; "anotalo y lo comparamos" |
+| Dar la respuesta antes de la pregunta | Reconocés el error de lejos y lo decís antes de que lo lea | Aunque lo sepas, el protocolo: leer, hipótesis, prueba |
+| Cerrar sin verificar | "Con eso debería andar" y te vas | Paso 6: que lo ejecute y lo veas andar |
+
+> **Inseguridad:** "Me da vergüenza preguntar algo tan básico delante de todos."
+>
+> **Respuesta sugerida:** "Las dudas básicas son las que más se repiten: si la tenés vos, la tienen otros tres. Y si preferís, la cola también se atiende en tu lugar, sin público."
+
+## 9. Manual de situaciones
 
 No se lee de corrido: se busca. Regla general: **primero el estudiante lee el mensaje en voz alta**, después la hipótesis, después la solución, aunque sepas la respuesta al primer vistazo.
 
-### 8.1. Situaciones técnicas
+### 9.1. Situaciones técnicas
 
 > **Situación:** en la máquina del laboratorio no se puede instalar `uv` porque "no hay permisos de administrador".
 
@@ -729,7 +918,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 > **Situación:** la computadora del laboratorio se reinicia (o está "congelada") y se pierde todo lo hecho.
 
 1. Avisalo al principio de cada clase si sabés que las máquinas se restauran.
-2. En E1 y E2, antes del cierre, copiar la carpeta (sin `.venv`, con `.git`) a un pendrive o mandarla comprimida por mail. Desde E3, `git push` después de cada paso.
+2. En M1 y M2, antes del cierre, copiar la carpeta (sin `.venv`, con `.git`) a un pendrive o mandarla comprimida por mail. Desde M3, `git push` después de cada paso.
 3. Si ya se perdió: el proyecto de práctica se rehace en 10 minutos con el cuadernillo; mientras, sigue con su pareja. La configuración de Git también se pierde: repetirla al empezar.
 
 > **Situación:** el estudiante commiteó `.venv` (o `__pycache__`) y `git status` muestra miles de archivos.
@@ -770,9 +959,9 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 
 > **Situación:** se cae internet en el aula (o no hay Wi-Fi para todos).
 
-1. E1 y E2 funcionan casi enteros sin red: Git es local; si `uv` ya bajó un paquete, `uv add --offline rich` usa la caché.
-2. E3: remoto local con `git init --bare` en una carpeta compartida o pendrive (anexo 14.3). Los PR quedan para la consulta siguiente.
-3. E4: el repo de práctica viaja por pendrive (es una carpeta con su `.git`).
+1. M1 y M2 funcionan casi enteros sin red: Git es local; si `uv` ya bajó un paquete, `uv add --offline rich` usa la caché.
+2. M3: remoto local con `git init --bare` en una carpeta compartida o pendrive (anexo 15.3). Los PR quedan para la consulta siguiente.
+3. M4: el repo de práctica viaja por pendrive (es una carpeta con su `.git`).
 
 > **Situación:** en el aula hay Windows, macOS y Linux mezclados y cada uno ve algo distinto.
 
@@ -804,7 +993,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 2. Borrar **solo** ese `.git` (`rm -rf ~/.git`), con el estudiante al lado, leyendo el comando en voz alta y verificando la ruta dos veces.
 3. `git init` dentro de la carpeta del proyecto.
 
-### 8.2. Situaciones de aula
+### 9.2. Situaciones de aula
 
 > **Situación:** un estudiante va muy adelantado, termina en 15 minutos y se aburre (o hace el trabajo de los demás).
 
@@ -828,7 +1017,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 
 1. Sin sospecha ni sermón: "¿qué esperás que haga? ¿qué pasa con tus cambios?".
 2. Si no sabe, que lo pruebe primero en una carpeta de prueba.
-3. Que lo anote en la bitácora según la guía de IA (sección 12): la decisión tiene que ser suya.
+3. Que lo anote en la bitácora según la guía de IA (sección 13): la decisión tiene que ser suya.
 
 > **Situación:** una pareja no funciona: uno hace todo y el otro mira el celular, o discuten, o uno corrige con mala onda.
 
@@ -839,13 +1028,13 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 > **Situación:** vinieron cinco personas en lugar de quince.
 
 1. Se da la clase igual, con más participación: cada uno dicta un comando del live coding.
-2. Cada encuentro vale por sí solo: publicá el resumen en el aula virtual.
+2. Cada módulo vale por sí solo: publicá el resumen en el aula virtual.
 3. Preguntá sin culpar qué pasó (horario, difusión, parcial de otra materia) y registralo.
 
 > **Situación:** es semana de parcial de otra materia y llegan cansados pidiendo "¿podemos ver el TP?".
 
-1. Si traen un problema real del TP, **ese es el problema de arranque de hoy**: resolvelo con las herramientas del encuentro.
-2. Núcleo del encuentro en 60 minutos y 30 de consulta aplicada.
+1. Si traen un problema real del TP, **ese es el problema de arranque de hoy**: resolvelo con las herramientas del módulo.
+2. Núcleo del módulo en 60 minutos y 30 de consulta aplicada.
 3. La tarea entre clases, opcional esa semana.
 
 > **Situación:** te trabás en vivo: un comando no hace lo que esperabas y no sabés por qué.
@@ -866,7 +1055,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 2. Volvé a la tarea enseguida para no poner a la persona afectada en el centro.
 3. Después, en privado con quien lo dijo y, si quiere, con quien lo recibió. Si se repite, a la cátedra.
 
-## 9. Inseguridades de los estudiantes
+## 10. Inseguridades de los estudiantes
 
 Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida, en la bitácora o en la cara. Las respuestas son sugerencias para decir con tus palabras. Tres reglas: **no minimizar** ("eso es fácil"), **no exagerar la empatía** (suena a lástima) y **siempre una acción práctica**: la inseguridad baja haciendo algo pequeño que sale bien.
 
@@ -892,7 +1081,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Respuesta sugerida:** "Para eso está la tarjeta roja: la levantás y voy, sin que digas nada en voz alta. Y si preguntás, ayudás a otros tres que no se animaron."
 >
-> *Acción:* en el primer encuentro, preguntá vos algo "básico" en voz alta para habilitar, y usá el ticket de salida como canal anónimo.
+> *Acción:* en la primera clase de consulta, preguntá vos algo "básico" en voz alta para habilitar, y usá el ticket de salida como canal anónimo.
 
 > **Inseguridad:** "No soy de sistemas. Yo vine por la inteligencia artificial, no por esto."
 
@@ -904,7 +1093,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Respuesta sugerida:** "La IA te da el comando. No te dice si es el correcto para tu caso ni qué hacer cuando falla. Es muy buena ayudante para quien sabe qué pedirle y qué revisar."
 >
-> *Acción:* que le pregunte a la IA por un problema del encuentro y, antes de ejecutar, te explique qué va a hacer la respuesta.
+> *Acción:* que le pregunte a la IA por un problema del módulo y, antes de ejecutar, te explique qué va a hacer la respuesta.
 
 > **Inseguridad:** "Git es demasiado para un TP de tres semanas."
 
@@ -938,7 +1127,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Inseguridad:** "Linux no es para mí. Yo uso Windows y no pienso cambiar."
 
-> **Respuesta sugerida:** "No hace falta que cambies: todo el taller funciona en Windows. Lo que sí vas a encontrar es Linux en los servidores donde corre la IA."
+> **Respuesta sugerida:** "No hace falta que cambies: todo el material funciona en Windows. Lo que sí vas a encontrar es Linux en los servidores donde corre la IA."
 >
 > *Acción:* decí en voz alta la variante de Windows cada vez que cambie, y armá pareja con alguien de Windows la primera vez.
 
@@ -958,7 +1147,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Respuesta sugerida:** "Un conflicto es Git preguntándote '¿cuál de las dos querés?'. No es un error tuyo. Y `git merge --abort` vuelve todo como estaba."
 >
-> *Acción:* el ejercicio 3.7, o el script `conflicto.sh` del anexo 14.3, resuelto tres veces seguidas: a la tercera es rutina.
+> *Acción:* el ejercicio 3.7, o el script `conflicto.sh` del anexo 15.3, resuelto tres veces seguidas: a la tercera es rutina.
 
 > **Inseguridad:** "Vim es para genios. Nunca lo voy a usar."
 
@@ -970,13 +1159,13 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Respuesta sugerida:** "Las preguntas básicas son las más difíciles de hacer y las que más sirven. Yo todavía busco cosas que uso todas las semanas."
 >
-> *Acción:* respondé al inicio del encuentro siguiente las preguntas de los tickets, sin decir de quién eran.
+> *Acción:* respondé al inicio de la consulta siguiente las preguntas de los tickets, sin decir de quién eran.
 
 > **Inseguridad:** "No tengo tiempo. Trabajo y curso, no puedo sumar otra cosa."
 
 > **Respuesta sugerida:** "No te sumamos exigencias: las tareas son de 30 a 45 minutos y no son condición para venir. La idea es recuperar el tiempo que hoy perdés peleando con el entorno."
 >
-> *Acción:* priorizá con esa persona E1 y E3, y señalale los cuadernillos para lo demás.
+> *Acción:* priorizá con esa persona los módulos 1 y 3, y señalale los cuadernillos para lo demás.
 
 > **Inseguridad:** "Copio los comandos pero no entiendo qué hacen. Me siento un fraude."
 
@@ -996,7 +1185,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 >
 > *Acción:* anunciá en voz alta para todo el grupo "¡cambio de teclado!" cada 10 minutos.
 
-## 10. Errores del docente a evitar
+## 11. Errores del docente a evitar
 
 Todos los cometemos. La tabla sirve para reconocerlos a tiempo, no para culparse.
 
@@ -1011,11 +1200,11 @@ Todos los cometemos. La tabla sirve para reconocerlos a tiempo, no para culparse
 | Elogiar la velocidad | El resto entiende que lo importante es ser rápido | Elogiá el método: "qué bueno que leíste el error antes de buscar" |
 | Comerse el cierre o llenar el silencio | El cierre desaparece; nadie piensa | Cortá el live coding, no el cierre; después de una pregunta, esperá diez segundos |
 
-## 11. Evaluación formativa
+## 12. Evaluación formativa
 
-El taller no pone nota propia. La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. Si la cátedra incorporó el ejercicio de Git en un TP, el **historial de commits del TP** es el instrumento principal, con peso bajo en la nota del TP.
+El material complementario no pone nota propia. La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. Si la cátedra incorporó el ejercicio de Git en un TP, el **historial de commits del TP** es el instrumento principal, con peso bajo en la nota del TP.
 
-### 11.1. Qué mirar en el historial de commits
+### 12.1. Qué mirar en el historial de commits
 
 Un historial se lee en dos minutos con estos comandos (sobre un clon del repo del equipo):
 
@@ -1040,9 +1229,9 @@ git log --stat -5
 
 > **Ojo:** cero commits de alguien no prueba que no trabajó (pudo dictar, programar en pareja o commitear desde la cuenta del otro). Antes de concluir, preguntá. Para eso está `Co-authored-by:`.
 
-### 11.2. Rúbrica breve de tres niveles
+### 12.2. Rúbrica breve de tres niveles
 
-Se comparte con los estudiantes desde el primer encuentro. Versión resumida de la rúbrica de la propuesta, con los criterios que el taller trabaja en forma directa:
+Se comparte con los estudiantes desde la primera clase de consulta. Versión resumida de la rúbrica de la propuesta, con los criterios que el material trabaja en forma directa:
 
 | Criterio | En proceso | Logrado | Autónomo |
 |---|---|---|---|
@@ -1053,7 +1242,7 @@ Se comparte con los estudiantes desde el primer encuentro. Versión resumida de 
 | Documentación | Anota qué hizo | Anota qué probó, qué falló y por qué eligió | Justifica sus decisiones ante otros |
 | Uso de la IA | Pide la solución directamente | Explica el problema, usa la IA para entender y adapta | Verifica, descarta lo que no sirve y registra por qué |
 
-### 11.3. Cómo dar devoluciones
+### 12.3. Cómo dar devoluciones
 
 - **Pronto y concreto**: en la consulta aplicada siguiente, sobre un commit, un mensaje o un PR ("este commit mezcla dos cosas; ¿cómo lo partirías?").
 - **Con la rúbrica a la vista y una cosa a la vez**: un punto fuerte y un paso siguiente.
@@ -1064,11 +1253,11 @@ Fórmula que funciona:
 
 > **Decí:** "Vi que [algo concreto que hizo bien]. Eso sirve porque [por qué importa]. Para el próximo, probá [un paso concreto]. ¿Te parece?"
 
-## 12. Uso de IA en el aula
+## 13. Uso de IA en el aula
 
-Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ingenuo y, además, contradictorio. La propuesta adopta una **guía de uso responsable** con tres reglas, que se presentan en el Encuentro 1 y se recuerdan en cada uno.
+Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ingenuo y, además, contradictorio. La propuesta adopta una **guía de uso responsable** con tres reglas, que se presentan en el Módulo 1 y se recuerdan en cada uno.
 
-### 12.1. Las tres reglas
+### 13.1. Las tres reglas
 
 1. **Primero la hipótesis propia.** Antes de consultar, anotar en la bitácora qué se cree que pasó y qué se probó. Es el antídoto contra la ilusión de competencia.
 2. **Pedir pistas, no soluciones,** mientras se aprende la herramienta: que el asistente explique el error y sugiera qué verificar, pero que el comando lo decida y lo ejecute el estudiante. Cuando el procedimiento ya se domina, pedir la solución es legítimo.
@@ -1076,7 +1265,7 @@ Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ing
 
 > **Énfasis:** la guía parte de la confianza, no de la sospecha. No buscamos "cazar" a quien usa IA: buscamos que quien la usa siga pensando. La evidencia (Bastani et al., 2025; Prather et al., 2024) sugiere que el chat sin restricciones puede perjudicar el aprendizaje de quien se traba, y que las pistas evitan ese daño. Ninguno de los estudios trata de Git: presentalo como exploratorio.
 
-### 12.2. Qué permitir y qué no
+### 13.2. Qué permitir y qué no
 
 | Situación | ¿IA? | Cómo |
 |---|---|---|
@@ -1087,9 +1276,9 @@ Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ing
 | Ejecutar un comando que no se entiende | No | Primero entenderlo; si es destructivo, probarlo en una carpeta de prueba |
 | Escribir la bitácora | No | Es el registro del propio razonamiento |
 
-### 12.3. Prompts buenos y malos
+### 13.3. Prompts buenos y malos
 
-Mostralos en el Encuentro 1 y dejalos publicados.
+Mostralos en el Módulo 1 y dejalos publicados.
 
 | Malo | Por qué | Mejor |
 |---|---|---|
@@ -1101,20 +1290,20 @@ Mostralos en el Encuentro 1 y dejalos publicados.
 
 > **Decí:** "Una buena pregunta a la IA tiene tres partes: qué intentaba hacer, qué pasó (el error textual) y qué creo que pasa. Y termina con qué tipo de ayuda quiero: pista o explicación."
 
-### 12.4. Cuando la IA se equivoca
+### 13.4. Cuando la IA se equivoca
 
 Es material excelente. Si alguien trae una respuesta incorrecta o peligrosa (`git push --force`, `sudo pip install`, `chmod 777`), proyectala con permiso y analizala con la clase: ¿qué hubiera pasado?, ¿cómo nos damos cuenta antes de ejecutarla?
 
-## 13. Registro docente e investigación-acción
+## 14. Registro docente e investigación-acción
 
-El taller es también una investigación-acción: diagnóstico, intervención, reflexión, reformulación. El registro docente es lo que convierte la experiencia en algo que se puede pensar y mejorar. Diez minutos después de cada clase, en caliente. Si lo dejás para mañana, mañana ya te olvidaste lo importante.
+El material complementario es también una investigación-acción: diagnóstico, intervención, reflexión, reformulación. El registro docente es lo que convierte la experiencia en algo que se puede pensar y mejorar. Diez minutos después de cada clase, en caliente. Si lo dejás para mañana, mañana ya te olvidaste lo importante.
 
-### 13.1. Plantilla de registro post-clase
+### 14.1. Plantilla de registro post-clase
 
-Copiala en un archivo por encuentro (por ejemplo, `registro/2026-encuentro1.md`, en un lugar privado, porque puede tener datos de estudiantes).
+Copiala en un archivo por clase de consulta (por ejemplo, `registro/2026-modulo1.md`, en un lugar privado, porque puede tener datos de estudiantes).
 
 ```text
-# Registro: Encuentro N, fecha
+# Registro: Módulo N, fecha
 Datos: asistentes __/__, ayudantes __, sistemas (Win/Linux/Mac/lab),
        hora real de cada momento (live coding / parejas / cierre)
 Qué pasó: qué salió y qué no según el plan, y por qué creo que pasó;
@@ -1131,20 +1320,20 @@ Qué cambio para la próxima: un cambio en el material (archivo, sección)
 
 > **Énfasis:** la sección más importante es "qué cambio para la próxima". Si no tiene un cambio concreto (un archivo, una sección, un minuto del plan), el registro es un diario, no una herramienta.
 
-### 13.2. Del registro al CHANGELOG del repositorio
+### 14.2. Del registro al CHANGELOG del repositorio
 
 Los cuadernillos viven en un repositorio público que registra cada cambio. El circuito es:
 
 1. **Registro privado**: lo que pasó, con detalle.
 2. **Decisión**: qué cambio del material se desprende (por ejemplo, "el 60 % se trabó en la activación en PowerShell: subir la nota de `Set-ExecutionPolicy` al paso 5.1 del cuadernillo 01").
-3. **Cambio en una rama** del repositorio del taller, con un commit claro.
+3. **Cambio en una rama** del repositorio del material, con un commit claro.
 4. **Entrada en `CHANGELOG.md`**, con el formato del archivo: fecha, qué cambió y **por qué**. El porqué viene del registro, anonimizado.
 5. **Pull request**, idealmente revisado por un ayudante o un colega de la cátedra. Se compila y se publican los PDF nuevos.
 
 Ejemplo de entrada:
 
 ```text
-## 2026-04-15: ajustes tras el Encuentro 1
+## 2026-04-15: ajustes tras el Módulo 1
 
 - Cuadernillo 01, sección 5.1: el bloqueo de scripts de PowerShell
   pasa al paso principal (6 de 14 estudiantes con Windows se trabaron).
@@ -1154,9 +1343,9 @@ Ejemplo de entrada:
 
 Así se practica con el material lo mismo que se enseña: historial legible, cambios justificados y revisión por pares. Es la mejor demostración de que el oficio se usa, no solo se predica.
 
-## 14. Anexos
+## 15. Anexos
 
-### 14.1. Frases útiles para el aula
+### 15.1. Frases útiles para el aula
 
 | Para | Frases |
 |---|---|
@@ -1167,7 +1356,7 @@ Así se practica con el material lo mismo que se enseña: historial legible, cam
 | Cerrar | "¿Qué hicimos hoy, por qué y de qué otra forma lo podríamos haber hecho?" "Una cosa que aprendieron, una que les quedó confusa." "Lo que hoy les costó, la semana que viene lo usamos en el TP." |
 | Cuando falla la tecnología | "Hoy la tecnología nos falló, que es justo lo que pasa en el oficio. Veamos qué podemos hacer con lo que hay." |
 
-### 14.2. Mostrar las teclas pulsadas y proyectar bien
+### 15.2. Mostrar las teclas pulsadas y proyectar bien
 
 Cuando proyectás la terminal o Vim, la clase no ve **qué tecla** apretás, y con Vim eso lo cambia todo (`Esc`, `:wq`, `dd`). Una herramienta que muestre las teclas en pantalla evita el clásico "¿qué apretaste?" y hace visible el conocimiento tácito.
 
@@ -1195,9 +1384,9 @@ Consejos de proyección:
 - **Vim:** `:set number` muestra números de línea; sirve para señalar "mirá la línea 12".
 - **Probar antes:** ensayo con el proyector real, porque la resolución cambia lo que se ve.
 
-**Autenticación en GitHub (Encuentro 3).** Los comandos de `gh auth login` y de generación de claves SSH ed25519 del cuadernillo 03 se contrastaron con la documentación oficial vigente al prepararlo. Antes del encuentro, revisá que las URL sigan vivas; si alguna cambió, buscá el título en el sitio oficial correspondiente. Avisá a la clase que los textos de salida de ejemplo (hashes, códigos, tiempos) son ilustrativos y en su pantalla van a variar. En el taller la opción principal es HTTPS con `gh` o token; SSH queda para el material asincrónico.
+**Autenticación en GitHub (Módulo 3).** Los comandos de `gh auth login` y de generación de claves SSH ed25519 del cuadernillo 03 se contrastaron con la documentación oficial vigente al prepararlo. Antes de la consulta, revisá que las URL sigan vivas; si alguna cambió, buscá el título en el sitio oficial correspondiente. Avisá a la clase que los textos de salida de ejemplo (hashes, códigos, tiempos) son ilustrativos y en su pantalla van a variar. En la clase de consulta la opción principal es HTTPS con `gh` o token; SSH queda para el material asincrónico.
 
-### 14.3. Referencia rápida de comandos para el docente
+### 15.3. Referencia rápida de comandos para el docente
 
 **Diagnóstico rápido de una máquina** (copiar en el pizarrón el primer día):
 
@@ -1248,7 +1437,7 @@ Resultado: `git status` muestra `both modified: notas.py` y el archivo tiene los
 **Remoto local, sin GitHub ni internet** (para practicar push, pull y conflictos entre dos "personas" en la misma máquina, o entre dos máquinas con una carpeta compartida):
 
 ```bash
-mkdir -p /tmp/taller && cd /tmp/taller
+mkdir -p /tmp/escenarios && cd /tmp/escenarios
 git init --bare -b main remoto.git
 git clone remoto.git ana
 git clone remoto.git beto
@@ -1279,18 +1468,18 @@ git bisect reset
 
 `git bisect run` termina diciendo cuál es el primer commit malo ("Cambio menor 6"). Los mensajes de commit son inocentes a propósito: obliga a mirar los diffs.
 
-### 14.4. Plan B si falla la tecnología
+### 15.4. Plan B si falla la tecnología
 
 | Falla | Plan B inmediato | Plan C |
 |---|---|---|
 | No anda el proyector | Grupo alrededor de una notebook grande o compartir pantalla por videollamada a las notebooks de la clase | Pizarrón: escribir comandos y salidas a mano, y que ellos los ejecuten |
 | No anda la herramienta de teclas | Narrar cada tecla en voz alta y escribir las combinaciones en el pizarrón | Referencia rápida del cuadernillo 00 proyectada al lado |
-| No hay internet | E1 y E2 offline (Git es local; `uv` con caché); E3 con remoto local (`git init --bare`) | Reprogramar la parte de GitHub para la consulta aplicada |
+| No hay internet | M1 y M2 offline (Git es local; `uv` con caché); M3 con remoto local (`git init --bare`) | Reprogramar la parte de GitHub para la consulta aplicada |
 | GitHub caído o bloqueado | Remoto local en una carpeta compartida o pendrive | Practicar PR en la consulta siguiente |
 | PyPI bloqueado (no baja paquetes) | Usar solo la biblioteca estándar en la demo (`json`, `csv`, `pathlib`) | Traer las dependencias en un pendrive (`uv` cachea en la carpeta del usuario) |
 | Laboratorio sin `uv` ni permisos | Camino clásico con `venv`, que no pide admin | `python -m pip install --user uv` |
 | Mitad del grupo sin máquina | Parejas o tríos con rotación de teclado cada 10 minutos | Live coding más largo con dictado de la clase |
-| Se corta la luz | Discusión en pizarrón: diagramas de las tres áreas, ramas y conflictos; ejercicios en papel ("¿qué muestra `git log` después de esto?") | Encuentro reprogramado según el orden de prioridad (E1 y E3 no se resignan) |
+| Se corta la luz | Discusión en pizarrón: diagramas de las tres áreas, ramas y conflictos; ejercicios en papel ("¿qué muestra `git log` después de esto?") | Clase de consulta reprogramada según el orden de prioridad (los módulos 1 y 3 no se resignan) |
 | Tu notebook muere en vivo | Carpeta de demo en un pendrive o en GitHub, y la máquina de un ayudante o del laboratorio | Que un estudiante voluntario proyecte su máquina y vos dictás |
 
 > **Énfasis:** el plan B más importante no es técnico: es **tener el guion en papel**. Si sabés qué querés que aprendan y en qué orden, cualquier pizarrón alcanza para dar la clase.

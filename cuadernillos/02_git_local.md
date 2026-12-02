@@ -1,10 +1,12 @@
 ---
-title: "Encuentro 2: Rompí algo que andaba y no sé volver"
+title: "Módulo 2: Rompí algo que andaba y no sé volver"
 subtitle: "Git local: historial, diferencias, ramas y cómo volver atrás sin entrar en pánico"
 lang: es-AR
 ---
 
-# Encuentro 2: "Rompí algo que andaba y no sé volver"
+# Módulo 2: "Rompí algo que andaba y no sé volver"
+
+Módulo 2 del material complementario de Programación 3, TUIA (FCEIA, UNR). Es autosuficiente: lo trabajás por tu cuenta, a tu ritmo, y traés tus dudas a la clase de consulta.
 
 ## 1. Problema de arranque
 
@@ -14,7 +16,7 @@ Peor todavía: tenés un commit de hace una hora que anda, y varios cambios nuev
 
 > Chiste malo pero cierto: el 90 % de los problemas con Git se resuelven con tres preguntas. ¿Dónde estoy? ¿Qué cambió? ¿A dónde quiero volver? Este cuadernillo te enseña los comandos para contestarlas.
 
-Si en el Encuentro 1 aprendiste a **guardar** (`add` y `commit`), hoy aprendés lo que hace valioso a Git: **mirar el pasado, comparar y volver**. Y a hacerlo sin romper nada más.
+Si en el Módulo 1 aprendiste a **guardar** (`add` y `commit`), hoy aprendés lo que hace valioso a Git: **mirar el pasado, comparar y volver**. Y a hacerlo sin romper nada más.
 
 ## 2. Qué vas a lograr
 
@@ -25,6 +27,8 @@ Al terminar este cuadernillo vas a poder:
 3. Deshacer cambios con `git restore`, `git revert` y `git reset`, sabiendo cuál conviene en cada caso y cuál es peligroso.
 4. Crear ramas, moverte entre ellas y fusionarlas (`git branch`, `git switch`, `git merge`), con y sin merge commit.
 5. Guardar trabajo a medias con `git stash` y escribir mensajes de commit que tu yo del futuro agradezca.
+
+Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
 
 ## 3. Antes de empezar
 
@@ -50,7 +54,7 @@ python3 --version
 
 En Windows el comando suele ser `python --version` o `py --version`.
 
-- Un repositorio en el que hayas hecho al menos un commit (Encuentro 1). Si no lo tenés, el ejercicio de la sección 8 arma uno desde cero.
+- Un repositorio en el que hayas hecho al menos un commit (Módulo 1). Si no lo tenés, el ejercicio de la sección 8 arma uno desde cero.
 
 ### Instalación
 
@@ -73,7 +77,7 @@ git config --global init.defaultBranch main
 git config --global core.editor "vim"
 ```
 
-> **Tip de terminal:** `git config --global --list` muestra todo lo que configuraste. Si no te acordás qué editor dejaste, mirá ahí. En Windows, si preferís no usar Vim, cambiá `vim` por `"code --wait"` (VS Code) o `nano`. Pero en este taller aprendemos Vim al pasar, así que probalo.
+> **Tip de terminal:** `git config --global --list` muestra todo lo que configuraste. Si no te acordás qué editor dejaste, mirá ahí. En Windows, si preferís no usar Vim, cambiá `vim` por `"code --wait"` (VS Code) o `nano`. Pero en este material aprendemos Vim al pasar, así que probalo.
 
 ## 4. Conceptos
 
@@ -179,7 +183,7 @@ Analogía: el historial es un cuaderno escrito con birome.
 - `reset` es arrancar páginas. Prolijo, pero si ya le prestaste el cuaderno a alguien, tiene copias de páginas que vos ya no tenés.
 - `restore` es borrar con goma lo que escribiste hoy y todavía no anotaste en el cuaderno.
 
-Regla práctica para este taller:
+Regla práctica para este material:
 
 > **Si el commit ya se compartió (hizo `push`): usá `revert`. Si es solo tuyo y local: `reset` es válido, pero con cuidado.**
 
@@ -489,7 +493,7 @@ Usos legítimos:
 
 > **Ojo (peligro real):** `git reset --hard` **no tiene deshacer para los cambios sin commitear**. Los archivos modificados y no commiteados desaparecen para siempre. Antes de correrlo, corré `git status` y `git diff`. Si tenés dudas, guardá primero con `git stash` (sección 5.10).
 >
-> Además, `reset` sobre commits que ya subiste a un remoto obliga a un `push --force`, que puede pisar el trabajo de otros. Con el trabajo compartido (Encuentro 3), la regla es: **no reescribir historia publicada**.
+> Además, `reset` sobre commits que ya subiste a un remoto obliga a un `push --force`, que puede pisar el trabajo de otros. Con el trabajo compartido (Módulo 3), la regla es: **no reescribir historia publicada**.
 
 Una red de seguridad: los commits "descartados" por un `reset` no se borran enseguida. Git recuerda dónde estuvo `HEAD`:
 
@@ -642,7 +646,7 @@ git add apuntes.txt
 git commit
 ```
 
-(El `commit` sin `-m` abre el editor con un mensaje de merge listo.) Si te arrepentís de todo: `git merge --abort` y volvés a antes del merge. En el Encuentro 3 practicamos conflictos con más calma.
+(El `commit` sin `-m` abre el editor con un mensaje de merge listo.) Si te arrepentís de todo: `git merge --abort` y volvés a antes del merge. En el Módulo 3 practicamos conflictos con más calma.
 
 > **Ejercicio 2.6 · "Already up to date", ¿cómo que ya está?** Armá `lab_merge` con `git init`, un commit inicial en `main` (`app.py`) y una rama `mejora` con un commit que agrega `validar.py`. Ana quiere que `main` tenga `validar.py`. Estando en `mejora` corre `git merge main`, ve `Already up to date.` y se queda mirando la pantalla. Encontrá el error de Ana y arreglalo. Terminaste cuando `ls` en `main` lista `validar.py` y podés explicar en una frase en qué rama hay que pararse para fusionar.
 
@@ -715,7 +719,7 @@ La condición usaba > en lugar de >=, así que un 6 (nota de
 aprobación) quedaba afuera del listado.
 ```
 
-> **Tip:** escribí en el tiempo verbal que prefiera tu equipo, pero **elegí uno y mantenelo** en todo el proyecto. Para el taller sugerimos el imperativo en español ("Agrega", "Corrige", "Elimina").
+> **Tip:** escribí en el tiempo verbal que prefiera tu equipo, pero **elegí uno y mantenelo** en todo el proyecto. En este material sugerimos el imperativo en español ("Agrega", "Corrige", "Elimina").
 
 > **Tip de terminal:** con `git commit -m "Línea 1" -m "Cuerpo del mensaje"` los dos `-m` arman título y cuerpo sin abrir el editor.
 
@@ -823,7 +827,7 @@ git merge --abort
 ```
 
 **Oh no, no entiendo en qué estado quedó todo.**
-Último recurso: copiá la carpeta del proyecto entera a otro lado como respaldo. Con eso a salvo, probá lo que haga falta. Una copia de seguridad hecha a tiempo gana a cualquier comando. (Y en el Encuentro 3 vas a ver que clonar desde GitHub también sirve de respaldo.)
+Último recurso: copiá la carpeta del proyecto entera a otro lado como respaldo. Con eso a salvo, probá lo que haga falta. Una copia de seguridad hecha a tiempo gana a cualquier comando. (Y en el Módulo 3 vas a ver que clonar desde GitHub también sirve de respaldo.)
 
 **Oh no, me apareció `detached HEAD`.**
 Significa que `HEAD` apunta a un commit suelto, no a una rama (pasa al mirar un commit viejo con `git switch --detach` o `git switch <hash>`). Para volver: `git switch main`. Si hiciste commits ahí y querés conservarlos: `git switch -c rama-nueva`.

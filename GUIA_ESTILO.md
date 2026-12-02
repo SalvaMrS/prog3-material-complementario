@@ -1,12 +1,26 @@
-# Guía de estilo de los cuadernillos
+# Guía de estilo del material
 
-Contexto: taller en las clases de consulta de Programación 3, TUIA (FCEIA, UNR). Unos 15 estudiantes de 3.er cuatrimestre que programan en Python. Ya usaron la terminal y vieron Git en el 1.er cuatrimestre, pero no lo usan. No hay servidor: cada estudiante trabaja en su propia computadora (Windows, Linux o macOS) o en una del laboratorio de la facultad.
+## Enfoque (decisión del autor, 2026-12-02)
 
-Secuencia del taller:
-1. Encuentro 1: entornos virtuales (venv y uv) y Git desde el día uno (init, add, commit, .gitignore).
-2. Encuentro 2: Git local (log, diff, restore, ramas, merge, volver atrás).
-3. Encuentro 3: Git remoto y colaborativo (GitHub, clone, push, pull, pull requests, conflictos).
-4. Encuentro 4: integración sobre un TP real (reproducir un proyecto ajeno con uv, PR con mejora).
+Esto **no es un taller aparte**: es **material complementario de Programación 3** que se trabaja en las **clases de consulta**. Tiene tres partes:
+1. **Material para el alumno**: módulos autosuficientes con ejercicios y soluciones, más un **banco de dudas** para resolver problemas solo antes de consultar.
+2. **Cómo dictarlo**: la guía docente, que explica cómo dar cada módulo en una clase de consulta.
+3. **Cómo resolver las dudas de cada alumno**: el banco de dudas (alumno) y el capítulo de atención de consultas de la guía docente (docente).
+
+Terminología obligatoria:
+- Cada cuadernillo es un **Módulo N** ("Módulo 1: En mi máquina anda"), no "Encuentro N".
+- La instancia presencial es la **clase de consulta** (o "la consulta"), no "encuentro" ni "taller".
+- El conjunto se llama **material complementario** de Programación 3. No usar "taller".
+- Nada dirigido al docente en el material del alumno. No usar "chuleta": "referencia rápida de comandos".
+
+
+Contexto: material complementario para las clases de consulta de Programación 3, TUIA (FCEIA, UNR). Unos 15 estudiantes de 3.er cuatrimestre que programan en Python. Ya usaron la terminal y vieron Git en el 1.er cuatrimestre, pero no lo usan. No hay servidor: cada estudiante trabaja en su propia computadora (Windows, Linux o macOS) o en una del laboratorio de la facultad.
+
+Secuencia de módulos:
+1. Módulo 1: entornos virtuales (venv y uv) y Git desde el día uno (init, add, commit, .gitignore).
+2. Módulo 2: Git local (log, diff, restore, ramas, merge, volver atrás).
+3. Módulo 3: Git remoto y colaborativo (GitHub, clone, push, pull, pull requests, conflictos).
+4. Módulo 4: integración sobre un TP real (reproducir un proyecto ajeno con uv, PR con mejora).
 Transversal: la terminal y Vim se enseñan al pasar, cuando aparecen (por ejemplo, git commit sin -m abre Vim).
 
 Reglas de redacción:
