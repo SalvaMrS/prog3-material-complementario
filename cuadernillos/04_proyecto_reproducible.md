@@ -592,6 +592,8 @@ Checklist de calidad del README:
 
 > Prueba de fuego: pedile a un compañero que siga *solo* tu README, sin preguntarte nada. Donde se trabe, el README tiene un hueco.
 
+![Captura real: GitHub muestra el README en la portada del repo. Es lo primero que lee quien llega a tu proyecto.](../capturas/03_github_repo.png)
+
 ### Paso 8: commits, push y pull request
 
 Hacemos commits chicos y con mensaje claro (Encuentros 1 y 2):

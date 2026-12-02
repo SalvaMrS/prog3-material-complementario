@@ -30,6 +30,8 @@ Y hay un cuarto problema, más silencioso: ayer cambiaste tres archivos, rompist
 
 Este encuentro ataca los dos problemas juntos, porque son hermanos: **un proyecto reproducible es un proyecto cuyo código está versionado y cuyo entorno se puede reconstruir con un solo comando**.
 
+![Captura real: el mismo síntoma con otra librería. Python no encuentra `pandas` porque nunca se instaló en este entorno.](../capturas/01_modulenotfound.png)
+
 ## 2. Qué vas a lograr
 
 Al terminar este encuentro vas a poder:
@@ -486,6 +488,8 @@ uv pip install requests   # interfaz compatible con pip, para casos sueltos
 
 > **Tip:** `uv venv` + `uv pip install` sirve para probar cosas rápido o para proyectos viejos con `requirements.txt` (`uv pip install -r requirements.txt`). Para proyectos propios, preferí `uv init` / `uv add`: dejan registro solos.
 
+![Captura real: `uv init` y `uv add rich` crean el proyecto, el entorno `.venv` e instalan la librería en menos de un segundo.](../capturas/01_uv_init_add.png)
+
 ### 5.3 Qué se versiona y el `.gitignore`
 
 Un `.gitignore` es un archivo de texto con patrones de lo que Git debe **ignorar**. Analogía: la lista de "esto no entra en la foto".
@@ -626,6 +630,10 @@ nothing to commit, working tree clean
 
 **Un buen mensaje de commit** describe qué hace el cambio, en una línea, en tiempo verbal consistente: `Agrega tabla con rich`, `Corrige error al leer el archivo`. Evitá `cambios`, `asdf` o `fix fix fix definitivo v2`. El Ana del futuro te lo agradece.
 
+![Captura real: `git status` antes del primer commit. Fijate que `.venv` no aparece: el `.gitignore` lo está ocultando.](../capturas/01_git_status.png)
+
+![Captura real: el primer commit y el historial con `git log --oneline`.](../capturas/01_primer_commit.png)
+
 ### 5.5 Cuando Git abre Vim: guía de supervivencia
 
 Hacé un cambio en `main.py` (por ejemplo, agregá otra fila a la tabla) y probá commitear **sin** `-m`:
@@ -704,6 +712,8 @@ El `--wait` de VS Code es importante: hace que Git espere hasta que cierres la p
 > **Ojo:** `code: command not found` significa que VS Code no tiene el comando `code` en el `PATH`. En Windows se agrega marcando la opción al instalar; en macOS desde la paleta de comandos ("Shell Command: Install 'code' command in PATH").
 
 Y el atajo para evitar el editor por completo: `git commit -m "mensaje"`. Con la práctica, la mitad de los commits se hacen así; el editor queda para mensajes largos.
+
+![Captura real: `git commit` sin `-m` abrió Vim. Se escribió el mensaje en la primera línea (con `i`), se apretó `Esc` y abajo se ve `:wq` listo para guardar y salir.](../capturas/01_vim_commit.png)
 
 ### 5.6 Reproducir el proyecto: `uv sync`
 

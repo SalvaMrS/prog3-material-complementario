@@ -77,6 +77,12 @@
 \@ifundefined{Shaded}{}{\renewenvironment{Shaded}{}{}}
 \makeatother
 
+
+% Capturas reales con epígrafe
+\newenvironment{captura}[1]{\par\begin{center}\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{#1}\par\vspace{4pt}
+  \begin{minipage}{0.88\linewidth}\centering\footnotesize\color{gris}\faCamera\ }{\end{minipage}\end{minipage}\end{center}\par}
+
 % Recuadros
 \newtcolorbox{recuadro}[3]{enhanced,breakable,colback=#1!7,colframe=#1,boxrule=0pt,leftrule=4pt,arc=4pt,
   left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=6pt,after skip=8pt,

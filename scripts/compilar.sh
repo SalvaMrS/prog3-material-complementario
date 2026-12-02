@@ -21,6 +21,7 @@ etiqueta() {
 
 mkdir -p pdf build latex/figuras
 export FIGURAS_DIR="$PWD/latex/figuras"
+export REPO_DIR="$PWD"
 archivos=("$@")
 [ ${#archivos[@]} -eq 0 ] && archivos=(cuadernillos/0*.md)
 
