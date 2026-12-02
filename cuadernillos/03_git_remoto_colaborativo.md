@@ -575,6 +575,10 @@ git branch -d mejora/redondear-promedio
 Deleted branch mejora/redondear-promedio (was 9c8d7e6).
 ```
 
+![Captura real: un pull request abierto en GitHub (el que agregó estas capturas al material). Arriba, el título y de qué rama a qué rama se quiere integrar; en el centro, la descripción escrita para quien revisa.](../capturas/03_github_pr.png)
+
+![Captura real: la pestaña *Files changed* del mismo PR. En verde lo que se agrega, en rojo lo que se quita; a la izquierda, la lista de archivos tocados.](../capturas/03_github_pr_archivos.png)
+
 ### 5.8 Buenas prácticas de PR: escribir para otra persona
 
 Una descripción de PR es **escritura técnica**: la lee alguien que no estaba en tu cabeza cuando programaste. Dentro de seis meses, esa persona puede ser vos. Si el revisor tiene que adivinar qué hiciste y por qué, el PR se queda días sin revisar (o se aprueba sin mirar, que es peor).
