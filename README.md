@@ -31,6 +31,11 @@ Cada módulo trae ejercicios intercalados y, al final, la sección **Soluciones*
 |---|---|
 | [Guía docente](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/05_guia_docente.pdf) | Cómo dictar cada módulo en una clase de consulta y cómo atender las dudas de cada alumno: protocolo de atención, escalera de ayuda, situaciones frecuentes, inseguridades con respuestas sugeridas y registro de consultas |
 
+## Para proponer y acordar con la cátedra
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): cómo proponer cambios (issue, rama y pull request) y cómo sumar una duda al banco.
+- [docs/mail_a_la_catedra.md](docs/mail_a_la_catedra.md), [docs/presentacion_catedra.md](docs/presentacion_catedra.md) y [docs/modelo_de_acta.md](docs/modelo_de_acta.md): pedido de reunión, guion de 5 diapositivas y modelo de acta para dejar constancia del aval.
+
 ## Ver los cambios
 
 Cada cambio que se sube a `main` recompila los PDF automáticamente (GitHub Actions) y los publica en
@@ -47,6 +52,7 @@ cuadernillos/   fuentes en Markdown (lo que se edita)
 capturas/       capturas reales (PNG) que usan los módulos
 latex/          plantilla LaTeX, filtro de pandoc, logos y configuración de diagramas
 scripts/        compilar.sh, capturas_terminal.py, capturas_github.py
+docs/           mail, presentación y acta para el aval de la cátedra
 GUIA_ESTILO.md  enfoque, terminología y cómo se escribe el material
 ```
 
