@@ -5,9 +5,23 @@ subtitle: "Referencia rápida de comandos para todo el material complementario"
 
 # Terminal y Vim de supervivencia
 
-Referencia rápida para todo el material complementario de Programación 3, pensada para consultarla por tu cuenta y traer tus dudas a la clase de consulta. Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
+Referencia rápida para todo el material complementario de Programación 3, pensada para consultarla por tu cuenta y traer tus dudas a la clase de consulta.
+
+Se usa "al pasar": cuando aparece una pantalla rara (por ejemplo, `git commit` sin `-m` abre Vim), abrís esta hoja y seguís. No hace falta leerla de corrido.
 
 > **Analogía:** la terminal es el mostrador de un negocio de barrio: le pedís las cosas por su nombre exacto y el que atiende hace justo lo que dijiste, ni más ni menos. Por eso es poderosa y por eso hay que hablarle claro.
+
+### Mapa del módulo
+
+La problemática de esta hoja: **te cruzás con una pantalla de terminal o de Vim que no conocés y no sabés cómo seguir sin romper nada**. La dividimos en cinco problemas chicos.
+
+| Problema | Dónde se ve | Ejercicios |
+|---|---|---|
+| Ubicarme y armar la estructura de un TP | Sección 1.1 | 0.1 |
+| Borrar sin llevarme puesto lo que no quería | Sección 1.2 | 0.2 |
+| Saber adónde apunta una ruta | Sección 1.4 | 0.3 |
+| Escribir y guardar un texto en Vim | Sección 2.3 | 0.4 |
+| Salir de Vim sin estropear el archivo | Sección 2.4 | 0.5 |
 
 ---
 
@@ -36,7 +50,7 @@ Referencia rápida para todo el material complementario de Programación 3, pens
 
 Lo bueno: en PowerShell muchos nombres de bash **funcionan como alias**, así que `ls`, `cd`, `cp`, `mv`, `cat` y `pwd` se escriben igual. Lo que cambia son las opciones (`-r` contra `-Recurse`).
 
-Ejemplo de lo que ves:
+Ejemplo de lo que ves en pantalla:
 
 ```text
 $ pwd
@@ -48,7 +62,24 @@ $ pwd
 /home/ana/tp-biblioteca/src
 ```
 
-> **Ejercicio 0.1 · Armá la estructura de un TP.** En una carpeta de pruebas, creá `tp-prueba` con una subcarpeta `src`, un archivo `main.py` y otro `src/utils.py` vacío. Copiá `main.py` como `copia.py` y después renombrá `copia.py` a `respaldo.py`. *Terminaste cuando* `ls` dentro de `tp-prueba` muestra `main.py`, `respaldo.py` y `src`, y `ls src` muestra `utils.py`.
+> **Ejercicio 0.1 · Armá la estructura de un TP**
+>
+> **Situación.** Te dan un TP vacío y tenés que dejar lista la carpeta con su código, antes de escribir una línea. Este es el problema "Ubicarme y armar la estructura de un TP" del mapa.
+>
+> **Para qué.** Practicar los comandos con los que vas a moverte todo el cuatrimestre.
+>
+> **Necesitás.** Una carpeta de pruebas (por ejemplo, `/tmp/practica`).
+>
+> **Hacé esto:**
+>
+> - **a)** Creá `tp-prueba` con la subcarpeta `src` adentro.
+> - **b)** Creá `main.py` en `tp-prueba` y `src/utils.py`, ambos vacíos.
+> - **c)** Copiá `main.py` como `copia.py`.
+> - **d)** Renombrá `copia.py` a `respaldo.py`.
+>
+> **Terminaste cuando** `ls` dentro de `tp-prueba` muestra `main.py`, `respaldo.py` y `src`, y `ls src` muestra `utils.py`.
+>
+> **Si te trabás:** `mkdir -p` crea carpetas anidadas y `mv` también sirve para renombrar.
 
 ### 1.2. `rm`: la advertencia
 
@@ -59,7 +90,24 @@ $ pwd
 > - **Nunca** copies y pegues un `rm -rf` de internet sin entenderlo. `rm -rf /` o `rm -rf ~` son los clásicos que arruinan tardes (y carreras).
 > - Si está en Git y estaba commiteado, se recupera. Si no, no. Otra razón para commitear seguido.
 
-> **Ejercicio 0.2 · Predecí qué se lleva `rm`.** En una carpeta de pruebas hay tres archivos: `a.tmp`, `b.tmp` y `keep.py`. Antes de ejecutar nada, escribí qué te imprimen `ls *.tmp` y, después, `ls` tras correr `rm *.tmp`. Después comprobalo con los comandos reales. *Terminaste cuando* tu predicción coincide con la salida y podés explicar para qué sirve correr primero `ls` con el mismo patrón.
+> **Ejercicio 0.2 · Predecí qué se lleva `rm`**
+>
+> **Situación.** Tenés una carpeta con basura temporal mezclada con tu código y querés limpiar sin perder nada. Este es el problema "Borrar sin llevarme puesto lo que no quería".
+>
+> **Para qué.** Que mires antes de borrar, porque `rm` no tiene papelera.
+>
+> **Necesitás.** Una carpeta de pruebas con `a.tmp`, `b.tmp` y `keep.py` (se crean con `touch`).
+>
+> **Hacé esto:**
+>
+> - **a)** Predecí por escrito qué imprime `ls *.tmp`.
+> - **b)** Predecí qué muestra `ls` después de correr `rm *.tmp`.
+> - **c)** Ejecutá `ls *.tmp`, `rm *.tmp` y `ls`, y compará con tus predicciones.
+> - **d)** Explicá para qué sirve correr primero `ls` con el mismo patrón.
+>
+> **Terminaste cuando** tu predicción coincide con la salida y podés explicar la utilidad de la prueba previa con `ls`.
+>
+> **Si te trabás:** la terminal reemplaza `*.tmp` por la lista de archivos que coinciden, antes de ejecutar el comando.
 
 ### 1.3. Moverse rápido
 
@@ -70,7 +118,9 @@ $ cd tp-bib<Tab>
 $ cd tp-biblioteca/
 ```
 
-Ahorra tipeo y, sobre todo, errores de tipeo. Si `Tab` no completa, probablemente el nombre no existe donde creés que estás.
+Ahorra tipeo y, sobre todo, errores de tipeo.
+
+Si `Tab` no completa, probablemente el nombre no existe donde creés que estás.
 
 **Historial.**
 
@@ -106,9 +156,28 @@ Ejemplos, parado en `/home/ana/tp-biblioteca`:
 | `src/utils.py` | `/home/ana/tp-biblioteca/src/utils.py` |
 | `../otro-proyecto` | `/home/ana/otro-proyecto` |
 
-Una ruta absoluta funciona en una sola máquina. Una relativa funciona en cualquiera. Por eso en el código siempre **relativas** (esa es la historia del Módulo 4).
+Una ruta absoluta funciona en una sola máquina. Una relativa funciona en cualquiera.
 
-> **Ejercicio 0.3 · ¿Adónde apunta?** Parado en `/home/ana/tp-biblioteca/src`, decí cuál es la ruta absoluta de cada una: `..`, `../../otro-proyecto`, `./utils.py` y `~/main.py`. *Terminaste cuando* tenés las cuatro respuestas y verificaste al menos una creando las carpetas en `/tmp` y usando `realpath ../..` (en PowerShell, `Resolve-Path ../..`).
+Por eso en el código siempre **relativas** (esa es la historia del Módulo 4).
+
+> **Ejercicio 0.3 · ¿Adónde apunta?**
+>
+> **Situación.** Un compañero te pasa una ruta relativa y no sabés a qué archivo apunta desde donde estás parado. Este es el problema "Saber adónde apunta una ruta".
+>
+> **Para qué.** Poder leer cualquier ruta relativa sin adivinar.
+>
+> **Necesitás.** Imaginar que estás parado en `/home/ana/tp-biblioteca/src`.
+>
+> **Hacé esto:**
+>
+> - **a)** Escribí la ruta absoluta de `..`.
+> - **b)** Escribí la ruta absoluta de `../../otro-proyecto`.
+> - **c)** Escribí la ruta absoluta de `./utils.py` y de `~/main.py`.
+> - **d)** Verificá al menos una: creá las carpetas en `/tmp` y usá `realpath ../..` (en PowerShell, `Resolve-Path ../..`).
+>
+> **Terminaste cuando** tenés las cuatro respuestas y una verificación hecha con `realpath`.
+>
+> **Si te trabás:** cada `..` sube un nivel; `.` es donde estás y `~` es tu carpeta personal.
 
 > **Ojo:** en Windows las rutas usan `\` y en Linux/macOS `/`. En Git Bash y en la mayoría del código Python podés usar `/` en todos lados. Si una ruta tiene espacios, ponela entre comillas: `cd "Mis Documentos"`.
 
@@ -177,7 +246,7 @@ Detalles:
 
 ### 2.3. Ejemplo: escribir el mensaje de un commit
 
-Hacés `git commit` sin `-m` y se abre Vim con el archivo del mensaje.
+Hacés `git commit` sin `-m` y se abre Vim con el archivo del mensaje. Los pasos:
 
 1. Apretás `i`. Abajo aparece `-- INSERT --` (o `-- INSERTAR --`).
 2. Escribís: `Agrega validacion de datos`.
@@ -189,13 +258,32 @@ Hacés `git commit` sin `-m` y se abre Vim con el archivo del mensaje.
  1 file changed, 8 insertions(+)
 ```
 
-Si te arrepentís del commit: dejá el mensaje vacío (o `:q!`) y Git aborta con `Aborting commit due to empty commit message.`
+Si te arrepentís del commit, dejá el mensaje vacío (o `:q!`) y Git aborta con `Aborting commit due to empty commit message.`
 
-> **Ejercicio 0.4 · Tu primer mensaje en Vim.** Abrí un archivo nuevo con `vim mensaje.txt`, escribí `Agrega validacion de datos`, guardá y salí. Después mostrá el contenido con `cat`. *Terminaste cuando* `cat mensaje.txt` imprime exactamente tu frase y sabés qué tecla apretaste justo antes de escribir `:wq`.
+> **Ejercicio 0.4 · Tu primer mensaje en Vim**
+>
+> **Situación.** Hacés `git commit` sin `-m` y se abre Vim pidiendo un mensaje. Este es el problema "Escribir y guardar un texto en Vim".
+>
+> **Para qué.** Que escribir y guardar en Vim deje de ser un misterio.
+>
+> **Necesitás.** Una carpeta de pruebas y Vim instalado.
+>
+> **Hacé esto:**
+>
+> - **a)** Abrí un archivo nuevo con `vim mensaje.txt`.
+> - **b)** Pasá a modo Insertar y escribí `Agrega validacion de datos`.
+> - **c)** Volvé a modo Normal, guardá y salí.
+> - **d)** Mostrá el contenido con `cat mensaje.txt`.
+>
+> **Terminaste cuando** `cat mensaje.txt` imprime exactamente tu frase y sabés qué tecla apretaste justo antes de escribir `:wq`.
+>
+> **Si te trabás:** si no aparece texto al tipear, estás en modo Normal; probá con `i`.
 
 ### 2.4. Cómo salir de Vim (con humor)
 
-Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay hasta una pregunta famosa de Stack Overflow con más de dos millones de visitas. No te va a pasar a vos:
+Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay hasta una pregunta famosa de Stack Overflow con más de dos millones de visitas.
+
+No te va a pasar a vos:
 
 1. **Apretá `Esc`** (dos veces, por las dudas). Eso te deja en modo Normal, seguro.
 2. Elegí tu destino:
@@ -203,11 +291,32 @@ Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay 
    - Salir sin guardar: `:q!` y `Enter`.
 3. Si seguís vivo en Vim, repetí el paso 1. Respirá.
 
-> **Ojo:** `Ctrl+C` no sale de Vim (te recuerda que `:qa` existe) y `Ctrl+Z` lo manda a segundo plano, así que **no** lo cierra: vas a ver `Suspended`. Con `fg` volvés. Tampoco hay que cerrar la terminal por la fuerza: alcanza con `Esc` y `:q!`.
+> **Ojo:** `Ctrl+C` no sale de Vim (te recuerda que `:qa` existe).
+>
+> `Ctrl+Z` lo manda a segundo plano, así que **no** lo cierra: vas a ver `Suspended`. Con `fg` volvés.
+>
+> Tampoco hay que cerrar la terminal por la fuerza: alcanza con `Esc` y `:q!`.
 
 > **Tip de Vim:** si querés evitarte todo esto, configurá otro editor para Git: `git config --global core.editor "nano"` (o `"code --wait"` para VS Code). Pero saber salir de Vim sigue valiendo: te lo vas a cruzar en servidores, en `ssh` y en pantallas de otros.
 
-> **Ejercicio 0.5 · Elegí cómo salir.** Abriste `vim main.py` por error, tipeaste un par de teclas y modificaste el archivo sin querer. Elegí cuál de estas opciones usás para irte sin tocar nada y justificá por qué las otras no sirven o son riesgosas: `:q`, `:wq`, `:q!` y `ZZ`. *Terminaste cuando* elegiste una, nombraste el mensaje que da `:q` en este caso y comprobaste en una copia de prueba que `main.py` queda igual.
+> **Ejercicio 0.5 · Elegí cómo salir**
+>
+> **Situación.** Abriste `vim main.py` por error, tipeaste un par de teclas y modificaste el archivo sin querer. Este es el problema "Salir de Vim sin estropear el archivo".
+>
+> **Para qué.** Salir sin romper nada, aunque no entiendas qué pasó.
+>
+> **Necesitás.** Una copia de prueba de `main.py` (con `cp main.py prueba.py`).
+>
+> **Hacé esto:**
+>
+> - **a)** Elegí cuál de estas opciones usás para irte sin guardar: `:q`, `:wq`, `:q!` o `ZZ`.
+> - **b)** Justificá por qué las otras no sirven o son riesgosas.
+> - **c)** Nombrá el mensaje que da `:q` en este caso.
+> - **d)** Comprobá en la copia que el archivo original queda igual.
+>
+> **Terminaste cuando** elegiste una opción, nombraste el mensaje de `:q` y comprobaste que `main.py` no cambió.
+>
+> **Si te trabás:** antes de cualquier comando con `:`, apretá `Esc`.
 
 ---
 
@@ -234,13 +343,38 @@ Es un meme histórico: millones de personas se quedaron "atrapadas" en Vim. Hay 
 
 Probadas con comandos reales en una carpeta temporal. Intentá antes por tu cuenta: la terminal perdona más de lo que parece (salvo `rm`).
 
-### Ejercicio 0.1
+### Ejercicio 0.1 · Armá la estructura de un TP
+
+**Idea.** Crear, copiar y renombrar son tres comandos distintos: `mkdir`, `cp` y `mv`.
+
+**Paso a) Crear `tp-prueba` con `src`**
 
 ```bash
 mkdir -p tp-prueba/src
 cd tp-prueba
+```
+
+*Qué hace este paso:* `mkdir -p` crea también las carpetas intermedias; `cd` te deja adentro de `tp-prueba`.
+
+**Paso b) Crear los archivos vacíos**
+
+```bash
 touch main.py src/utils.py
+```
+
+*Qué hace este paso:* `touch` crea archivos vacíos. En PowerShell: `New-Item main.py`.
+
+**Paso c) Copiar `main.py`**
+
+```bash
 cp main.py copia.py
+```
+
+*Qué hace este paso:* `cp` deja el original y crea `copia.py`.
+
+**Paso d) Renombrar la copia y comprobar**
+
+```bash
 mv copia.py respaldo.py
 ls
 ls src
@@ -253,9 +387,25 @@ main.py  respaldo.py  src
 utils.py
 ```
 
-`mkdir -p` crea también las carpetas intermedias; `cp` deja el original y `mv` renombra. En PowerShell: `New-Item main.py` en lugar de `touch`. Error típico: hacer `touch src/utils.py` antes de que exista `src`, que da `touch: cannot touch 'src/utils.py': No such file or directory`.
+*Qué hace este paso:* `mv` renombra; los dos `ls` muestran el resultado final.
 
-### Ejercicio 0.2
+**Error típico.** Hacer `touch src/utils.py` antes de que exista `src`: da `touch: cannot touch 'src/utils.py': No such file or directory`.
+
+**Para pensar.** ¿Qué pasaría con `mv copia.py main.py`? ¿Y con `cp` en lugar de `mv`?
+
+### Ejercicio 0.2 · Predecí qué se lleva `rm`
+
+**Idea.** La terminal expande `*.tmp` a la lista de archivos que coinciden, así que `ls` te anticipa lo que `rm` va a borrar.
+
+**Paso a) Predecir `ls *.tmp`**
+
+Tu predicción: `a.tmp  b.tmp`. No incluye `keep.py` porque no termina en `.tmp`.
+
+**Paso b) Predecir `ls` después del `rm`**
+
+Tu predicción: solo `keep.py`.
+
+**Paso c) Ejecutar y comparar**
 
 ```bash
 touch a.tmp b.tmp keep.py
@@ -269,18 +419,38 @@ a.tmp  b.tmp
 keep.py
 ```
 
-La terminal expande `*.tmp` a la lista de archivos que coinciden, así que `ls *.tmp` te muestra exactamente lo que `rm *.tmp` va a borrar. Eso es lo que hace útil la prueba previa. Error típico: escribir `rm * .tmp` (con un espacio de más): borra **todo** y después se queja de `.tmp`.
+*Qué hace este paso:* `touch` arma el escenario, el primer `ls` muestra lo que va a caer y el segundo confirma lo que quedó.
 
-### Ejercicio 0.3
+**Paso d) Explicar la prueba previa**
+
+Corrés `ls` con el mismo patrón porque la terminal lo expande igual que a `rm`: ves la lista exacta antes de borrar.
+
+**Error típico.** Escribir `rm * .tmp` (con un espacio de más): borra **todo** y después se queja de `.tmp`.
+
+**Para pensar.** ¿Qué patrón usarías para borrar solo los archivos `.tmp` que empiezan con `a`?
+
+### Ejercicio 0.3 · ¿Adónde apunta?
+
+**Idea.** Cada `..` sube un nivel desde donde estás parado.
+
+**Paso a) Ruta de `..`**
+
+Desde `/home/ana/tp-biblioteca/src`, `..` es `/home/ana/tp-biblioteca`.
+
+**Paso b) Ruta de `../../otro-proyecto`**
+
+Subís dos niveles (a `/home/ana`) y bajás a `otro-proyecto`: `/home/ana/otro-proyecto`.
+
+**Paso c) Rutas de `./utils.py` y `~/main.py`**
 
 | Ruta | Absoluta |
 |---|---|
-| `..` | `/home/ana/tp-biblioteca` |
-| `../../otro-proyecto` | `/home/ana/otro-proyecto` |
 | `./utils.py` | `/home/ana/tp-biblioteca/src/utils.py` |
 | `~/main.py` | `/home/ana/main.py` |
 
-Para verificar con carpetas de prueba:
+*Qué hace este paso:* `.` es la carpeta actual; `~` es tu carpeta personal sin importar dónde estés.
+
+**Paso d) Verificar con carpetas de prueba**
 
 ```bash
 mkdir -p /tmp/ana/tp-biblioteca/src /tmp/ana/otro-proyecto
@@ -292,15 +462,37 @@ realpath ../../otro-proyecto
 /tmp/ana/otro-proyecto
 ```
 
-Cada `..` sube un nivel; `.` es la carpeta actual; `~` es tu carpeta personal sin importar dónde estés. Error típico: contar mal los `..` (uno sube a `tp-biblioteca`, dos a `ana`).
+*Qué hace este paso:* `realpath` resuelve la ruta relativa y te muestra la absoluta.
 
-### Ejercicio 0.4
+**Error típico.** Contar mal los `..`: uno sube a `tp-biblioteca`, dos a `ana`.
+
+**Para pensar.** ¿Por qué en el código de un TP conviene usar rutas relativas y no `/home/ana/...`?
+
+### Ejercicio 0.4 · Tu primer mensaje en Vim
+
+**Idea.** Se escribe en modo Insertar y se guarda desde modo Normal.
+
+**Paso a) Abrir el archivo**
 
 ```bash
 vim mensaje.txt
 ```
 
-Dentro de Vim: `i`, escribir la frase, `Esc`, `:wq` y `Enter`. Después:
+*Qué hace este paso:* abre Vim (en modo Normal) con un archivo nuevo.
+
+**Paso b) Escribir la frase**
+
+Apretás `i` y escribís `Agrega validacion de datos`.
+
+*Qué hace este paso:* `i` entra en modo Insertar; ahí lo que tipeás es texto.
+
+**Paso c) Guardar y salir**
+
+Apretás `Esc`, escribís `:wq` y `Enter`.
+
+*Qué hace este paso:* `Esc` vuelve a modo Normal, donde los comandos con `:` funcionan; `:wq` guarda y sale.
+
+**Paso d) Mostrar el contenido**
 
 ```bash
 cat mensaje.txt
@@ -310,16 +502,34 @@ cat mensaje.txt
 Agrega validacion de datos
 ```
 
-Justo antes de `:wq` apretás `Esc` para volver al modo Normal: los comandos con `:` no se escriben en modo Insertar. Error típico: escribir `:wq` sin haber apretado `Esc` y encontrar el texto `:wq` dentro del archivo. En ese caso, `Esc`, borrá la línea con `dd` y repetí.
+*Qué hace este paso:* `cat` imprime el archivo. Justo antes de `:wq` apretaste `Esc`.
 
-### Ejercicio 0.5
+**Error típico.** Escribir `:wq` sin haber apretado `Esc` y encontrar el texto `:wq` dentro del archivo. En ese caso, `Esc`, borrá la línea con `dd` y repetí.
 
-La opción es `:q!` (con `Enter`), después de `Esc`. Las otras:
+**Para pensar.** ¿Cómo sabés en qué modo estás sin probar teclas al azar?
 
-- `:q`: Vim se niega con `E37: No write since last change (add ! to override)`, justamente porque hay cambios.
+### Ejercicio 0.5 · Elegí cómo salir
+
+**Idea.** Salir sin guardar es `:q!`, y siempre después de `Esc`.
+
+**Paso a) Elegir la opción**
+
+La opción es `:q!` (con `Enter`), después de `Esc`.
+
+**Paso b) Descartar las otras**
+
+- `:q`: Vim se niega, justamente porque hay cambios.
 - `:wq` y `ZZ`: guardan los cambios accidentales, lo contrario de lo que querés.
 
-Para comprobarlo:
+**Paso c) El mensaje de `:q`**
+
+```text
+E37: No write since last change (add ! to override)
+```
+
+*Qué hace este paso:* es el aviso de Vim: tiene cambios sin guardar y no sale sin el `!`.
+
+**Paso d) Comprobar en una copia**
 
 ```bash
 cp main.py prueba.py
@@ -333,7 +543,11 @@ Después de modificar y salir con `:q!`:
 igual
 ```
 
-`cmp` no imprime nada si los archivos son idénticos, así que el `echo` confirma que no cambió. Error típico: cerrar la terminal a los manotazos; con `Esc` y `:q!` alcanza.
+*Qué hace este paso:* `cmp` no imprime nada si los archivos son idénticos, así que el `echo` confirma que no cambió.
+
+**Error típico.** Cerrar la terminal a los manotazos; con `Esc` y `:q!` alcanza.
+
+**Para pensar.** ¿Qué hubieras hecho si querías conservar los cambios?
 
 ---
 

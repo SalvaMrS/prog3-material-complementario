@@ -28,7 +28,9 @@ ModuleNotFoundError: No module named 'pandas'
 
 Instalás pandas. Corrés de nuevo y aparece otro error. Lo arreglás. Aparece un tercero, y después un cuarto. A la hora y media estás pensando en dedicarte a la apicultura.
 
-Esto le pasa a todo el mundo, y casi nunca es culpa de nadie en particular: el proyecto funciona en *una* máquina porque esa máquina tiene un montón de cosas instaladas que nadie anotó. Hoy vamos a aprender a hacer **dos cosas**:
+Esto le pasa a todo el mundo, y casi nunca es culpa de nadie en particular: el proyecto funciona en *una* máquina porque esa máquina tiene un montón de cosas instaladas que nadie anotó.
+
+Hoy vamos a aprender a hacer **dos cosas**:
 
 1. Cuando te pasan un proyecto ajeno, **reproducirlo** de forma metódica, sin adivinar.
 2. Cuando vos pasás un proyecto, **dejarlo reproducible** para que a nadie le pase lo de arriba.
@@ -48,6 +50,18 @@ Al terminar este módulo vas a poder:
 5. **Mejorar el proyecto en una rama** y proponer el cambio con un **pull request**.
 
 Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
+
+### Mapa del módulo
+
+La problemática de este módulo: **te pasan un proyecto que "en mi máquina anda" y no corre en la tuya, y tenés que reproducirlo y dejarlo reproducible sin adivinar**. La dividimos en cinco problemas.
+
+| Problema | Dónde se ve | Ejercicios |
+|---|---|---|
+| 1. Saber qué declara el proyecto y cómo instalarlo | Secciones 4.2 y 4.3 | 4.1, 4.2 y graduados 1 y 2 |
+| 2. Leer el primer error y formular una hipótesis | Pasos 3 y 4 (a, b) | 4.3, 4.4 y graduado 3 |
+| 3. Arreglar rutas y datos que no viajan | Paso 4 (c, d) | 4.5 y graduados 4 y 6 |
+| 4. Declarar dependencias y decidir qué se commitea | Pasos 5 y 6 | 4.6, 4.7 y graduado 5 |
+| 5. Documentar y proponer el cambio | Pasos 7 y 8 | 4.8 y graduado 7 |
 
 ---
 
@@ -101,7 +115,9 @@ Después, una sola vez: `gh auth login`. Si no querés instalar `gh`, el PR se p
 
 ### El proyecto de práctica
 
-Para practicar se usa un repositorio de práctica (pedí el enlace en la clase de consulta), un TP ficticio llamado `tp-biblioteca` (un programa que lee un CSV de libros y muestra estadísticas). Tiene a propósito varios problemas. En esta guía lo llamamos `tp-biblioteca`; reemplazá la URL por la que te den.
+Para practicar se usa un repositorio de práctica (pedí el enlace en la clase de consulta), un TP ficticio llamado `tp-biblioteca` (un programa que lee un CSV de libros y muestra estadísticas). Tiene a propósito varios problemas.
+
+En esta guía lo llamamos `tp-biblioteca`; reemplazá la URL por la que te den.
 
 > **Ojo:** nunca ejecutes código desconocido de internet en tu máquina sin mirarlo antes. Con un TP de práctica o de un compañero no hay problema, pero acostumbrate a *leer antes de correr*. Justamente de eso trata el primer paso.
 
@@ -162,7 +178,24 @@ dependencies = [
 
 La clave `requires-python` dice con qué Python anda el proyecto. Es la respuesta a "¿qué versión uso?".
 
-> **Ejercicio 4.1 · Qué cambia con el tiempo.** Mirá otra vez el `requirements.txt` de arriba (`pandas>=2.0`, `matplotlib` y `requests==2.32.3`). Suponé que tu compañero lo armó hoy y vos clonás el repo dentro de seis meses, cuando ya salieron versiones nuevas de todo. Sin ejecutar nada, decí qué líneas te pueden instalar una versión distinta de la que usó él y cuáles no, y qué archivo del repo evitaría la diferencia. *Terminaste cuando* justificaste cada una de las tres líneas y nombraste el archivo.
+> **Ejercicio 4.1 · Qué cambia con el tiempo**
+>
+> **Situación.** Tu compañero armó hoy el `requirements.txt` de arriba y vos clonás el repo dentro de seis meses, cuando ya salieron versiones nuevas de todo. Es el problema 1 del mapa: saber qué declara el proyecto.
+>
+> **Para qué.** Distinguir qué líneas fijan una versión y cuáles no.
+>
+> **Necesitás.** El `requirements.txt` de la sección 4.2 (`pandas>=2.0`, `matplotlib` y `requests==2.32.3`). No hay que ejecutar nada.
+>
+> **Hacé esto:**
+>
+> - **a)** Predecí si `pandas>=2.0` te puede instalar una versión distinta de la de tu compañero.
+> - **b)** Predecí lo mismo para `matplotlib`.
+> - **c)** Predecí lo mismo para `requests==2.32.3`.
+> - **d)** Nombrá el archivo del repo que evitaría la diferencia.
+>
+> **Terminaste cuando** justificaste cada una de las tres líneas y nombraste el archivo.
+>
+> **Si te trabás:** fijate qué dice el signo después del nombre (`>=`, `==` o nada).
 
 ### 4.3. Árbol de decisión: ¿cómo lo instalo?
 
@@ -175,13 +208,34 @@ flowchart TD
     Q2 -- No --> R3[Leer el código:<br/>buscar los import<br/>y armar la lista]
 ```
 
-La idea: si hay `pyproject.toml` (y mejor aún `uv.lock`), `uv sync` hace todo. Si solo hay `requirements.txt`, usás la interfaz de compatibilidad con pip de uv. Si no hay nada, toca detective (y después vas a dejar el proyecto mejor de lo que lo encontraste).
+La idea, en tres casos:
 
-> **Ejercicio 4.2 · Tres repos, tres comandos.** Recorriendo el árbol de decisión, elegí el comando de instalación para cada repo y justificá en una frase. Repo A: tiene `pyproject.toml` y `uv.lock`. Repo B: tiene solo `requirements.txt`. Repo C: tiene solo `main.py`, que empieza con `import numpy` e `import requests`. *Terminaste cuando* escribiste un comando (o una secuencia) por repo y explicaste por qué el C es el más trabajoso.
+- Si hay `pyproject.toml` (y mejor aún `uv.lock`), `uv sync` hace todo.
+- Si solo hay `requirements.txt`, usás la interfaz de compatibilidad con pip de uv.
+- Si no hay nada, toca detective (y después vas a dejar el proyecto mejor de lo que lo encontraste).
+
+> **Ejercicio 4.2 · Tres repos, tres comandos**
+>
+> **Situación.** Llegan tres repos distintos y cada uno se instala diferente. Es el problema 1 del mapa: elegir el camino del árbol de decisión.
+>
+> **Para qué.** Elegir el comando de instalación leyendo qué archivos hay.
+>
+> **Necesitás.** El árbol de decisión de arriba. Repo A: tiene `pyproject.toml` y `uv.lock`. Repo B: tiene solo `requirements.txt`. Repo C: tiene solo `main.py`, que empieza con `import numpy` e `import requests`.
+>
+> **Hacé esto:**
+>
+> - **a)** Elegí el comando (o la secuencia) para el repo A y justificalo en una frase.
+> - **b)** Elegí el comando para el repo B y justificalo.
+> - **c)** Elegí el comando para el repo C y justificalo.
+> - **d)** Explicá por qué el C es el más trabajoso.
+>
+> **Terminaste cuando** escribiste un comando (o una secuencia) por repo y explicaste por qué el C es el más trabajoso.
+>
+> **Si te trabás:** empezá por la pregunta del árbol: ¿hay `uv.lock` o `pyproject.toml`?
 
 ### 4.4. Diagnóstico: leer el error, formular hipótesis
 
-El método es siempre el mismo, y es lo más valioso de este módulo:
+El método es siempre el mismo, y es lo más valioso de este módulo. Los pasos:
 
 1. **Leé el error de abajo hacia arriba.** La última línea dice *qué* pasó; las de arriba dicen *dónde*.
 2. **Copiá el mensaje textual**, no lo parafrasees.
@@ -213,7 +267,9 @@ Salida esperada:
 .git  .gitignore  README.md  main.py  requirements.txt  src  tests
 ```
 
-Qué significa: hay `requirements.txt` pero **no** hay `pyproject.toml` ni `uv.lock`. Ya sabemos por qué rama del árbol vamos. Ahora el README:
+Qué significa: hay `requirements.txt` pero **no** hay `pyproject.toml` ni `uv.lock`. Ya sabemos por qué rama del árbol vamos.
+
+Ahora el README:
 
 ```bash
 cat README.md
@@ -227,9 +283,9 @@ Programa que analiza libros.
 Correr con python main.py
 ```
 
-Qué significa: el README existe pero no dice qué Python, ni cómo instalar, ni dónde están los datos. Anotá las preguntas que te quedan; después las contestamos.
+Qué significa: el README existe pero no dice qué Python, ni cómo instalar, ni dónde están los datos.
 
-Miramos las dependencias y el código de arranque:
+Anotá las preguntas que te quedan; después las contestamos. Ahora miramos las dependencias y el código de arranque:
 
 ```bash
 cat requirements.txt
@@ -252,7 +308,9 @@ def main():
     print(resumen(df))
 ```
 
-Ojo con esas dos líneas: ya vemos a ojo un problema (`DATOS` es una ruta absoluta de la computadora de Marcos). Anotalo, pero no lo arregles todavía: primero reproducimos.
+Ojo con esas líneas: ya vemos a ojo un problema (`DATOS` es una ruta absoluta de la computadora de Marcos).
+
+Anotalo, pero no lo arregles todavía: primero reproducimos.
 
 > **Tip de terminal:** `cat archivo` imprime todo, `head -n 15 archivo` solo las primeras 15 líneas y `less archivo` te deja navegar (salís con `q`). En PowerShell, `Get-Content archivo -TotalCount 15` hace lo del `head`.
 
@@ -279,7 +337,9 @@ Installed 12 packages in 1.2s
  ...
 ```
 
-Qué significa: `uv venv` creó la carpeta `.venv` (el entorno virtual del Módulo 1) y `uv pip install -r` instaló la lista. Fijate que dice qué Python eligió: guardá ese dato.
+Qué significa: `uv venv` creó la carpeta `.venv` (el entorno virtual del Módulo 1) y `uv pip install -r` instaló la lista.
+
+Fijate que dice qué Python eligió: guardá ese dato.
 
 Para correr sin activar el entorno, usá `uv run`:
 
@@ -339,7 +399,23 @@ Confirmado: `data/` está ignorado, así que los datos nunca viajaron. Dos probl
 
 Esto es lo más común: **un síntoma, varias causas**. Por eso se arregla de a una.
 
-> **Ejercicio 4.3 · Quién ignora a quién.** En el repo `tp-biblioteca`, y sin crear ni mover nada, usá comandos de Git para comprobar dos cosas: que Git no conoce ningún archivo dentro de `data/` y qué línea exacta de qué archivo ordena ignorarlo. *Terminaste cuando* tenés dos comandos y podés decir el nombre del archivo y el número de línea responsables.
+> **Ejercicio 4.3 · Quién ignora a quién**
+>
+> **Situación.** Los datos nunca llegaron a tu clon y sospechás del `.gitignore`. Es el problema 2 del mapa: probar una hipótesis con un comando.
+>
+> **Para qué.** Saber de dónde viene una regla de ignorado en vez de adivinarla.
+>
+> **Necesitás.** El repo `tp-biblioteca` clonado. No crees ni muevas nada.
+>
+> **Hacé esto:**
+>
+> - **a)** Escribí un comando de Git que compruebe que Git no conoce ningún archivo dentro de `data/`.
+> - **b)** Escribí un comando de Git que diga qué regla ignora `data/libros.csv`.
+> - **c)** Leé la salida y decí el nombre del archivo y el número de línea responsables.
+>
+> **Terminaste cuando** tenés los dos comandos y podés decir el nombre del archivo y el número de línea responsables.
+>
+> **Si te trabás:** buscá en `git ls-files` y en `git check-ignore -v`.
 
 ### Paso 4: catálogo de errores típicos
 
@@ -361,10 +437,28 @@ uv run python -c "import sys; print(sys.executable)"
 ```
 
 La segunda línea debería imprimir una ruta que contiene `.venv`. Si no, no estás usando el entorno del proyecto.
+
 - **Arreglo:** instalá con `uv pip install -r requirements.txt` y corré con `uv run python main.py`.
 - **Ojo extra:** a veces el nombre del paquete no es el del `import`. `import cv2` se instala con `opencv-python`; `import sklearn` con `scikit-learn`; `import yaml` con `pyyaml`.
 
-> **Ejercicio 4.4 · Encontrá el error.** Una compañera ve `ModuleNotFoundError: No module named 'yaml'` y, muy segura, escribe `uv pip install yaml`. Le sale un error y no entiende por qué. Explicá qué le pasó y escribí el comando correcto. Probalo en una carpeta de prueba: `uv venv`, tu comando y `.venv/bin/python -c "import yaml"` (en Windows, `.venv\Scripts\python`). *Terminaste cuando* el `import yaml` no imprime ningún error.
+> **Ejercicio 4.4 · Encontrá el error**
+>
+> **Situación.** Una compañera ve `ModuleNotFoundError: No module named 'yaml'` y, muy segura, escribe `uv pip install yaml`. Le sale un error y no entiende por qué. Es el problema 2 del mapa.
+>
+> **Para qué.** Que no confundas el nombre del `import` con el nombre del paquete.
+>
+> **Necesitás.** Una carpeta de prueba vacía y `uv`.
+>
+> **Hacé esto:**
+>
+> - **a)** Creá un entorno con `uv venv`, corré el comando de tu compañera y leé el error.
+> - **b)** Explicá qué le pasó.
+> - **c)** Escribí el comando correcto e instalalo.
+> - **d)** Comprobá con `.venv/bin/python -c "import yaml"` (en Windows, `.venv\Scripts\python`).
+>
+> **Terminaste cuando** el `import yaml` no imprime ningún error.
+>
+> **Si te trabás:** en PyPI el paquete que se importa como `yaml` se llama distinto.
 
 #### b) Versión de Python incompatible
 
@@ -398,7 +492,9 @@ uv python install 3.12
 uv venv --python 3.12
 ```
 
-Si el repo tiene un archivo `.python-version`, `uv` lo respeta solo al crear el entorno, y si falta esa versión de Python en tu máquina la descarga cuando hace falta. Para ver qué hay instalado: `uv python list`. Para dejar fijada la versión en el proyecto: `uv python pin 3.12` (crea `.python-version`).
+Si el repo tiene un archivo `.python-version`, `uv` lo respeta solo al crear el entorno, y si falta esa versión de Python en tu máquina la descarga cuando hace falta.
+
+Para ver qué hay instalado: `uv python list`. Para dejar fijada la versión en el proyecto: `uv python pin 3.12` (crea `.python-version`).
 
 > **Ojo:** el error de versión puede aparecer disfrazado de otro. Una librería que "no se instala" muchas veces es una librería que todavía no soporta tu Python, por ejemplo uno muy nuevo. Antes de pelear con la librería, chequeá la versión.
 
@@ -426,7 +522,13 @@ DATOS = RAIZ / "data" / "libros.csv"
 
 `Path(__file__)` es la ubicación del script; `.parent` es su carpeta. Así funciona en cualquier máquina y desde cualquier directorio. Además `/` entre `Path` funciona igual en Windows, Linux y macOS.
 
-> **Ejercicio 4.5 · Predecí antes de correr.** Guardá este script como `hola.py` dentro de una carpeta `p`, y creá una subcarpeta `p/otra`:
+> **Ejercicio 4.5 · Predecí antes de correr**
+>
+> **Situación.** El `FileNotFoundError` del Paso 3 aparece solo según desde qué carpeta corrés el script. Es el problema 3 del mapa: rutas.
+>
+> **Para qué.** Entender la diferencia entre la carpeta del script y la carpeta desde donde lo ejecutás.
+>
+> **Necesitás.** Una carpeta `p` con este `hola.py` adentro y una subcarpeta `p/otra`:
 >
 > ```python
 > from pathlib import Path
@@ -435,7 +537,15 @@ DATOS = RAIZ / "data" / "libros.csv"
 > print(Path.cwd())
 > ```
 >
-> Parado en `p/otra`, corrés `python ../hola.py`. Antes de ejecutar, escribí en un papel qué imprimen las dos líneas y por qué son distintas. *Terminaste cuando* anotaste tu predicción, ejecutaste y la comparaste con la salida real.
+> **Hacé esto:**
+>
+> - **a)** Parate en `p/otra` y predecí por escrito qué imprimen las dos líneas al correr `python ../hola.py`.
+> - **b)** Ejecutá el comando.
+> - **c)** Compará con tu predicción y explicá por qué las dos líneas son distintas.
+>
+> **Terminaste cuando** anotaste tu predicción, ejecutaste y la comparaste con la salida real.
+>
+> **Si te trabás:** una línea depende del archivo y la otra de dónde estás parado.
 
 #### d) Archivos de datos faltantes
 
@@ -477,7 +587,9 @@ Installed 12 packages in 800ms
  ...
 ```
 
-Qué significa: `uv sync` crea `.venv` con la versión de Python correcta, e instala **exactamente** lo que dice `uv.lock`. Si no hay `.venv`, la crea. Después corrés:
+Qué significa: `uv sync` crea `.venv` con la versión de Python correcta, e instala **exactamente** lo que dice `uv.lock`. Si no hay `.venv`, la crea.
+
+Después corrés:
 
 ```bash
 uv run python main.py
@@ -494,11 +606,30 @@ Comparación rápida:
 | Falta la versión de Python | `uv python install 3.12` |
 | Correr un script | `uv run python main.py` |
 
-> **Ejercicio 4.6 · Reproducir desde cero.** En una carpeta de prueba, creá un proyecto con `uv init --no-package demo`, entrá y agregá `requests` con `uv add`. Después borrá `.venv`, reconstruilo con un solo comando y comprobá que `requests` se importa. *Terminaste cuando* `uv run python -c "import requests; print(requests.__version__)"` imprime una versión sin errores.
+> **Ejercicio 4.6 · Reproducir desde cero**
+>
+> **Situación.** Tu compañero dice que le anda y vos querés demostrar que el entorno se reconstruye sin recordar nada. Es el problema 4 del mapa.
+>
+> **Para qué.** Confiar en `pyproject.toml` y `uv.lock` como única fuente de verdad.
+>
+> **Necesitás.** Una carpeta de prueba vacía y `uv`.
+>
+> **Hacé esto:**
+>
+> - **a)** Creá un proyecto con `uv init --no-package demo`, entrá y agregá `requests` con `uv add`.
+> - **b)** Borrá `.venv`.
+> - **c)** Reconstruilo con un solo comando.
+> - **d)** Comprobá que `requests` se importa.
+>
+> **Terminaste cuando** `uv run python -c "import requests; print(requests.__version__)"` imprime una versión sin errores.
+>
+> **Si te trabás:** el comando del paso c) es el de la rama "hay `pyproject.toml`" del árbol.
 
 ### Paso 6: arreglar y comprobar que anda
 
-Con las hipótesis confirmadas, vamos a trabajar **en una rama**, no en `main` (Módulo 2). Antes, por si no sos colaborador del repo, hacé un **fork** en GitHub (botón *Fork*) y cloná *tu* fork. Si el repo es tuyo, salteá el fork.
+Con las hipótesis confirmadas, vamos a trabajar **en una rama**, no en `main` (Módulo 2).
+
+Antes, por si no sos colaborador del repo, hacé un **fork** en GitHub (botón *Fork*) y cloná *tu* fork. Si el repo es tuyo, salteá el fork.
 
 ```bash
 git switch -c mejora/reproducibilidad
@@ -521,7 +652,9 @@ uv init --bare
 uv add pandas matplotlib
 ```
 
-`uv init --bare` crea solo un `pyproject.toml` mínimo, sin ejemplos ni carpetas extra. `uv add` agrega las dependencias a ese archivo, actualiza `uv.lock` y sincroniza `.venv`. Después fijamos Python:
+`uv init --bare` crea solo un `pyproject.toml` mínimo, sin ejemplos ni carpetas extra. `uv add` agrega las dependencias a ese archivo, actualiza `uv.lock` y sincroniza `.venv`.
+
+Después fijamos Python:
 
 ```bash
 uv python pin 3.12
@@ -552,11 +685,31 @@ uv run python main.py
 
 (En PowerShell: `Remove-Item -Recurse -Force .venv`.)
 
-Si imprime el resumen de libros sin errores, el proyecto es reproducible. Esa prueba "borrar y rehacer" es tu mejor amiga.
+Si imprime el resumen de libros sin errores, el proyecto es reproducible.
+
+Esa prueba "borrar y rehacer" es tu mejor amiga.
 
 > **Tip:** `uv.lock` y `.python-version` **se commitean**. `.venv/` **no** (por eso está en `.gitignore`). Analogía: se manda la receta, no la cocina.
 
-> **Ejercicio 4.7 · ¿Va al commit o no?** Para cada archivo decidí si se commitea y justificá: `uv.lock`, `.venv/`, `.python-version`, `data/libros.csv` (40 KB, datos públicos de ejemplo), `data/historico.csv` (900 MB) y `.env` (contiene un token de una API). *Terminaste cuando* tenés seis respuestas con su porqué, y para los que no se suben, qué hace el README o el `.gitignore` en su lugar.
+> **Ejercicio 4.7 · ¿Va al commit o no?**
+>
+> **Situación.** Vas a abrir el pull request y tenés que decidir qué archivos suben. Es el problema 4 del mapa.
+>
+> **Para qué.** No subir lo que pesa, se regenera o es secreto, y no olvidar lo que sí hace falta.
+>
+> **Necesitás.** Esta lista: `uv.lock`, `.python-version`, `.venv/`, `data/libros.csv` (40 KB, datos públicos de ejemplo), `data/historico.csv` (900 MB) y `.env` (contiene un token de una API).
+>
+> **Hacé esto:**
+>
+> - **a)** Decidí si se commitean `uv.lock` y `.python-version`, y justificá.
+> - **b)** Decidí lo mismo para `.venv/`.
+> - **c)** Decidí lo mismo para los dos CSV.
+> - **d)** Decidí lo mismo para `.env`.
+> - **e)** Para los que no se suben, escribí qué hace el README o el `.gitignore` en su lugar.
+>
+> **Terminaste cuando** tenés seis respuestas con su porqué y, para los que no se suben, qué lo reemplaza.
+>
+> **Si te trabás:** preguntate si el archivo se puede regenerar, si pesa mucho y si es secreto.
 
 ### Paso 7: escribir un buen README
 
@@ -617,7 +770,13 @@ Checklist de calidad del README:
 - ¿Dice dónde están los datos?
 - ¿Dice cómo correr los tests?
 
-> **Ejercicio 4.8 · README con huecos.** Leé este README y encontrá al menos cuatro cosas que le impedirían a un desconocido correr el proyecto:
+> **Ejercicio 4.8 · README con huecos**
+>
+> **Situación.** Un desconocido quiere correr tu proyecto y solo tiene este README. Es el problema 5 del mapa.
+>
+> **Para qué.** Que el README alcance sin preguntarte nada.
+>
+> **Necesitás.** Este README:
 >
 > ```markdown
 > # Mi TP
@@ -625,7 +784,15 @@ Checklist de calidad del README:
 > Correr: python main.py (con el CSV que tengo en el escritorio)
 > ```
 >
-> *Terminaste cuando* listaste los huecos y reescribiste las dos líneas de instalación y ejecución con comandos de `uv`.
+> **Hacé esto:**
+>
+> - **a)** Listá al menos cuatro cosas que le impedirían a un desconocido correr el proyecto.
+> - **b)** Reescribí la línea de instalación con un comando de `uv`.
+> - **c)** Reescribí la línea de ejecución con un comando de `uv`.
+>
+> **Terminaste cuando** listaste los huecos y reescribiste las dos líneas con comandos de `uv`.
+>
+> **Si te trabás:** repasá el checklist de calidad del README.
 
 > Prueba de fuego: pedile a un compañero que siga *solo* tu README, sin preguntarte nada. Donde se trabe, el README tiene un hueco.
 
@@ -666,9 +833,13 @@ remote:      https://github.com/TU_USUARIO/tp-biblioteca/pull/new/mejora/reprodu
 
 Ahora el **pull request**. Dos caminos equivalentes:
 
-**Desde la web:** abrí la URL que imprimió `git push` (o entrá al repo y apretá el banner amarillo *Compare & pull request*). Elegí la rama base (`main`) y tu rama, escribí título y descripción y apretá *Create pull request*.
+**Desde la web:**
+
+Abrí la URL que imprimió `git push` (o entrá al repo y apretá el banner amarillo *Compare & pull request*). Elegí la rama base (`main`) y tu rama, escribí título y descripción y apretá *Create pull request*.
 
 **Desde la terminal con gh:**
+
+El comando:
 
 ```bash
 gh pr create --base main --title "Hace el proyecto reproducible" --body-file pr.md
@@ -689,7 +860,12 @@ uv sync
 uv run python main.py
 ```
 
-Qué significa cada parte: *qué cambia* le ahorra al dueño leer todo el diff; *cómo probarlo* le permite verificar en dos minutos. Un PR que se revisa fácil se acepta rápido.
+Qué significa cada parte:
+
+- *Qué cambia* le ahorra al dueño leer todo el diff.
+- *Cómo probarlo* le permite verificar en dos minutos.
+
+Un PR que se revisa fácil se acepta rápido.
 
 > **Ojo:** `fatal: could not read Username` o `Permission denied (publickey)` al hacer push significa que no tenés permisos sobre ese repo o no configuraste la autenticación. Solución: hacé un fork, cloná tu fork y pusheá ahí; o corré `gh auth login`.
 
@@ -713,37 +889,94 @@ Qué significa cada parte: *qué cambia* le ahorra al dueño leer todo el diff; 
 
 Si todo esto de versiones, rutas y sistemas operativos te parece mucho, te cuento un secreto: hay una herramienta que lo evita **empaquetando todo el sistema**.
 
-**Docker** funciona como un *contenedor de transporte marítimo*. En vez de mandar tu mercadería suelta y esperar que el barco tenga lugar, la metés en un contenedor estándar, cerrado y con todo adentro. Da igual si el puerto es Rosario o Rotterdam: el contenedor se abre igual.
+**Docker** funciona como un *contenedor de transporte marítimo*. En vez de mandar tu mercadería suelta y esperar que el barco tenga lugar, la metés en un contenedor estándar, cerrado y con todo adentro.
+
+Da igual si el puerto es Rosario o Rotterdam: el contenedor se abre igual.
 
 En términos de software: una **imagen** es la receta congelada (Python, librerías, tu código) y un **contenedor** es esa imagen corriendo. Quien la recibe no instala nada de Python: solo necesita Docker.
 
 Cuándo importa: cuando el proyecto necesita bases de datos, servicios o librerías del sistema operativo, y `uv` ya no alcanza. Para un TP de Python puro, `uv` + un buen README suele ser suficiente.
 
-No lo vamos a enseñar acá. Si te dio curiosidad, está el material asincrónico: *(el docente indica el enlace del material de contenedores en el campus virtual)*. Para una primera mirada oficial: la guía "Get started" de Docker (ver referencias).
+No lo vamos a enseñar acá.
+
+Si te dio curiosidad, está el material asincrónico: *(el docente indica el enlace del material de contenedores en el campus virtual)*. Para una primera mirada oficial: la guía "Get started" de Docker (ver referencias).
 
 ---
 
 ## 8. Ejercicios
 
+Cada ejercicio está dividido en subproblemas. Hacelos en orden y, si te trabás, mirá la pista antes que la solución.
+
 ### Básicos
 
-1. **Detective de archivos.** Cloná el repo de práctica y, sin ejecutar nada, completá esta tabla: ¿qué archivos declaran dependencias?, ¿qué versión de Python se necesita?, ¿hay `uv.lock`? *Terminaste cuando* tenés las tres respuestas y la fuente (el archivo) de cada una.
+1. **Detective de archivos.** Tenés el repo de práctica recién clonado y no sabés qué declara.
+   - **a)** Cloná el repo y listá todos los archivos, incluidos los ocultos.
+   - **b)** Averiguá qué archivo declara las dependencias.
+   - **c)** Averiguá qué versión de Python se necesita y si hay `uv.lock`.
+
+   *Terminaste cuando* tenés las tres respuestas y la fuente (el archivo) de cada una.
+
    *Pista:* `ls -a`, `cat`, `grep requires-python`.
-2. **Reproducir.** Dejá el proyecto corriendo con `uv`. *Terminaste cuando* `uv run python main.py` imprime el resumen sin errores en tu máquina.
+
+2. **Reproducir.** Querés correr el proyecto en tu máquina.
+   - **a)** Creá el entorno con `uv`.
+   - **b)** Instalá las dependencias.
+   - **c)** Corré el programa y leé el resultado.
+
+   *Terminaste cuando* `uv run python main.py` imprime el resumen sin errores en tu máquina.
+
    *Pista:* mirá el árbol de decisión de la sección 4.3.
-3. **Diario de errores.** Anotá cada error que viste, con el mensaje textual, tu hipótesis y cómo la comprobaste. *Terminaste cuando* tenés al menos dos errores con su hipótesis confirmada o descartada.
+
+3. **Diario de errores.** Querés dejar registro de lo que te falló.
+   - **a)** Copiá el mensaje textual del primer error y escribí una hipótesis.
+   - **b)** Probala con un comando.
+   - **c)** Anotá si se confirmó o se descartó y repetí con un segundo error.
+
+   *Terminaste cuando* tenés al menos dos errores con su hipótesis confirmada o descartada.
+
+   *Pista:* una hipótesis por vez.
 
 ### Intermedios
 
-4. **Cazar rutas absolutas.** Buscá todas las rutas absolutas del código y reemplazalas por rutas relativas con `pathlib`. *Terminaste cuando* el programa corre desde otra carpeta (`cd ..` y `uv run --project tp-biblioteca python tp-biblioteca/main.py`).
+4. **Cazar rutas absolutas.** El proyecto tiene rutas del disco de su autor.
+   - **a)** Buscá todas las rutas absolutas del código.
+   - **b)** Reemplazalas por rutas relativas con `pathlib`.
+   - **c)** Probá el programa desde otra carpeta.
+
+   *Terminaste cuando* el programa corre desde otra carpeta (`cd ..` y `uv run --project tp-biblioteca python tp-biblioteca/main.py`).
+
    *Pista:* `Path(__file__).resolve().parent`.
-5. **Pasar de requirements a pyproject.** Migrá las dependencias de `requirements.txt` a `pyproject.toml` con `uv`. *Terminaste cuando* existen `pyproject.toml`, `uv.lock` y `.python-version`, y borrar `.venv` + `uv sync` reproduce el entorno.
+
+5. **Pasar de requirements a pyproject.** Querés una sola fuente de verdad para las dependencias.
+   - **a)** Creá un `pyproject.toml` mínimo.
+   - **b)** Agregá las dependencias de `requirements.txt` con `uv`.
+   - **c)** Fijá la versión de Python.
+   - **d)** Borrá `.venv` y reconstruilo.
+
+   *Terminaste cuando* existen `pyproject.toml`, `uv.lock` y `.python-version`, y borrar `.venv` y correr `uv sync` reproduce el entorno.
+
    *Pista:* `uv init --bare`, `uv add`, `uv python pin`.
-6. **Error claro.** Hacé que, si falta el CSV, el programa muestre un mensaje entendible y salga, sin traceback. *Terminaste cuando* renombrando el CSV ves un mensaje que dice qué falta y dónde conseguirlo.
+
+6. **Error claro.** Hoy, si falta el CSV, ves un traceback críptico.
+   - **a)** Agregá un chequeo que avise qué falta y dónde conseguirlo.
+   - **b)** Renombrá el CSV y corré el programa.
+   - **c)** Dejá el CSV en su lugar.
+
+   *Terminaste cuando* renombrando el CSV ves un mensaje que dice qué falta y dónde conseguirlo, sin traceback.
+
+   *Pista:* `SystemExit` con un mensaje.
 
 ### Desafío
 
-7. **PR completo.** En una rama, dejá el proyecto reproducible (ejercicios 4 a 6), reescribí el README con instalación, ejecución y pruebas, y abrí un pull request con buena descripción. Después pedile a un compañero que clone **tu rama** y siga **solo tu README**. *Terminaste cuando* tu compañero logra correr el proyecto sin hacerte ninguna pregunta, y el PR está abierto con "qué cambia" y "cómo probarlo".
+7. **PR completo.** Querés proponer el arreglo al dueño del repo.
+   - **a)** Creá una rama para el trabajo.
+   - **b)** Dejá el proyecto reproducible (ejercicios 4 a 6), reescribí el README con instalación, ejecución y pruebas y hacé commits chicos.
+   - **c)** Subí la rama.
+   - **d)** Abrí un pull request con "qué cambia" y "cómo probarlo".
+   - **e)** Pedile a un compañero que clone **tu rama** y siga **solo tu README**.
+
+   *Terminaste cuando* tu compañero logra correr el proyecto sin hacerte ninguna pregunta, y el PR está abierto con "qué cambia" y "cómo probarlo".
+
    *Pista:* si se trabó en un paso, ese paso falta o está mal en el README.
 
 ---
@@ -794,67 +1027,186 @@ Y la prueba final, la más honesta: ¿se lo pasarías a un compañero sin avisar
 
 ## 11. Soluciones
 
-Probadas con `git` y `uv` reales en una carpeta temporal. Los números de versión cambian con el tiempo; lo que importa es la forma de la salida. Intentá resolver cada ejercicio antes de mirar acá: es como espiar la última página de la novela.
+Probadas con `git` y `uv` reales en una carpeta temporal. Los números de versión cambian con el tiempo; lo que importa es la forma de la salida.
 
-### Ejercicio 4.1
+Intentá resolver cada ejercicio antes de mirar acá: es como espiar la última página de la novela.
 
-Las dos primeras líneas pueden cambiar; la tercera no.
+### Ejercicio 4.1 · Qué cambia con el tiempo
 
-- `pandas>=2.0`: "2.0 o más", así que dentro de seis meses podés recibir una versión mucho más nueva que la del autor.
-- `matplotlib`: sin restricción, vale cualquier versión.
-- `requests==2.32.3`: fija una única versión, siempre la misma.
+**Idea.** `>=` es un piso, no un techo: solo `==` fija una versión, y el archivo que fija todo es `uv.lock`.
 
-El archivo que evita la diferencia es `uv.lock`, que guarda las versiones **exactas** de todo, incluidas las dependencias de las dependencias. Error típico: pensar que `pandas>=2.0` "fija" pandas; el `>=` es un piso, no un techo.
+**Paso a) `pandas>=2.0`**
 
-### Ejercicio 4.2
-
-```bash
-uv sync                                  # Repo A
-uv venv                                  # Repo B
-uv pip install -r requirements.txt       # Repo B
-uv venv                                  # Repo C
-uv pip install numpy requests            # Repo C
+```text
+pandas>=2.0
 ```
 
-- A: hay `pyproject.toml` y `uv.lock`, así que `uv sync` crea `.venv` e instala exactamente lo del lockfile.
-- B: no hay `pyproject.toml`, pero sí lista de paquetes; se usa la interfaz tipo pip.
-- C: no hay ninguna lista. Hay que leer el código, buscar cada `import` y adivinar el nombre del paquete. Es el más trabajoso y el que más se equivoca. Lo recomendable es después declarar todo con `uv init --bare` y `uv add`.
+*Qué hace este paso:* significa "2.0 o más", así que dentro de seis meses podés recibir una versión mucho más nueva que la del autor. **Puede cambiar.**
 
-Error típico: en el repo B usar `uv sync`, que falla porque no hay `pyproject.toml`.
+**Paso b) `matplotlib`**
 
-### Ejercicio 4.3
+```text
+matplotlib
+```
+
+*Qué hace este paso:* sin restricción vale cualquier versión. **Puede cambiar.**
+
+**Paso c) `requests==2.32.3`**
+
+```text
+requests==2.32.3
+```
+
+*Qué hace este paso:* fija una única versión, siempre la misma. **No cambia.**
+
+**Paso d) El archivo que evita la diferencia**
+
+El archivo es `uv.lock`.
+
+*Qué hace este paso:* guarda las versiones **exactas** de todo, incluidas las dependencias de las dependencias.
+
+**Error típico.** Pensar que `pandas>=2.0` "fija" pandas.
+
+**Para pensar.** Si `requests==2.32.3` fija su versión, ¿por qué igual conviene tener `uv.lock`?
+
+### Ejercicio 4.2 · Tres repos, tres comandos
+
+**Idea.** El árbol de decisión se recorre mirando qué archivos hay: primero `uv.lock` o `pyproject.toml`, después `requirements.txt`, y si no hay nada, el código.
+
+**Paso a) Repo A**
+
+```bash
+uv sync
+```
+
+*Qué hace este paso:* hay `pyproject.toml` y `uv.lock`, así que `uv sync` crea `.venv` e instala exactamente lo del lockfile.
+
+**Paso b) Repo B**
+
+```bash
+uv venv
+uv pip install -r requirements.txt
+```
+
+*Qué hace este paso:* no hay `pyproject.toml`, pero sí una lista de paquetes; se usa la interfaz tipo pip de `uv`.
+
+**Paso c) Repo C**
+
+```bash
+uv venv
+uv pip install numpy requests
+```
+
+*Qué hace este paso:* no hay ninguna lista, así que leés el código, buscás cada `import` y deducís el paquete.
+
+**Paso d) Por qué el C es el más trabajoso**
+
+Hay que adivinar nombres de paquetes (el `import` no siempre coincide con el paquete) y versiones. Es el que más se equivoca.
+
+*Qué hace este paso:* lo recomendable es después declarar todo con `uv init --bare` y `uv add`.
+
+**Error típico.** En el repo B usar `uv sync`, que falla porque no hay `pyproject.toml`.
+
+**Para pensar.** ¿Qué dejarías escrito en el repo C para que el próximo no repita el trabajo de detective?
+
+### Ejercicio 4.3 · Quién ignora a quién
+
+**Idea.** Git puede decirte qué conoce (`ls-files`) y qué regla ignora un archivo (`check-ignore -v`).
+
+**Paso a) Comprobar que Git no conoce nada en `data/`**
 
 ```bash
 git ls-files data
-git check-ignore -v data/libros.csv
 ```
 
-Salida esperada: el primer comando no imprime nada (Git no conoce ningún archivo de `data/`) y el segundo imprime:
+El comando no imprime nada.
+
+*Qué hace este paso:* `git ls-files` lista los archivos que Git versiona; vacío significa que ninguno de `data/` está versionado.
+
+**Paso b) Encontrar la regla que ignora**
+
+```bash
+git check-ignore -v data/libros.csv
+```
 
 ```text
 .gitignore:3:data/	data/libros.csv
 ```
 
-Se lee `archivo:línea:patrón` y luego la ruta consultada: la línea 3 del `.gitignore`, con el patrón `data/`, ignora ese archivo. Error típico: creer que `git ls-files` vacío significa que la carpeta no existe; solo dice que no está versionada. Y `check-ignore` responde aunque el archivo todavía no exista.
+*Qué hace este paso:* `-v` muestra la regla, y funciona aunque el archivo todavía no exista.
 
-### Ejercicio 4.4
+**Paso c) Leer la salida**
+
+Se lee `archivo:línea:patrón` y luego la ruta consultada: la línea 3 del `.gitignore`, con el patrón `data/`, ignora ese archivo.
+
+*Qué hace este paso:* el responsable es el archivo `.gitignore`, línea 3.
+
+**Error típico.** Creer que `git ls-files` vacío significa que la carpeta no existe; solo dice que no está versionada.
+
+**Para pensar.** Si el CSV pesa 40 KB y es público, ¿cómo cambiarías esa regla?
+
+### Ejercicio 4.4 · Encontrá el error
+
+**Idea.** El nombre que se escribe en `import` no siempre es el nombre del paquete en PyPI.
+
+**Paso a) Reproducir el error**
 
 ```bash
 uv venv
-uv pip install pyyaml
-.venv/bin/python -c "import yaml"
+uv pip install yaml
 ```
-
-El primer intento da:
 
 ```text
 error: No solution found when resolving dependencies
   cause: Because there are no versions of yaml and you require yaml, we can conclude that your requirements are unsatisfiable.
 ```
 
-El nombre que se escribe en `import` (`yaml`) no es el nombre del paquete en PyPI (`pyyaml`), y en PyPI no existe un paquete llamado `yaml`. Con `pyyaml` instalado, el último comando termina sin imprimir nada: esa es la señal de éxito. Error típico: insistir con variantes al azar (`pip3 install yaml`) en vez de buscar el nombre del paquete.
+*Qué hace este paso:* `uv venv` crea el entorno y el segundo comando intenta instalar un paquete que no existe con ese nombre.
 
-### Ejercicio 4.5
+**Paso b) Explicar qué pasó**
+
+En PyPI no existe un paquete llamado `yaml`. El paquete se llama `pyyaml`, aunque se importe como `yaml`.
+
+*Qué hace este paso:* el mensaje "there are no versions of yaml" es la pista: no encontró ese nombre.
+
+**Paso c) Instalar con el nombre correcto**
+
+```bash
+uv pip install pyyaml
+```
+
+```text
+Installed 1 package in 236ms
+ + pyyaml==6.0.4
+```
+
+*Qué hace este paso:* instala el paquete correcto dentro de `.venv`.
+
+**Paso d) Comprobar**
+
+```bash
+.venv/bin/python -c "import yaml"
+```
+
+El comando termina sin imprimir nada.
+
+*Qué hace este paso:* ejecuta el `import` con el Python del entorno; silencio es éxito. En Windows: `.venv\Scripts\python`.
+
+**Error típico.** Insistir con variantes al azar (`pip3 install yaml`) en vez de buscar el nombre del paquete.
+
+**Para pensar.** ¿Qué paquete instalarías si el error dijera `No module named 'cv2'`?
+
+### Ejercicio 4.5 · Predecí antes de correr
+
+**Idea.** `Path(__file__)` es la carpeta del script y `Path.cwd()` es la carpeta desde donde ejecutás.
+
+**Paso a) Predecir**
+
+Si `p` está en `/home/ana`, tu predicción: la primera línea `/home/ana/p` y la segunda `/home/ana/p/otra`.
+
+*Qué hace este paso:* la primera línea sale de `__file__` y la segunda de dónde estás parado.
+
+**Paso b) Ejecutar**
 
 ```bash
 mkdir -p p/otra
@@ -862,27 +1214,57 @@ cd p/otra
 python ../hola.py
 ```
 
-Salida esperada (si `p` está en `/home/ana`):
-
 ```text
 /home/ana/p
 /home/ana/p/otra
 ```
 
-La primera línea es la carpeta **del script** (`Path(__file__)`), siempre la misma. La segunda es la carpeta **desde donde lo ejecutaste** (`Path.cwd()`), que cambia con cada `cd`. Por eso la ruta de los datos se arma a partir de `__file__`. Error típico: usar una ruta relativa suelta como `"data/libros.csv"`, que se interpreta respecto de `cwd` y anda solo si corrés desde la raíz del repo.
+*Qué hace este paso:* crea la subcarpeta, entra y corre el script con una ruta relativa.
 
-### Ejercicio 4.6
+**Paso c) Comparar y explicar**
+
+La primera línea es la carpeta **del script**, siempre la misma. La segunda es la carpeta **desde donde lo ejecutaste**, que cambia con cada `cd`.
+
+*Qué hace este paso:* por eso la ruta de los datos se arma a partir de `__file__`.
+
+**Error típico.** Usar una ruta relativa suelta como `"data/libros.csv"`, que se interpreta respecto de `cwd` y anda solo si corrés desde la raíz del repo.
+
+**Para pensar.** ¿Qué imprimiría la segunda línea si corrieras `python hola.py` parado en `p`?
+
+### Ejercicio 4.6 · Reproducir desde cero
+
+**Idea.** `pyproject.toml` y `uv.lock` alcanzan para reconstruir el entorno con un solo comando.
+
+**Paso a) Crear el proyecto y agregar `requests`**
 
 ```bash
 uv init --no-package demo
 cd demo
 uv add requests
-rm -rf .venv
-uv sync
-uv run python -c "import requests; print(requests.__version__)"
 ```
 
-Salida esperada del `uv sync`, aproximada, y del último comando:
+```text
+Initialized project `demo` at `/home/ana/demo`
+ + idna==3.x
+ + requests==2.x.y
+ + urllib3==2.x.y
+```
+
+*Qué hace este paso:* `uv init` crea el proyecto, `uv add` declara `requests`, actualiza `uv.lock` y arma `.venv`.
+
+**Paso b) Borrar el entorno**
+
+```bash
+rm -rf .venv
+```
+
+*Qué hace este paso:* destruye `.venv`. En PowerShell: `Remove-Item -Recurse -Force .venv`.
+
+**Paso c) Reconstruir con un solo comando**
+
+```bash
+uv sync
+```
 
 ```text
 Using CPython 3.12.x
@@ -894,25 +1276,85 @@ Installed 5 packages in 14ms
  + idna==3.x
  + requests==2.x.y
  + urllib3==2.x.y
+```
+
+*Qué hace este paso:* `uv sync` reconstruyó el entorno leyendo `pyproject.toml` y `uv.lock`; no hizo falta recordar nada.
+
+**Paso d) Comprobar el import**
+
+```bash
+uv run python -c "import requests; print(requests.__version__)"
+```
+
+```text
 2.x.y
 ```
 
-`uv sync` reconstruyó el entorno leyendo `pyproject.toml` y `uv.lock`; no hizo falta recordar nada. En PowerShell el borrado es `Remove-Item -Recurse -Force .venv`. Error típico: correr `uv add` fuera de un proyecto, que da ``error: No `pyproject.toml` found in current directory or any parent directory``. La solución es entrar a la carpeta del proyecto.
+*Qué hace este paso:* corre Python dentro del entorno recién creado e imprime la versión.
 
-### Ejercicio 4.7
+**Error típico.** Correr `uv add` fuera de un proyecto, que da ``error: No `pyproject.toml` found in current directory or any parent directory``. La solución es entrar a la carpeta del proyecto.
+
+**Para pensar.** ¿Qué archivo habría que commitear para que otra persona haga el mismo `uv sync`?
+
+### Ejercicio 4.7 · ¿Va al commit o no?
+
+**Idea.** Se commitea lo que hace falta para reproducir y es chico; no se sube lo que se regenera, pesa mucho o es secreto.
+
+**Paso a) `uv.lock` y `.python-version`**
 
 - `uv.lock`: **sí**. Garantiza las mismas versiones para todos.
-- `.venv/`: **no**. Es enorme, depende de tu sistema operativo y se regenera con `uv sync`. Va en `.gitignore`.
 - `.python-version`: **sí**. Es una línea y dice con qué Python anda el proyecto.
-- `data/libros.csv` (40 KB, público): **sí**. Es chico y hace que el proyecto corra sin pasos extra.
+
+*Qué hace este paso:* son la receta; sin ellos cada máquina elige distinto.
+
+**Paso b) `.venv/`**
+
+```bash
+git check-ignore -v .venv
+```
+
+```text
+.gitignore:1:.venv/	.venv
+```
+
+*Qué hace este paso:* **no** se commitea. Es enorme, depende de tu sistema operativo y se regenera con `uv sync`.
+
+**Paso c) Los dos CSV**
+
+- `data/libros.csv` (40 KB, público): **sí**. Hace que el proyecto corra sin pasos extra.
 - `data/historico.csv` (900 MB): **no**. Va en `.gitignore` y el README dice de dónde bajarlo y en qué carpeta ponerlo.
-- `.env` con un token: **nunca**. Va en `.gitignore`; en el repo se sube a lo sumo un `.env.example` sin valores reales.
 
-Error típico: sacar `data/` entero del `.gitignore` para subir el CSV chico y, sin querer, subir también el de 900 MB. Y lo peor: un token que ya se subió queda en el historial aunque lo borres después; hay que revocarlo.
+*Qué hace este paso:* decide por tamaño y por si se puede publicar.
 
-### Ejercicio 4.8
+**Paso d) `.env`**
 
-Huecos posibles:
+```bash
+git check-ignore -v .env
+```
+
+```text
+.gitignore:4:.env	.env
+```
+
+*Qué hace este paso:* **nunca** se commitea un token. Va en `.gitignore`; en el repo se sube a lo sumo un `.env.example` sin valores reales.
+
+**Paso e) Qué reemplaza a lo que no se sube**
+
+- `.venv/`: lo reemplaza `uv sync`, documentado en el README.
+- `data/historico.csv`: el README, sección "Datos".
+- `.env`: el `.env.example` y una línea en el README.
+
+*Qué hace este paso:* lo que no viaja por Git se explica por escrito.
+
+**Error típico.** Sacar `data/` entero del `.gitignore` para subir el CSV chico y, sin querer, subir también el de 900 MB. Y lo peor: un token que ya se subió queda en el historial aunque lo borres; hay que revocarlo.
+
+**Para pensar.** ¿Cómo ignorarías solo `data/historico.csv` sin ignorar todo `data/`?
+
+### Ejercicio 4.8 · README con huecos
+
+**Idea.** Un README sirve si un desconocido puede copiar y pegar y que ande.
+
+**Paso a) Huecos posibles**
 
 1. Dice `pip install pandas`: instala en el Python del sistema, no en un entorno, y no hay versión ni lista completa.
 2. Falta `matplotlib` y cualquier otra dependencia.
@@ -921,79 +1363,171 @@ Huecos posibles:
 5. El CSV está "en el escritorio" de quien escribió el README, o sea, en ningún lado útil.
 6. No dice qué debería verse al correr ni cómo probar.
 
-Versión corregida de las dos líneas:
+*Qué hace este paso:* cualquiera de cuatro de estos cumple la consigna.
 
-````markdown
+**Paso b) Reescribir la instalación**
+
+```markdown
 Instalar: `uv sync` (necesita uv; descarga Python 3.12 si falta)
-Correr: `uv run python main.py` (usa `data/libros.csv`, incluido en el repo)
-````
+```
 
-Error típico: arreglar el README con comandos que funcionan solo en tu máquina. Probalo siempre desde una carpeta nueva.
+*Qué hace este paso:* un solo comando que crea el entorno, instala las dependencias y trae la versión de Python.
+
+**Paso c) Reescribir la ejecución**
+
+```markdown
+Correr: `uv run python main.py` (usa `data/libros.csv`, incluido en el repo)
+```
+
+*Qué hace este paso:* corre dentro del entorno y dice dónde están los datos.
+
+**Error típico.** Arreglar el README con comandos que funcionan solo en tu máquina. Probalo siempre desde una carpeta nueva.
+
+**Para pensar.** ¿Qué línea agregarías para mostrar qué debería verse al correr?
 
 ### Ejercicios graduados: Detective de archivos
+
+**Idea.** Antes de ejecutar nada, se lee el repo para saber qué declara.
+
+**Paso a) Clonar y listar**
 
 ```bash
 git clone https://github.com/USUARIO/tp-biblioteca.git
 cd tp-biblioteca
 ls -a
+```
+
+```text
+.  ..  .git  .gitignore  README.md  main.py  requirements.txt  src  tests
+```
+
+*Qué hace este paso:* `ls -a` muestra también los ocultos. No hay `pyproject.toml` ni `uv.lock`.
+
+**Paso b) Leer las dependencias**
+
+```bash
 cat requirements.txt
+```
+
+```text
+pandas
+matplotlib
+```
+
+*Qué hace este paso:* las dependencias están declaradas en `requirements.txt`, sin versiones.
+
+**Paso c) Buscar la versión de Python**
+
+```bash
 grep requires-python pyproject.toml
 cat .python-version
 ```
 
-Salida esperada, en el mismo orden:
-
 ```text
-.  ..  .git  .gitignore  README.md  main.py  requirements.txt  src  tests
-pandas
-matplotlib
 grep: pyproject.toml: No such file or directory
 cat: .python-version: No such file or directory
 ```
 
-Respuestas con su fuente:
+*Qué hace este paso:* los errores son parte de la respuesta: la versión de Python **no está declarada** (habrá que averiguarla o fijarla) y no hay `uv.lock`.
 
-- Dependencias: `requirements.txt` (`pandas` y `matplotlib`, sin versiones).
-- Versión de Python: **no está declarada** (no hay `pyproject.toml` ni `.python-version`). Habrá que averiguarla o fijarla.
-- `uv.lock`: no hay (se ve en `ls -a`).
+**Error típico.** Ejecutar `python main.py` "para ver qué pasa" antes de leer. Primero se lee.
 
-Los errores de `grep` y `cat` son parte de la respuesta: confirman que esos archivos no existen. Error típico: ejecutar `python main.py` "para ver qué pasa" antes de leer. Primero se lee.
+**Para pensar.** ¿Qué archivo agregarías para que el próximo no tenga que preguntar la versión de Python?
 
 ### Ejercicios graduados: Reproducir
 
+**Idea.** El entorno se puede crear bien y el programa igual fallar por otra causa: son problemas distintos.
+
+**Paso a) Crear el entorno**
+
 ```bash
 uv venv
+```
+
+```text
+Using CPython 3.12.x interpreter at: /usr/bin/python3
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+```
+
+*Qué hace este paso:* crea `.venv` y te dice qué Python eligió.
+
+**Paso b) Instalar las dependencias**
+
+```bash
 uv pip install -r requirements.txt
+```
+
+```text
+Installed 12 packages in 1.2s
+ + pandas==3.x.y
+ ...
+```
+
+*Qué hace este paso:* instala la lista dentro del entorno.
+
+**Paso c) Correr y leer el resultado**
+
+```bash
 uv run python main.py
 ```
 
-Salida esperada: los dos primeros comandos terminan bien (ver el Paso 2). El tercero, en el repo tal como llega, termina con:
+En el repo tal como llega, termina con:
 
 ```text
 FileNotFoundError: [Errno 2] No such file or directory: 'C:/Users/Marcos/Desktop/tp/data/libros.csv'
 ```
 
-Entorno y dependencias quedaron bien, pero el resumen recién aparece cuando arreglás la ruta (ejercicio 4) y conseguís el CSV (Paso 6). Una vez hecho, imprime algo como:
+*Qué hace este paso:* entorno y dependencias quedaron bien, pero el resumen recién aparece cuando arreglás la ruta (graduado 4) y conseguís el CSV (Paso 6).
 
-```text
-Libros: 5 | Autores: 2 | Año más frecuente: 1944
-```
+Entonces imprime algo como `Libros: 5 | Autores: 2 | Año más frecuente: 1944`.
 
-Error típico: correr `python main.py` en vez de `uv run python main.py`, y que Python use el del sistema, sin las librerías.
+**Error típico.** Correr `python main.py` en vez de `uv run python main.py`, y que Python use el del sistema, sin las librerías.
+
+**Para pensar.** Si el error cambia después de instalar, ¿eso es progreso o retroceso?
 
 ### Ejercicios graduados: Diario de errores
 
-Ejemplo de diario, con los errores de este repo:
+**Idea.** Un diario separa el mensaje textual, la hipótesis, la prueba y el resultado.
+
+**Paso a) Copiar el primer error y formular la hipótesis**
+
+| Mensaje textual | Hipótesis |
+|---|---|
+| `FileNotFoundError: ... 'C:/Users/Marcos/Desktop/tp/data/libros.csv'` | La ruta es absoluta y de otra máquina |
+
+*Qué hace este paso:* se copia el mensaje sin parafrasear y se formula **una** hipótesis.
+
+**Paso b) Probarla con un comando**
+
+```bash
+grep -rn "C:/" --include="*.py" --exclude-dir=.venv .
+```
+
+```text
+./main.py:4:DATOS = "C:/Users/Marcos/Desktop/tp/data/libros.csv"
+```
+
+*Qué hace este paso:* busca la ruta en el código y la encuentra en `main.py:4`. Hipótesis **confirmada**.
+
+**Paso c) Anotar el resultado y repetir con otro error**
 
 | Mensaje textual | Hipótesis | Prueba | Resultado |
 |---|---|---|---|
-| `FileNotFoundError: ... 'C:/Users/Marcos/Desktop/tp/data/libros.csv'` | La ruta es absoluta y de otra máquina | `grep -rn "C:/" --include="*.py" --exclude-dir=.venv .` | Confirmada: `main.py:4` |
 | Mismo error, tras arreglar la ruta | El CSV no está en el repo | `ls data` y `git check-ignore -v data/libros.csv` | Confirmada: `data/` en `.gitignore` |
-| `ModuleNotFoundError: No module named 'pandas'` (al correr con el Python del sistema) | Se corre fuera del entorno | `uv run python -c "import sys; print(sys.executable)"` | Descartada con `uv run`: la ruta contiene `.venv` |
+| `ModuleNotFoundError: No module named 'pandas'` (con el Python del sistema) | Se corre fuera del entorno | `uv run python -c "import sys; print(sys.executable)"` | Descartada con `uv run`: la ruta contiene `.venv` |
 
-Con dos filas completas y verificadas ya cumplís. Error típico: anotar "no andaba, lo arreglé" sin el mensaje textual ni la prueba.
+*Qué hace este paso:* con dos filas completas y verificadas ya cumplís.
+
+**Error típico.** Anotar "no andaba, lo arreglé" sin el mensaje textual ni la prueba.
+
+**Para pensar.** ¿Qué te cuesta más: formular la hipótesis o diseñar la prueba?
 
 ### Ejercicios graduados: Cazar rutas absolutas
+
+**Idea.** Se buscan todas juntas y se reemplazan por rutas relativas al archivo.
+
+**Paso a) Buscar las rutas absolutas**
 
 ```bash
 grep -rn "C:/\|/home/\|/Users/" --include="*.py" --exclude-dir=.venv .
@@ -1003,7 +1537,9 @@ grep -rn "C:/\|/home/\|/Users/" --include="*.py" --exclude-dir=.venv .
 ./main.py:4:DATOS = "C:/Users/Marcos/Desktop/tp/data/libros.csv"
 ```
 
-(`--exclude-dir=.venv` evita que busque dentro de las librerías instaladas.) Cambio en `main.py`:
+*Qué hace este paso:* `--exclude-dir=.venv` evita que busque dentro de las librerías instaladas.
+
+**Paso b) Reemplazar por una ruta relativa**
 
 ```python
 from pathlib import Path
@@ -1012,7 +1548,9 @@ RAIZ = Path(__file__).resolve().parent
 DATOS = RAIZ / "data" / "libros.csv"
 ```
 
-Para probar desde otra carpeta, con el CSV ya en `data/`:
+*Qué hace este paso:* arma la ruta a partir de la ubicación de `main.py`, no de tu carpeta actual.
+
+**Paso c) Probar desde otra carpeta**
 
 ```bash
 cd ..
@@ -1023,21 +1561,36 @@ uv run --project tp-biblioteca python tp-biblioteca/main.py
 Libros: 5 | Autores: 2 | Año más frecuente: 1944
 ```
 
-`--project` le dice a `uv` qué entorno usar aunque estés afuera del repo. Error típico: correr `python tp-biblioteca/main.py` con el Python del sistema, que da `ModuleNotFoundError: No module named 'pandas'`. No es un problema de la ruta sino del entorno.
+*Qué hace este paso:* `--project` le dice a `uv` qué entorno usar aunque estés afuera del repo. Hace falta el CSV ya en `data/`.
+
+**Error típico.** Correr `python tp-biblioteca/main.py` con el Python del sistema, que da `ModuleNotFoundError: No module named 'pandas'`. No es un problema de la ruta sino del entorno.
+
+**Para pensar.** ¿Por qué `RAIZ / "data"` funciona igual en Windows y en Linux?
 
 ### Ejercicios graduados: Pasar de requirements a pyproject
+
+**Idea.** Una sola fuente de verdad: `pyproject.toml` más `uv.lock`.
+
+**Paso a) Crear el `pyproject.toml` mínimo**
 
 ```bash
 rm -rf .venv
 uv init --bare
-uv add pandas matplotlib
-uv python pin 3.12
-rm -rf .venv
-uv sync
-uv run python main.py
 ```
 
-`uv init --bare` imprime ``Initialized project `tp-biblioteca` `` y `uv python pin 3.12` imprime ``Pinned `.python-version` to `3.12` ``. El `pyproject.toml` resultante:
+```text
+Initialized project `tp-biblioteca`
+```
+
+*Qué hace este paso:* borra el entorno viejo y crea solo un `pyproject.toml` mínimo.
+
+**Paso b) Agregar las dependencias**
+
+```bash
+uv add pandas matplotlib
+```
+
+*Qué hace este paso:* las agrega a `pyproject.toml`, crea `uv.lock` y arma `.venv`. El resultado en `pyproject.toml`:
 
 ```text
 [project]
@@ -1050,11 +1603,46 @@ dependencies = [
 ]
 ```
 
-Y `git status --short` muestra los archivos nuevos (`.python-version`, `pyproject.toml`, `uv.lock`) además de lo ya modificado. El `requirements.txt` puede quedar o borrarse, pero dos listas distintas se desincronizan: conviene dejar una sola. Error típico: `uv add` antes de `uv init --bare`, que da ``error: No `pyproject.toml` found in current directory or any parent directory``.
+**Paso c) Fijar Python**
+
+```bash
+uv python pin 3.12
+```
+
+```text
+Pinned `.python-version` to `3.12`
+```
+
+*Qué hace este paso:* crea `.python-version`.
+
+**Paso d) Borrar el entorno y reproducir**
+
+```bash
+rm -rf .venv
+uv sync
+uv run python main.py
+git status --short
+```
+
+```text
+?? .python-version
+?? pyproject.toml
+?? uv.lock
+```
+
+*Qué hace este paso:* la prueba "borrar y rehacer". `git status --short` muestra los archivos nuevos además de lo ya modificado.
+
+El `requirements.txt` puede quedar o borrarse, pero dos listas distintas se desincronizan: conviene dejar una sola.
+
+**Error típico.** `uv add` antes de `uv init --bare`, que da ``error: No `pyproject.toml` found in current directory or any parent directory``.
+
+**Para pensar.** ¿Qué pasa si alguien agrega una librería a `requirements.txt` pero no a `pyproject.toml`?
 
 ### Ejercicios graduados: Error claro
 
-En `main.py`, antes de leer el CSV:
+**Idea.** Si falta el CSV, el programa avisa qué falta y sale con código de error.
+
+**Paso a) Agregar el chequeo**
 
 ```python
 def main():
@@ -1064,13 +1652,14 @@ def main():
     print(resumen(df))
 ```
 
-Para probarlo, renombrá el CSV y corré:
+*Qué hace este paso:* antes de leer el CSV, `SystemExit` con un mensaje corta el programa sin traceback.
+
+**Paso b) Probarlo renombrando el CSV**
 
 ```bash
 mv data/libros.csv data/x.csv
 uv run python main.py
 echo $?
-mv data/x.csv data/libros.csv
 ```
 
 ```text
@@ -1078,29 +1667,82 @@ Falta /home/ana/tp-biblioteca/data/libros.csv. Mirá el README, sección 'Datos'
 1
 ```
 
-Un mensaje en una línea, sin traceback, y código de salida 1 (error). No te olvides del último `mv`, que deja el CSV en su lugar. Error típico: hacer solo `print(...)` sin salir; el programa sigue y vuelve el traceback de siempre.
+*Qué hace este paso:* un mensaje en una línea, sin traceback, y código de salida 1 (error).
+
+**Paso c) Restaurar el CSV**
+
+```bash
+mv data/x.csv data/libros.csv
+```
+
+*Qué hace este paso:* deja el archivo en su lugar.
+
+**Error típico.** Hacer solo `print(...)` sin salir: el programa sigue y vuelve el traceback de siempre.
+
+**Para pensar.** ¿Qué información tendría que tener el mensaje para que el usuario sepa cómo conseguir el CSV?
 
 ### Ejercicios graduados: PR completo
 
+**Idea.** El cambio viaja por una rama, commits chicos y un PR que se revisa fácil.
+
+**Paso a) Crear la rama**
+
 ```bash
 git switch -c mejora/reproducibilidad
+```
+
+```text
+Switched to a new branch 'mejora/reproducibilidad'
+```
+
+*Qué hace este paso:* hace falta antes del primer commit, para no dejar commits en `main`.
+
+**Paso b) Hacer los commits**
+
+```bash
 git add main.py data/ .gitignore
 git commit -m "Usa ruta relativa y agrega CSV de ejemplo"
 git add pyproject.toml uv.lock .python-version
 git commit -m "Declara dependencias con pyproject.toml y fija Python 3.12"
 git add README.md
 git commit -m "Reescribe README: instalacion, uso y pruebas"
-git push -u origin mejora/reproducibilidad
-gh pr create --base main --title "Hace el proyecto reproducible" --body-file pr.md
 ```
 
-Salida esperada del push:
+*Qué hace este paso:* un commit por idea. Si en `git add` te olvidás de `data/`, tu compañero va a ver el `FileNotFoundError` claro del ejercicio anterior.
+
+**Paso c) Subir la rama**
+
+```bash
+git push -u origin mejora/reproducibilidad
+```
 
 ```text
 branch 'mejora/reproducibilidad' set up to track 'origin/mejora/reproducibilidad'.
 ```
 
-(contra GitHub, además, imprime la URL para abrir el PR). `gh pr create` devuelve la URL del pull request. El `pr.md` es el de la sección 5, con "Qué cambia" y "Cómo probarlo". Para el chequeo con tu compañero: que haga `git switch mejora/reproducibilidad` en su clon, `uv sync` y `uv run python main.py` siguiendo **solo** tu README. Error típico: commitear antes de `git switch -c` y quedar con los commits en `main`; el `git push -u origin mejora/reproducibilidad` entonces falla con ``error: src refspec mejora/reproducibilidad does not match any``. Y si en `git add` te olvidás de `data/`, tu compañero va a ver el `FileNotFoundError` claro del ejercicio anterior.
+*Qué hace este paso:* contra GitHub, además, imprime la URL para abrir el PR.
+
+**Paso d) Abrir el pull request**
+
+```bash
+gh pr create --base main --title "Hace el proyecto reproducible" --body-file pr.md
+```
+
+*Qué hace este paso:* devuelve la URL del pull request. El `pr.md` es el de la sección 5, con "Qué cambia" y "Cómo probarlo".
+
+**Paso e) Chequear con un compañero**
+
+```bash
+git switch mejora/reproducibilidad
+uv sync
+uv run python main.py
+```
+
+*Qué hace este paso:* tu compañero sigue **solo** tu README en su clon. Si se traba, ese paso falta o está mal.
+
+**Error típico.** Commitear antes de `git switch -c` y quedar con los commits en `main`; el `git push -u origin mejora/reproducibilidad` entonces falla con ``error: src refspec mejora/reproducibilidad does not match any``.
+
+**Para pensar.** ¿Qué agregarías a la descripción del PR para que se revise en dos minutos?
 
 ---
 
