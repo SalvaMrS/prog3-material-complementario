@@ -326,6 +326,7 @@ function Para(el)
     local n = pandoc.utils.stringify(el):match("^Paso ") and 10 or 5
     return { raw("\\needspace{" .. n .. "\\baselineskip}"), el }
   end
+  if k == 2 and #el.content == 2 and el.content[2].t == "Image" then table.remove(el.content, 1) end
   if #el.content ~= 1 or el.content[1].t ~= "Image" then return nil end
   local im = el.content[1]
   local ruta = im.src:gsub("^%.%./", "")
