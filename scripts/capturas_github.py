@@ -1,4 +1,4 @@
-"""Capturas reales de páginas públicas de GitHub del propio repositorio del taller.
+"""Capturas reales de páginas públicas de GitHub del propio repositorio del material.
 
 Uso: uv run --no-project --with playwright python scripts/capturas_github.py [URL_PR]
 """
