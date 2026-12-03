@@ -25,7 +25,7 @@ En la reunión quisiera:
 - acordar un ejercicio de Git dentro de un TP real, con peso bajo;
 - sumar ayudantes para las clases de consulta.
 
-Podés ver el material en https://github.com/SalvaMrS/prog3-taller-herramientas. Los PDF están en la sección Releases.
+Podés ver el material en https://github.com/SalvaMrS/prog3-material-complementario. Los PDF están en la sección Releases.
 
 ¿Te queda cómodo [COMPLETAR: día y horario]? Me adapto a otra fecha.
 

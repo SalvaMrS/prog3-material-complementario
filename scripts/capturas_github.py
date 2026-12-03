@@ -1,4 +1,4 @@
-"""Capturas reales de páginas públicas de GitHub del propio repositorio del taller.
+"""Capturas reales de páginas públicas de GitHub del propio repositorio del material.
 
 Uso: uv run --no-project --with playwright python scripts/capturas_github.py [URL_PR]
 """
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-REPO_URL = "https://github.com/SalvaMrS/prog3-taller-herramientas"
+REPO_URL = "https://github.com/SalvaMrS/prog3-material-complementario"
 SALIDA = Path(__file__).resolve().parent.parent / "capturas"
 
 PAGINAS = {
