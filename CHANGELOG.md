@@ -3,6 +3,11 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: documentos para el aval y para contribuir
+
+- `CONTRIBUTING.md` y plantillas de issue (duda nueva, error en el material) y de pull request, para que la cátedra y los ayudantes propongan cambios.
+- `docs/`: mail de pedido de reunión, guion de presentación de 5 diapositivas y modelo de acta, con marcadores [COMPLETAR] para nombres y fechas.
+
 ## 2026-12-02: ejercicios más claros y saltos de página
 
 - Cada módulo empieza con un **mapa del módulo**: la problemática central dividida en problemas, con la sección y los ejercicios de cada uno.

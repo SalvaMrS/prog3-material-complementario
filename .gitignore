@@ -4,3 +4,4 @@ latex/figuras/
 node_modules/
 .env
 *.log
+.tareas/
