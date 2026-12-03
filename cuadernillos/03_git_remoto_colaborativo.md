@@ -127,18 +127,16 @@ Es más como mandar un mail con adjunto que como Google Docs en tiempo real. Y e
 GitHub es **una** empresa que hospeda repos remotos de Git (hay otras: GitLab, Bitbucket). Git y GitHub no son lo mismo: Git es la herramienta, GitHub es el servicio. Es como "el mail" y "Gmail".
 
 ```mermaid
-flowchart LR
-    A["Tu repo local<br/>(tu compu)"] -- "git push" --> R[("GitHub<br/>origin")]
-    R -- "git fetch / git pull" --> A
-    R -- "git fetch / git pull" --> B["Repo local<br/>de tu pareja"]
-    B -- "git push" --> R
-```
-
-Diagrama en texto, por si no renderiza mermaid:
-
-```text
- tu compu  --push-->  GitHub (origin)  <--push--  compu de tu pareja
- tu compu  <--pull--  GitHub (origin)  --pull-->  compu de tu pareja
+sequenceDiagram
+    participant T as Tu compu
+    participant G as GitHub (origin)
+    participant C as Compu de tu compañera
+    T->>G: git push (subís tus commits)
+    C->>G: git pull (traés lo tuyo)
+    G-->>C: commits nuevos
+    C->>G: git push (sube los suyos)
+    T->>G: git pull (traés lo suyo)
+    G-->>T: commits nuevos
 ```
 
 ### 4.2 Vocabulario mínimo
@@ -188,24 +186,30 @@ gitGraph
     merge feature/promedio id: "PR aprobado"
 ```
 
-```text
-main:     o---o-----------------M   (M = merge del PR aprobado)
-               \               /
-feature:        o----o--------o
-                  (commits + revisión)
-```
-
 Un PR es una **conversación** alrededor de un cambio: ahí se comenta, se pide ajustes, se aprueba. El merge es el último paso.
+
+```mermaid
+flowchart LR
+    A["Creás una rama"] --> B["Commits y git push"]
+    B --> C["Abrís el pull request"]
+    C --> D{"¿Lo aprueban?"}
+    D -- "No: piden cambios" --> E["Nuevos commits en la misma rama"]
+    E --> D
+    D -- "Sí" --> F["Merge a main"]
+    F --> G["Borrás la rama"]
+```
 
 ### 4.6 Qué es un conflicto
 
 Git combina automáticamente cambios que tocan **líneas distintas**. Si dos personas modifican **las mismas líneas** de forma diferente, Git no puede adivinar cuál va y se frena a preguntar. Eso es un conflicto.
 
-```text
-Original:   return suma / len(notas)
-Ana:        return round(suma / len(notas), 2)
-Beto:       return suma / max(len(notas), 1)
-Git:        "¿Y ahora? No sé." -> conflicto
+```mermaid
+flowchart LR
+    O["Original:<br/>return suma / len(notas)"] --> A["Ana:<br/>return round(suma / len(notas), 2)"]
+    O --> B["Beto:<br/>return suma / max(len(notas), 1)"]
+    A --> M{"Git: misma línea,<br/>dos versiones"}
+    B --> M
+    M --> X["Conflicto: decidís vos"]
 ```
 
 ## 5. Paso a paso guiado
@@ -225,7 +229,10 @@ En esta parte lo hacés solo/a. El ejercicio central de a dos viene después (se
 
 GitHub te muestra una página con instrucciones y una URL del estilo `https://github.com/tu-usuario/practica-git-remoto.git`. Dejala abierta.
 
-> **Ojo:** si marcaste "Add a README" por costumbre, el repo remoto ya tiene un commit y tu primer `push` va a fallar. Más abajo vemos ese error y cómo se arregla.
+> **Ojo:** marcar "Add a README" por costumbre trae un problema.
+>
+> - El repo remoto ya tiene un commit y tu primer `push` va a fallar.
+> - Más abajo vemos ese error y cómo se arregla.
 
 ![Captura real: la portada de un repositorio público en GitHub (el de este material). Arriba, las pestañas Code, Issues y Pull requests; a la derecha, la descripción y las versiones publicadas.](../capturas/03_github_repo.png)
 
@@ -251,7 +258,7 @@ Es un asistente interactivo. Te pregunta, en este orden o muy parecido:
 Press Enter to open github.com in your browser...
 ```
 
-Copiás el código de 8 caracteres, apretás Enter, se abre el navegador, pegás el código y autorizás. Al volver a la terminal:
+Copiás el código de 8 caracteres, apretás `Enter`, se abre el navegador, pegás el código y autorizás. Al volver a la terminal:
 
 ```text
 ✓ Authentication complete.
@@ -293,7 +300,7 @@ Usala si preferís SSH o si HTTPS te da problemas. Son cuatro pasos.
 ssh-keygen -t ed25519 -C "tu_mail@ejemplo.com"
 ```
 
-Te pregunta dónde guardarla (apretá Enter para aceptar `~/.ssh/id_ed25519`) y una **passphrase** (una contraseña para proteger la llave; recomendable, pero podés dejarla vacía en una compu personal). Salida:
+Te pregunta dónde guardarla (apretá `Enter` para aceptar `~/.ssh/id_ed25519`) y una **passphrase** (una contraseña para proteger la llave; recomendable, pero podés dejarla vacía en una compu personal). Salida:
 
 ```text
 Your identification has been saved in /home/vos/.ssh/id_ed25519
@@ -339,7 +346,11 @@ Hi tu-usuario! You've successfully authenticated, but GitHub does not provide sh
 
 Con SSH, las URL de los repos son `git@github.com:usuario/repo.git` en vez de `https://github.com/usuario/repo.git`.
 
-> **Ojo:** `Permission denied (publickey).` significa que GitHub no reconoce tu llave. Revisá que subiste la `.pub` (no la privada), que el agente la tiene cargada (`ssh-add -l`) y que usás la URL `git@github.com:...`.
+> **Ojo:** `Permission denied (publickey).` significa que GitHub no reconoce tu llave. Revisá tres cosas:
+>
+> - Que subiste la `.pub` (no la privada).
+> - Que el agente la tiene cargada (`ssh-add -l`).
+> - Que usás la URL `git@github.com:...`.
 
 ### 5.3 Crear el proyecto local y conectarlo con `git remote`
 
@@ -423,8 +434,6 @@ Significa: "existe un remoto apodado `origin`, y lo uso para bajar (fetch) y par
 >
 > **Situación.** Tu compañera creó el repo vacío `https://github.com/ana-tp/promedios.git`. Vos ya tenés una carpeta local con un commit. Falta el puente entre las dos (problema 1 del mapa).
 >
-> **Para qué.** Que tu repo local sepa dónde está el remoto, sin subir nada todavía.
->
 > **Necesitás.** Una carpeta con un repo Git y un commit (la de la sección 5.3 sirve) y la URL de arriba.
 >
 > **Hacé esto:**
@@ -458,17 +467,25 @@ branch 'main' set up to track 'origin/main'.
 
 Refrescá la página de tu repo en GitHub: aparece tu código.
 
-> **Ojo:** `! [rejected] main -> main (fetch first)` o `Updates were rejected because the remote contains work that you do not have locally`. Significa que el remoto tiene commits que vos no (típico si creaste el repo con README). Solución: `git pull origin main --allow-unrelated-histories`, resolvé si hay conflicto y volvé a hacer `git push`.
+> **Ojo:** `! [rejected] main -> main (fetch first)` o `Updates were rejected because the remote contains work that you do not have locally`.
+>
+> - Significa que el remoto tiene commits que vos no (típico si creaste el repo con README).
+> - Solución: `git pull origin main --allow-unrelated-histories`.
+> - Si hay conflicto, resolvelo y volvé a hacer `git push`.
 
-> **Ojo:** `fatal: Authentication failed` o `remote: Support for password authentication was removed`. Usaste la contraseña de la cuenta. Volvé a la sección 5.2 y autenticate con `gh auth login`, GCM o SSH.
+> **Ojo:** `fatal: Authentication failed` o `remote: Support for password authentication was removed`.
+>
+> - Usaste la contraseña de la cuenta.
+> - Volvé a la sección 5.2 y autenticate con `gh auth login`, GCM o SSH.
 
-> **Ojo:** `fatal: remote origin already exists.` Ya habías agregado `origin`. Cambiá la URL con `git remote set-url origin <url-nueva>`.
+> **Ojo:** `fatal: remote origin already exists.`
+>
+> - Ya habías agregado `origin`.
+> - Cambiá la URL con `git remote set-url origin <url-nueva>`.
 
 > **Ejercicio 3.2 · Encontrá el error**
 >
 > **Situación.** Un compañero te pasa su receta para el TP: `git push origin main` y, para bajar novedades, `git pull`. El push le anda, pero el `git pull` le dice que no hay información de rastreo para la rama (problema 2 del mapa).
->
-> **Para qué.** Entender qué configura el primer push y cómo arreglarlo si se salteó.
 >
 > **Necesitás.** Solo la receta de arriba. Si querés comprobarlo, un repo con un remoto al que ya hiciste `git push origin main`.
 >
@@ -506,8 +523,6 @@ Esto es lo que vas a hacer siempre que te sumes a un proyecto existente. Podés 
 > **Ejercicio 3.3 · Cloná con otro nombre**
 >
 > **Situación.** Querés tener tu repo del TP en otra carpeta, como si lo bajaras en la compu de la facultad (problema 3 del mapa).
->
-> **Para qué.** Practicar `git clone` y comprobar qué deja configurado sin abrir ningún archivo.
 >
 > **Necesitás.** La URL de tu repo (o de cualquier repo de práctica) y una carpeta donde no haya otro repo.
 >
@@ -577,8 +592,6 @@ Estados que vas a ver en `git status`:
 >
 > **Situación.** Tu compañera subió dos commits a `origin/main` y vos todavía no bajaste nada (problema 3 del mapa).
 >
-> **Para qué.** Distinguir qué hace `fetch` (mira) y qué hace `pull` (integra).
->
 > **Necesitás.** Un repo clonado y a alguien que suba dos commits (o un segundo clon desde donde lo hacés vos).
 >
 > **Hacé esto:**
@@ -620,9 +633,12 @@ git add notas.py
 git commit -m "Redondea el promedio a 2 decimales"
 ```
 
-> **Tip de Vim:** si corrés `git commit` sin `-m`, se abre un editor (a menudo Vim). Apretá `i` para escribir, escribí el mensaje, apretá `Esc`, escribí `:wq` y Enter para guardar y salir. Si querés abandonar: `Esc`, `:q!`, Enter (el commit se cancela).
+> **Tip de Vim:** si corrés `git commit` sin `-m`, se abre un editor (a menudo Vim).
 >
-> También podés cambiar el editor por defecto: `git config --global core.editor "code --wait"` para usar VS Code.
+> - Estás en modo **Normal**: apretá <kbd>i</kbd> para pasar a modo **Insertar** y escribí el mensaje.
+> - Apretá `Esc` para volver a **Normal**, escribí `:wq` (modo **Comando**) y `Enter` para guardar y salir.
+> - Para abandonar: `Esc`, `:q!` y `Enter` (el commit se cancela).
+> - También podés cambiar el editor por defecto: `git config --global core.editor "code --wait"` para usar VS Code.
 
 **3. Subí la rama:**
 
@@ -683,8 +699,6 @@ Deleted branch mejora/redondear-promedio (was 9c8d7e6).
 >
 > **Situación.** En tu TP arreglaste una división por cero en `promedio()` y, de paso, le cambiaste el nombre a tres variables para que se lean mejor (problema 4 del mapa).
 >
-> **Para qué.** Decidir cómo empaquetar cambios para que se puedan revisar.
->
 > **Necesitás.** Las tres opciones: **A)** un único PR con todo; **B)** dos PR separados, uno por idea; **C)** subir todo directo a `main`, que son pocos cambios.
 >
 > **Hacé esto:**
@@ -738,8 +752,6 @@ Reglas prácticas:
 > **Ejercicio 3.6 · Reescribí la descripción**
 >
 > **Situación.** Un PR dice, de título, `cambios` y, de descripción, `arreglé cosas, fíjense`. El cambio real fue agregar `maximo(notas)` a `notas.py` (problema 5 del mapa).
->
-> **Para qué.** Escribir para alguien que no estaba en tu cabeza cuando programaste.
 >
 > **Necesitás.** La estructura de la sección 5.8 (qué cambia, por qué, cómo probarlo).
 >
@@ -859,12 +871,16 @@ Es práctico, pero lo que importa es entender el archivo con marcadores: ese es 
 vim notas.py
 ```
 
-- `/<<<<<<<` y Enter: busca el primer marcador. `n` salta al siguiente resultado.
-- Con el cursor sobre una línea que sobra, `dd` la borra (`3dd` borra tres).
-- Editá la línea resultante: `i` para insertar, `Esc` para salir del modo insertar.
+- `/<<<<<<<` y `Enter`: busca el primer marcador. <kbd>n</kbd> salta al siguiente resultado.
+- Con el cursor sobre una línea que sobra, <kbd>d</kbd><kbd>d</kbd> la borra (3<kbd>d</kbd><kbd>d</kbd> borra tres).
+- Editá la línea resultante: <kbd>i</kbd> para pasar a modo **Insertar**, `Esc` para volver a **Normal**.
 - `:wq` guarda y sale. `:q!` sale sin guardar.
 
-> **Tip de Vim:** si abrís Vim y no podés escribir, es porque estás en modo normal. Apretá `i`. Si te quedaste atrapado/a, `Esc` y `:q!`. Es un chiste viejo: la gente ha tenido que reiniciar la compu para salir de Vim. No hace falta.
+> **Tip de Vim:** si abrís Vim y no podés escribir, hay una explicación simple.
+>
+> - Estás en modo **Normal**: apretá <kbd>i</kbd> para pasar a **Insertar**.
+> - Si te quedaste atrapado/a, `Esc` y `:q!`.
+> - Es un chiste viejo: la gente ha tenido que reiniciar la compu para salir de Vim. No hace falta.
 
 **Terminar el merge:**
 
@@ -899,15 +915,33 @@ Se abre el editor con un mensaje preescrito (`Merge branch 'prueba-conflicto'`).
 git merge --abort
 ```
 
-Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nada. Es seguro mientras el merge siga sin commitear. Después volvés a `git status` y verificás que quedó limpio.
+Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nada.
 
-> **Tip:** para ver quién cambió qué antes de decidir, `git log --merge --oneline` y `git diff` ayudan. Y hablar con la otra persona ayuda más que los dos.
+Es seguro mientras el merge siga sin commitear. Después volvés a `git status` y verificás que quedó limpio.
+
+El camino completo, de la alarma al cierre:
+
+```mermaid
+flowchart TD
+    A["git merge avisa: CONFLICT"] --> B{"¿Seguís con el merge?"}
+    B -- "No" --> C["git merge --abort"]
+    C --> D["Todo como antes del merge"]
+    B -- "Sí" --> E["git status: archivos both modified"]
+    E --> F["Editás el archivo y dejás la versión final"]
+    F --> G{"¿Quedan marcadores?"}
+    G -- "Sí" --> F
+    G -- "No" --> H["git add archivo"]
+    H --> I["git commit"]
+```
+
+> **Tip:** antes de decidir, conviene reunir información.
+>
+> - `git log --merge --oneline` y `git diff` muestran quién cambió qué.
+> - Hablar con la otra persona ayuda más que los dos comandos.
 
 > **Ejercicio 3.7 · Provocá un conflicto y escapá**
 >
 > **Situación.** Dos personas cambian la misma línea de formas distintas y Git no puede decidir (problema 6 del mapa). Lo vas a provocar vos solo, en un repo de práctica.
->
-> **Para qué.** Reconocer un conflicto y saber salir sin romper nada.
 >
 > **Necesitás.** El repo de práctica con `notas.py` de la sección 5.3 y `main` limpio.
 >
@@ -971,8 +1005,6 @@ Devuelve todo al estado previo al `git merge`, como si no hubieras intentado nad
 > **Ejercicio 3.8 · Probá que el `.gitignore` funciona**
 >
 > **Situación.** Tu TP va a usar una clave de API en un `.env` y nadie quiere que llegue a GitHub (problema 7 del mapa).
->
-> **Para qué.** Comprobar con un comando, sin adivinar, que Git ignora el archivo.
 >
 > **Necesitás.** Un repo de práctica (con o sin commits) y nada de claves reales.
 >
@@ -1145,7 +1177,10 @@ Los dos deben ver el mismo historial, con los dos cambios integrados.
 - [ ] Cada PR tiene descripción clara, al menos un comentario de revisión y una aprobación.
 - [ ] Los dos PR figuran como **Merged** en GitHub.
 
-> **Pista de rescate:** si se enredaron, `git status` te dice dónde estás. Si el merge está a medias y no saben cómo seguir, `git merge --abort` y empiezan el paso 5 de nuevo.
+> **Pista de rescate:** si se enredaron, hay dos salidas.
+>
+> - `git status` te dice dónde estás.
+> - Si el merge está a medias y no saben cómo seguir, `git merge --abort` y empiezan el paso 5 de nuevo.
 
 ## 8. Ejercicios graduados
 
@@ -1928,13 +1963,13 @@ git merge prueba-conflicto
 vim notas.py
 ```
 
-Dentro de Vim, `/<<<<<<<` y Enter.
+Dentro de Vim, `/<<<<<<<` y `Enter`.
 
 *Qué hace este paso:* `/` busca texto; el cursor salta al primer marcador.
 
 **Paso c) Resolver**
 
-Con `dd` borrá las líneas de marcadores y la versión que sobra. Dejá:
+Con <kbd>d</kbd><kbd>d</kbd> borrá las líneas de marcadores y la versión que sobra. Dejá:
 
 ```python
     return round(suma / max(len(notas), 1), 1)

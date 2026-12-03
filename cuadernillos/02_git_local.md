@@ -10,7 +10,7 @@ Módulo 2 del material complementario de Programación 3, TUIA (FCEIA, UNR). Es 
 
 ## 1. Problema de arranque
 
-Son las 23:40 y el TP de Programación 3 se entrega a las 00:00. Tu programa andaba hace una hora: calculaba bien los aprobados. Ahora, después de "mejorar un poquito" tres funciones, imprime una lista que no tiene sentido. Apretás Ctrl+Z en el editor, pero ya cerraste el archivo. Probás de memoria recordar qué tocaste. Nada.
+Son las 23:40 y el TP de Programación 3 se entrega a las 00:00. Tu programa andaba hace una hora: calculaba bien los aprobados. Ahora, después de "mejorar un poquito" tres funciones, imprime una lista que no tiene sentido. Apretás `Ctrl+Z` en el editor, pero ya cerraste el archivo. Probás de memoria recordar qué tocaste. Nada.
 
 Peor todavía: tenés un commit de hace una hora que anda, y varios cambios nuevos que no sabés cuáles son buenos y cuáles rompieron todo.
 
@@ -93,7 +93,11 @@ git config --global init.defaultBranch main
 git config --global core.editor "vim"
 ```
 
-> **Tip de terminal:** `git config --global --list` muestra todo lo que configuraste. Si no te acordás qué editor dejaste, mirá ahí. En Windows, si preferís no usar Vim, cambiá `vim` por `"code --wait"` (VS Code) o `nano`. Pero en este material aprendemos Vim al pasar, así que probalo.
+> **Tip de terminal:** tres cosas para saber sobre la configuración.
+>
+> - `git config --global --list` muestra todo lo que configuraste. Si no te acordás qué editor dejaste, mirá ahí.
+> - En Windows, si preferís no usar Vim, cambiá `vim` por `"code --wait"` (VS Code) o `nano`.
+> - En este material aprendemos Vim al pasar, así que probalo.
 
 ## 4. Conceptos
 
@@ -105,24 +109,22 @@ Git no tiene "guardar" a secas. Tiene **tres lugares** y comandos para mover cam
 - **Staging area** (área de preparación, también "index"): la caja de mudanza. Ahí ponés *solo lo que querés llevar* en la próxima foto.
 - **Repositorio** (carpeta oculta `.git`): el depósito. Guarda todas las fotos (commits) para siempre.
 
-```text
- Working directory        Staging area            Repositorio (.git)
- (lo que editás)          (lo que va a salir)     (el historial)
-
-   notas.py  ---- git add ---->  notas.py  --- git commit --->  commit a1b2c3
-       ^                              |                              |
-       |<------ git restore --staged -+                              |
-       |<------------------ git restore <archivo> (desde staging) ---+
-```
-
-Diagrama:
+Cómo se pasa de un lugar al otro con `add` y `commit` ya lo viste en el Módulo 1, sección 4.5. Acá importa el camino de **vuelta**: los comandos que traen cosas del repositorio o de la staging area de regreso al working directory.
 
 ```mermaid
 flowchart LR
-    W[Working directory] -->|"git add"| S[Staging area]
-    S -->|"git commit"| R[Repositorio]
+    subgraph WD["Working directory"]
+        W[Tus archivos]
+    end
+    subgraph ST["Staging area"]
+        S[Lo preparado]
+    end
+    subgraph RE["Repositorio"]
+        R[Commits]
+    end
     S -->|"git restore #45;#45;staged"| W
-    R -->|"git restore #45;#45;source"| W
+    R -->|"git restore #45;#45;source=commit"| W
+    R -->|"git reset"| S
 ```
 
 > Chiste liviano: la staging area es ese momento en que decidís qué entra en la foto. Como armar la foto grupal: no sale quien está de espaldas atándose el cordón.
@@ -131,10 +133,12 @@ flowchart LR
 
 Cada commit es una **foto completa** del proyecto en ese momento, con un identificador (hash) como `a1b2c3d`, un autor, una fecha y un mensaje. Cada foto apunta a la anterior (su "padre"). Así se forma la cadena de la historia.
 
-```text
-a1b2c3d  <--  e4f5a6b  <--  9c8d7e6  <--  3f2e1d0
-(primer      (agrega      (agrega       (rompe
- commit)      promedio)    aprobados)    todo)
+```mermaid
+gitGraph
+    commit id: "a1b2c3d" tag: "primer commit"
+    commit id: "e4f5a6b" tag: "agrega promedio"
+    commit id: "9c8d7e6" tag: "agrega aprobados"
+    commit id: "3f2e1d0" tag: "rompe todo"
 ```
 
 Git muestra las diferencias comparando fotos. Por eso podés compararlas, volver a cualquiera y crear caminos paralelos.
@@ -143,10 +147,11 @@ Git muestra las diferencias comparando fotos. Por eso podés compararlas, volver
 
 `HEAD` es un puntero que dice **en qué commit estás parado**. Normalmente apunta a una rama (por ejemplo `main`), y la rama apunta al último commit. Cada commit nuevo mueve la rama, y `HEAD` va con ella.
 
-```text
-a1b2c3d <-- e4f5a6b <-- 9c8d7e6
-                          ^
-                          main  <-- HEAD
+```mermaid
+gitGraph
+    commit id: "a1b2c3d"
+    commit id: "e4f5a6b"
+    commit id: "9c8d7e6" tag: "main <- HEAD"
 ```
 
 Atajos para nombrar commits a partir de `HEAD`:
@@ -164,12 +169,14 @@ Una **rama** es una etiqueta móvil que apunta a un commit. Crear una rama es ba
 
 Sirve para probar algo sin arriesgar lo que ya anda. Si sale mal, tirás la rama; si sale bien, la **fusionás** (`merge`).
 
-```text
-          rama "mejora"
-              v
-a --- b --- c --- d
-      ^
-      main
+```mermaid
+gitGraph
+    commit id: "a"
+    commit id: "b" tag: "main"
+    branch mejora
+    checkout mejora
+    commit id: "c"
+    commit id: "d" tag: "mejora"
 ```
 
 ### 4.5 Dos formas de fusionar
@@ -177,14 +184,31 @@ a --- b --- c --- d
 - **Fast-forward** (avance rápido): `main` no avanzó mientras trabajabas en tu rama. Git solo "corre" la etiqueta `main` hacia adelante. No hay commit de fusión; la historia queda en línea recta.
 - **Merge commit**: ambas ramas avanzaron. Git crea un commit nuevo con **dos padres** que une las historias.
 
-```text
-Fast-forward:                       Merge commit:
+Fast-forward, antes: es la situación del gráfico de la sección 4.4. `main` se queda en `b` y `mejora` avanza.
 
- a - b          (main)               a - b - e ------ m   (main)
-      \                                   \          /
-       c - d    (mejora)                   c - d ----       (mejora)
+Fast-forward, después: Git corre `main` hasta `d`. No hay commit nuevo y la historia queda en línea recta.
 
- después: a - b - c - d (main, mejora)
+```mermaid
+gitGraph
+    commit id: "a"
+    commit id: "b"
+    commit id: "c"
+    commit id: "d" tag: "main, mejora"
+```
+
+Merge commit: `main` avanzó a `e` mientras `mejora` tenía `c` y `d`. Git crea el commit `m` con dos padres.
+
+```mermaid
+gitGraph
+    commit id: "a"
+    commit id: "b"
+    branch mejora
+    checkout mejora
+    commit id: "c"
+    commit id: "d"
+    checkout main
+    commit id: "e"
+    merge mejora id: "m"
 ```
 
 ### 4.6 Tres formas de "volver atrás" (la más importante del cuadernillo)
@@ -210,8 +234,6 @@ Y la advertencia, sin vueltas: **`git reset --hard` borra cambios sin commitear 
 > **Ejercicio 2.1 · Elegí cómo volver atrás**
 >
 > **Situación.** Son las 23:40 y el TP se rompió de tres maneras distintas. Es el problema 1 del mapa: cada rotura pide una herramienta distinta para volver atrás.
->
-> **Para qué.** Elegir entre `restore`, `revert` y `reset` con un criterio, no por intuición.
 >
 > **Necesitás.** La tabla y la regla práctica de esta sección. No hace falta abrir ningún repositorio.
 >
@@ -261,7 +283,11 @@ git commit -am "Anota fecha del parcial"
 
 Los hashes serán distintos en tu máquina, es normal. `-am` combina `-a` (agregar archivos ya rastreados) y `-m` (mensaje). Funciona solo con archivos que Git ya conoce.
 
-> **Tip de terminal:** `echo "texto" >> archivo` **agrega** una línea al final. Con un solo `>` **reemplaza todo el archivo**. Un `>` de más es una forma clásica de perder datos, y para eso estamos acá.
+> **Tip de terminal:** la diferencia entre `>>` y `>` importa mucho.
+>
+> - `echo "texto" >> archivo` **agrega** una línea al final.
+> - Con un solo `>` **reemplaza todo el archivo**.
+> - Un `>` de más es una forma clásica de perder datos, y para eso estamos acá.
 
 ### 5.1 `git status`: tu brújula
 
@@ -304,13 +330,12 @@ Cada bloque es un commit: hash completo, autor, fecha y mensaje. `(HEAD -> main)
 
 > **Tip de terminal (el pager `less`):** cuando la salida es larga, Git la muestra con un *pager* llamado `less` y la terminal parece "colgada" con un `:` o `(END)` abajo. No está colgada. Atajos:
 >
-> - `q`: salir (el que más vas a usar).
-> - Flechas o `j` / `k`: bajar y subir de a una línea.
-> - Barra espaciadora o `f`: página siguiente. `b`: página anterior.
-> - `/palabra` y Enter: buscar hacia adelante. `n`: siguiente resultado. `N`: anterior.
-> - `g` ir al principio, `G` ir al final.
->
-> Si querés que Git no use pager en un comando puntual: `git --no-pager log`.
+> - <kbd>q</kbd>: salir (el que más vas a usar).
+> - Flechas o <kbd>j</kbd> / <kbd>k</kbd>: bajar y subir de a una línea.
+> - Barra espaciadora o <kbd>f</kbd>: página siguiente. <kbd>b</kbd>: página anterior.
+> - `/palabra` y `Enter`: buscar hacia adelante. <kbd>n</kbd>: siguiente resultado. <kbd>N</kbd>: anterior.
+> - <kbd>g</kbd> ir al principio, <kbd>G</kbd> ir al final.
+> - Si querés que Git no use pager en un comando puntual: `git --no-pager log`.
 
 Versión compacta y útil para el día a día:
 
@@ -364,8 +389,6 @@ git log -p -1                    # el último commit con el diff completo
 > **Ejercicio 2.2 · Predecí el log**
 >
 > **Situación.** Necesitás saber qué commits tocaron un archivo para encontrar *cuándo* se rompió algo. Es el problema 2 del mapa.
->
-> **Para qué.** Entender que `git log -- <archivo>` filtra la historia, y comprobarlo con una predicción.
 >
 > **Necesitás.** Una terminal y una carpeta vacía donde crear `lab_log`.
 >
@@ -429,15 +452,16 @@ git diff --staged
 | `git diff a1b2c3d e4f5a6b` | dos commits cualesquiera |
 | `git diff main mejora` | dos ramas |
 
-> **Ojo:** "hice `git diff` y no sale nada, pero sé que cambié el archivo". Casi seguro está en staging: probá `git diff --staged`. También pasa con archivos nuevos que todavía no se agregaron (Git no los compara hasta que los conoce).
+> **Ojo:** si hacés `git diff`, no sale nada y sabés que cambiaste el archivo, hay dos causas probables.
+>
+> - Casi seguro está en staging: probá `git diff --staged`.
+> - También pasa con archivos nuevos que todavía no se agregaron: Git no los compara hasta que los conoce.
 
 ![Captura real: `git diff` muestra en rojo la línea que se fue y en verde la que llegó.](../capturas/02_git_diff.png)
 
 > **Ejercicio 2.3 · Tres diffs, tres respuestas**
 >
 > **Situación.** Cambiaste un archivo y no sabés qué parte ya está preparada y cuál no. Es el problema 3 del mapa.
->
-> **Para qué.** Distinguir en qué lugar vive cada cambio según el `diff` que lo muestra.
 >
 > **Necesitás.** Una carpeta nueva `lab_diff`.
 >
@@ -494,7 +518,10 @@ nothing to commit, working tree clean
 
 El archivo volvió a como estaba en el último commit. **La línea que escribiste desapareció y no hay forma de recuperarla**, porque nunca llegó a un commit. Git solo puede devolverte lo que guardó alguna vez.
 
-> **Ojo:** `git restore archivo` no pide confirmación. Antes de usarlo, mirá `git diff archivo` y asegurate de que no te importa lo que vas a perder.
+> **Ojo:** `git restore archivo` no pide confirmación.
+>
+> - Antes de usarlo, mirá `git diff archivo`.
+> - Asegurate de que no te importa lo que vas a perder.
 
 **c) Traer una versión vieja de un archivo:**
 
@@ -504,13 +531,15 @@ git restore --source=3a1f9c2 apuntes.txt
 
 Deja el archivo del working directory como estaba en el commit `3a1f9c2` (queda como cambio sin commitear; si te gusta, lo commiteás). Con `--source=HEAD~2` también sirve.
 
-> **Ojo:** en tutoriales viejos vas a ver `git checkout -- archivo` para esto. Sigue funcionando, pero `git restore` y `git switch` se crearon para separar las dos cosas que hacía `checkout` (moverse entre ramas y restaurar archivos). Usá los nuevos.
+> **Ojo:** en tutoriales viejos vas a ver `git checkout -- archivo` para esto.
+>
+> - Sigue funcionando.
+> - `git restore` y `git switch` se crearon para separar las dos cosas que hacía `checkout`: moverse entre ramas y restaurar archivos.
+> - Usá los nuevos.
 
 > **Ejercicio 2.4 · Completá el comando**
 >
 > **Situación.** Tenés un archivo preparado por error y otro que "simplificaste" de más. Es el problema 4 del mapa.
->
-> **Para qué.** Usar las dos formas de `restore` sin perder lo que querés conservar.
 >
 > **Necesitás.** Una carpeta nueva `lab_restore`.
 >
@@ -537,9 +566,9 @@ Git crea un **commit nuevo** que aplica lo inverso, y abre el editor para el men
 
 > **Tip de Vim:** si se abre Vim (pantalla con el mensaje y líneas con `#`):
 >
-> - Para aceptar el mensaje sin tocar nada, escribí `:wq` y Enter (`w` guardar, `q` salir).
+> - Para aceptar el mensaje sin tocar nada, escribí `:wq` y `Enter` (<kbd>w</kbd> guardar, <kbd>q</kbd> salir).
 > - Para cancelar: `:q!`.
-> - Si no podés escribir, estás en modo Normal: apretá `i` para entrar en modo Insertar y `Esc` para volver.
+> - Si no podés escribir, estás en modo **Normal**: apretá <kbd>i</kbd> para entrar en modo **Insertar** y `Esc` para volver.
 > - Para evitar el editor: `git revert --no-edit 9c8d7e6`.
 
 ```text
@@ -557,7 +586,11 @@ git revert --no-edit HEAD  # igual, sin abrir el editor
 git revert -n HEAD         # prepara el cambio inverso sin commitear (--no-commit)
 ```
 
-> **Ojo:** si dos commits se pisan, `revert` puede avisar `CONFLICT (content): Merge conflict in ...`. Se resuelve como un conflicto de merge (sección 5.9). Después: `git add` del archivo y `git revert --continue`. Si querés abandonar: `git revert --abort`.
+> **Ojo:** si dos commits se pisan, `revert` puede avisar `CONFLICT (content): Merge conflict in ...`.
+>
+> - Se resuelve como un conflicto de merge (sección 5.9).
+> - Después: `git add` del archivo y `git revert --continue`.
+> - Si querés abandonar: `git revert --abort`.
 
 ### 5.7 `git reset`: mover la rama (usar con respeto)
 
@@ -583,7 +616,11 @@ Usos legítimos:
 - `--mixed HEAD~1`: "este commit juntó cosas que debían ser dos". Los separás con `add` selectivo.
 - `--hard`: "quiero tirar todo lo que hice y volver exactamente a un commit". Solo si estás segura o seguro de que no te importa nada de lo descartado.
 
-> **Ojo (peligro real):** `git reset --hard` **no tiene deshacer para los cambios sin commitear**. Los archivos modificados y no commiteados desaparecen para siempre. Antes de correrlo, corré `git status` y `git diff`. Si tenés dudas, guardá primero con `git stash` (sección 5.10).
+> **Ojo (peligro real):** `git reset --hard` **no tiene deshacer para los cambios sin commitear**.
+>
+> - Los archivos modificados y no commiteados desaparecen para siempre.
+> - Antes de correrlo, corré `git status` y `git diff`.
+> - Si tenés dudas, guardá primero con `git stash` (sección 5.10).
 >
 > Además, `reset` sobre commits que ya subiste a un remoto obliga a un `push --force`, que puede pisar el trabajo de otros. Con el trabajo compartido (Módulo 3), la regla es: **no reescribir historia publicada**.
 
@@ -603,13 +640,14 @@ Para volver al estado de antes del reset: `git reset --hard 9c8d7e6` (o `HEAD@{1
 
 #### ¿Revert o reset?
 
-```text
-¿El commit ya se subió o lo tiene otra persona?
- ├─ Sí  -> git revert
- └─ No  -> ¿Querés conservar el historial tal cual?
-            ├─ Sí -> git revert
-            └─ No (commit propio, privado y reciente) -> git reset
-                       (--soft / --mixed para rehacer, --hard solo si no hay nada que perder)
+```mermaid
+flowchart TD
+    A{"¿El commit ya se subió<br/>o lo tiene otra persona?"}
+    A -->|Sí| REV["git revert"]
+    A -->|No| B{"¿Querés conservar<br/>el historial tal cual?"}
+    B -->|Sí| REV
+    B -->|"No: commit propio, privado y reciente"| RES["git reset"]
+    RES --> N["--soft o --mixed para rehacer;<br/>--hard solo si no hay nada que perder"]
 ```
 
 Ante la duda, `revert`. Nunca te va a dejar peor que antes.
@@ -617,8 +655,6 @@ Ante la duda, `revert`. Nunca te va a dejar peor que antes.
 > **Ejercicio 2.5 · Los tres resets**
 >
 > **Situación.** Querés deshacer un commit local, pero no sabés qué pasa con tus archivos en cada modo. Es el problema 5 del mapa.
->
-> **Para qué.** Entender qué conserva y qué pisa cada modo de `reset` antes de usarlo en serio.
 >
 > **Necesitás.** Una carpeta nueva `lab_reset` y la tabla de modos de la sección 5.7.
 >
@@ -665,12 +701,11 @@ cat apuntes.txt
 
 Al volver a `main` el archivo **no tiene** la línea nueva: está en la otra línea de tiempo. Volvé a `mejora` y reaparece. Los archivos de tu carpeta cambian cuando cambiás de rama; es normal y es lo que hace útil a las ramas.
 
-> **Ojo:** si cambiás de rama con cambios sin commitear que chocarían con la rama destino, Git se niega con:
+> **Ojo:** si cambiás de rama con cambios sin commitear que chocarían con la rama destino, Git se niega.
 >
-> - `error: Your local changes to the following files would be overwritten by checkout:` (o `by switch`).
+> - El error empieza con `error: Your local changes to the following files would be overwritten by checkout:` (o `by switch`).
 > - Y termina con `Please commit your changes or stash them before you switch branches.`
->
-> Opciones: commitear, o usar `git stash` (sección 5.10).
+> - Opciones: commitear, o usar `git stash` (sección 5.10).
 
 > **Ojo:** `fatal: a branch named 'mejora' already exists` significa que ya existe. Usá `git switch mejora` (sin `-c`).
 
@@ -713,7 +748,11 @@ git merge ensayo
 
 Como `main` y `ensayo` divergieron, Git abre el editor para el mensaje del merge commit, con un texto como `Merge branch 'ensayo'`. Guardá y salí.
 
-> **Tip de Vim (editor de merge):** igual que antes. `:wq` y Enter para aceptar el mensaje sugerido. Si querés abortar la fusión antes de confirmar: `:q!` y después `git merge --abort`. Si no querés que se abra el editor: `git merge --no-edit ensayo`.
+> **Tip de Vim (editor de merge):** funciona igual que antes.
+>
+> - `:wq` y `Enter` para aceptar el mensaje sugerido.
+> - Para abortar la fusión antes de confirmar: `:q!` y después `git merge --abort`.
+> - Para que no se abra el editor: `git merge --no-edit ensayo`.
 
 ```text
 Merge made by the 'ort' strategy.
@@ -766,8 +805,6 @@ git commit
 >
 > **Situación.** Ana quiere que `main` tenga el `validar.py` que escribió en una rama. Fusiona y Git le dice que no hay nada para hacer. Es el problema 6 del mapa.
 >
-> **Para qué.** Saber en qué rama pararse para fusionar.
->
 > **Necesitás.** Una carpeta nueva `lab_merge`.
 >
 > **Hacé esto:**
@@ -813,15 +850,16 @@ Detalles:
 - Poné nombre con `git stash push -m "borrador de validacion"`, para no confundirte con varios.
 - El cajón es una pila: `pop` saca el último que entró.
 
-> **Ojo:** `git stash pop` puede dar conflicto si la rama cambió. Resolvé como un merge. Git no borra el stash si hubo conflicto, así que no se pierde.
+> **Ojo:** `git stash pop` puede dar conflicto si la rama cambió.
+>
+> - Resolvé el conflicto como un merge.
+> - Git no borra el stash si hubo conflicto, así que no se pierde.
 
 > Chiste liviano: el stash es el cajón de los cables de tu casa. Sirve, pero si guardás 14 cosas sin nombre, después no sabés cuál es cuál. Nombralas.
 
 > **Ejercicio 2.7 · El stash que dejó cosas afuera**
 >
 > **Situación.** Tenés trabajo a medias y necesitás limpiar el árbol, pero el stash no se llevó todo. Es el problema 7 del mapa.
->
-> **Para qué.** Saber qué guarda `git stash` y qué no.
 >
 > **Necesitás.** Una carpeta nueva `lab_stash`.
 >
@@ -867,15 +905,18 @@ La condición usaba > en lugar de >=, así que un 6 (nota de
 aprobación) quedaba afuera del listado.
 ```
 
-> **Tip:** escribí en el tiempo verbal que prefiera tu equipo, pero **elegí uno y mantenelo** en todo el proyecto. En este material sugerimos el imperativo en español ("Agrega", "Corrige", "Elimina").
+> **Tip:** el tiempo verbal del mensaje lo define tu equipo.
+>
+> - **Elegí uno y mantenelo** en todo el proyecto.
+> - En este material sugerimos el imperativo en español ("Agrega", "Corrige", "Elimina").
 
-> **Tip de terminal:** con `git commit -m "Línea 1" -m "Cuerpo del mensaje"` los dos `-m` arman título y cuerpo sin abrir el editor.
+> **Tip de terminal:** podés escribir título y cuerpo sin abrir el editor.
+>
+> - `git commit -m "Línea 1" -m "Cuerpo del mensaje"`: el primer `-m` arma el título y el segundo el cuerpo.
 
 > **Ejercicio 2.8 · Elegí el mensaje**
 >
 > **Situación.** Corregiste `aprobados()` cambiando `>` por `>=` para que el 6 apruebe y ahora hay que commitearlo. Es el problema 8 del mapa.
->
-> **Para qué.** Escribir un mensaje que tu yo del futuro entienda.
 >
 > **Necesitás.** Un repo con un cambio pendiente en `notas.py` (puede ser cualquiera) y la convención de esta sección.
 >
@@ -1057,7 +1098,10 @@ sed -i 's/n >= minimo/n > minimo/' notas.py
 git commit -am "Simplifica aprobados"
 ```
 
-> **Ojo (macOS):** el `sed` de macOS pide un argumento distinto: `sed -i '' 's/n >= minimo/n > minimo/' notas.py`. Si no te querés pelear, abrí `notas.py` con un editor y cambiá `>=` por `>` a mano.
+> **Ojo (macOS):** el `sed` de macOS pide un argumento distinto.
+>
+> - Comando: `sed -i '' 's/n >= minimo/n > minimo/' notas.py`.
+> - Si no te querés pelear, abrí `notas.py` con un editor y cambiá `>=` por `>` a mano.
 
 Un par de commits más, como pasa en la vida real:
 
@@ -1124,9 +1168,12 @@ Ahí está: `>=` pasó a `>`. Confirmalo comparando con la versión que andaba:
 git diff a9b8c7d HEAD -- notas.py
 ```
 
-Mismo resultado, visto desde el primer commit hasta hoy. También podés buscar dentro del pager con `/minimo` y Enter.
+Mismo resultado, visto desde el primer commit hasta hoy. También podés buscar dentro del pager con `/minimo` y `Enter`.
 
-> **Tip:** si no sabés cuál commit rompió, `git bisect` hace búsqueda binaria automática sobre el historial. Se ve en "Para seguir aprendiendo"; para hoy alcanza con `log` y `show`.
+> **Tip:** si no sabés cuál commit rompió, hay una herramienta automática.
+>
+> - `git bisect` hace búsqueda binaria sobre el historial.
+> - Se ve en "Para seguir aprendiendo"; para hoy alcanza con `log` y `show`.
 
 ### 7.4 Arreglalo, primera forma: `revert`
 
@@ -1136,7 +1183,7 @@ Como el commit malo está en el medio del historial, y otros commits vinieron de
 git revert 5c4d3b2
 ```
 
-Se abre el editor con `Revert "Simplifica aprobados"`. `:wq` y Enter.
+Se abre el editor con `Revert "Simplifica aprobados"`. `:wq` y `Enter`.
 
 ```bash
 python3 notas.py
@@ -1410,8 +1457,9 @@ Todos retoman el problema del módulo: volver atrás sin perder trabajo. Cada un
 | Guardar cambios a medias | `git stash push -m "<nombre>"` |
 | Ver el cajón / recuperar | `git stash list` / `git stash pop` |
 
-**Pager `less`:** `q` salir, `/texto` buscar, `n` siguiente, `espacio` página, `g`/`G` inicio/fin.
-**Vim al pasar:** `i` insertar, `Esc` volver, `:wq` guardar y salir, `:q!` salir sin guardar.
+
+**Pager `less`:** <kbd>q</kbd> salir, `/texto` buscar, <kbd>n</kbd> siguiente, `Espacio` página, <kbd>g</kbd>/<kbd>G</kbd> inicio/fin.
+**Vim al pasar:** <kbd>i</kbd> insertar, `Esc` volver, `:wq` guardar y salir, `:q!` salir sin guardar.
 
 ## 10. Soluciones
 

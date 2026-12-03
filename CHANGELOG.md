@@ -3,6 +3,20 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: pulido visual, contrato de evaluación y fichas docentes
+
+- Ejercicios: se quitó la línea "Para qué"; cada ejercicio muestra una etiqueta mini con su número y debajo el título.
+- Teclas: cada tecla de un atajo se dibuja en su propio recuadro (`Ctrl` + `C`). Los comandos de Vim con dos puntos tienen un estilo violeta propio, distinto de una tecla.
+- Vim: etiquetas de color para los modos (Normal azul, Insertar verde, Comando naranja, Visual violeta) y ventanas de Vim con barra de modo.
+- Recuadros de tips, advertencias y pistas con ítems (una idea por viñeta).
+- Índices al comienzo de cada PDF: ejercicios, advertencias, tips, tips de terminal, tips de Vim, pistas, analogías y notas.
+- Diagramas: gráficos según la necesidad (`gitGraph` para historiales, `sequenceDiagram` para push y pull, `stateDiagram` para modos, `flowchart` para decisiones); se eliminaron los diagramas repetidos.
+- Texto con sangría de primera línea.
+- Módulo 4: nuevo problema de arranque (un proyecto heredado sin README, con una ruta absoluta que falla primero) para que no se parezca al del Módulo 1.
+- Nuevo documento para alumnos: Contrato de trabajo y evaluación (qué se espera, qué se evalúa, rúbrica, qué hacemos si pasa algo).
+- Guía docente: capítulo de contrato y evaluación, y fichas para registrar situaciones nuevas; plantilla de issue "Situación docente nueva".
+- Banco de dudas: sección para sumar entradas propias.
+
 ## 2026-12-02: documentos para el aval y para contribuir
 
 - `CONTRIBUTING.md` y plantillas de issue (duda nueva, error en el material) y de pull request, para que la cátedra y los ayudantes propongan cambios.

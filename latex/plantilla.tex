@@ -14,6 +14,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{fvextra}
 \usepackage{needspace}
+\usepackage{xstring}
 \usepackage{longtable,booktabs,array,calc}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -36,11 +37,12 @@
 \hypersetup{colorlinks=true,urlcolor=acento!80!black,linkcolor=acento!80!black,
   pdftitle={$title$},pdfauthor={$autor$},pdfsubject={$materia$ · $carrera$}}
 
-\setlength{\parindent}{0pt}
+\setlength{\parindent}{1.5em}
+\usepackage{indentfirst}
 \widowpenalty=10000
 \clubpenalty=10000
 \raggedbottom
-\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parskip}{2pt plus 1pt}
 \setlist{itemsep=2pt,topsep=3pt}
 \providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
@@ -91,25 +93,56 @@
 
 
 % Ejercicio: caja con barra de título, aireada
-\newtcolorbox{ejercicio}[1]{enhanced,breakable,colback=cexer!4,colframe=cexer,boxrule=0.8pt,arc=5pt,
+\newtcolorbox{ejercicio}[2]{enhanced,breakable,colback=cexer!4,colframe=cexer,boxrule=0.8pt,arc=5pt,
   left=12pt,right=12pt,top=8pt,bottom=10pt,colbacktitle=cexer,coltitle=white,
-  fonttitle=\bfseries\large,title={\faPencil*\hspace{6pt}#1},toptitle=3pt,bottomtitle=3pt,
+  fonttitle=\bfseries\large,
+  title={{\scriptsize\bfseries\MakeUppercase{\faPencil*\ Ejercicio #1}}\par\vspace{1pt}#2},
+  toptitle=3pt,bottomtitle=3pt,
+  add to list={lejer}{tcolorbox},list text={Ejercicio #1 · #2},
   before skip=14pt,after skip=14pt,
-  before upper={\setlength{\parskip}{7pt}\setlist{itemsep=5pt,topsep=4pt}}}
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\setlist{itemsep=5pt,topsep=4pt}}}
+
+
+% Teclas del teclado: una caja por tecla
+\newcommand{\tecla}[1]{\mbox{\tcbox[on line,colback=white,colframe=black!60,boxrule=0.5pt,arc=2.5pt,
+  boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,
+  borderline south={1.3pt}{0pt}{black!60},fontupper=\ttfamily\small\bfseries\color{black!80}]{#1}}}
+\newcommand{\sumatecla}{\,{\footnotesize\color{gris}+}\,}
+% Comando de Vim (con dos puntos): violeta, distinto de una tecla
+\newcommand{\vimcmd}[1]{\mbox{\tcbox[on line,colback=violet!9,colframe=violet!65,boxrule=0.5pt,arc=1pt,
+  boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,fontupper=\ttfamily\small\color{violet!55!black}]{#1}}}
+% Modos de Vim: etiquetas de color
+\definecolor{vimnormal}{HTML}{1D4ED8}\definecolor{viminsertar}{HTML}{15803D}
+\definecolor{vimcomando}{HTML}{C2410C}\definecolor{vimvisual}{HTML}{7E22CE}
+\newcommand{\modo}[2]{\mbox{\tcbox[on line,colback=#1,colframe=#1,boxrule=0pt,arc=7pt,
+  boxsep=0pt,left=5pt,right=5pt,top=1.5pt,bottom=1.5pt,fontupper=\sffamily\bfseries\scriptsize\color{white}]{\MakeUppercase{#2}}}}
+% Ventana de Vim con barra de modo de color al pie
+\newtcolorbox{ventanavim}[3][]{enhanced,breakable,arc=4pt,boxrule=1pt,colframe=violet!70,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  colback=fondoterm,coltext=textoterm,colbacktitle=violet!70!black,coltitle=white,fonttitle=\scriptsize\sffamily,
+  title={\botones\hspace{6pt}Vim},colbacklower=#2,collower=white,fontlower=\ttfamily\bfseries\small,
+  drop fuzzy shadow=black!40,before skip=6pt,after skip=8pt,#1}
 
 % Recuadros
-\newtcolorbox{recuadro}[3]{enhanced,breakable,colback=#1!7,colframe=#1,boxrule=0pt,leftrule=4pt,arc=4pt,
+\newtcolorbox{recuadro}[5]{enhanced,breakable,colback=#1!7,colframe=#1,boxrule=0pt,leftrule=4pt,arc=4pt,
   left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=6pt,after skip=8pt,
   overlay unbroken and first={\node[anchor=north west,text=#1] at ([xshift=8pt,yshift=-5pt]frame.north west) {\large #2};},
-  left=30pt,before upper={\setlength{\parskip}{5pt}}}
+  left=30pt,add to list={#3}{tcolorbox},list text={#4},
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlist{itemsep=3pt,topsep=3pt}}}
 \colorlet{cwarn}{red!75!black}\colorlet{ctip}{green!55!black}\colorlet{cterm}{blue!70!black}
 \colorlet{cvim}{violet}\colorlet{chint}{orange!85!black}\colorlet{cidea}{magenta!70!black}
 \colorlet{cnote}{gray!80!black}\colorlet{cexer}{teal!70!black}\colorlet{cteach}{cyan!60!black}
 
+\newcommand{\indice}[2]{\tcblistof[\subsection*]{#1}{#2}}
 $for(header-includes)$
 $header-includes$
 $endfor$
 $highlighting-macros$
+
+\makeatletter
+\renewcommand\numberline[1]{}
+\makeatother
+\setcounter{tocdepth}{1}
+\usepackage{etoolbox}
 
 \begin{document}
 
@@ -156,6 +189,21 @@ $highlighting-macros$
 \vfill
 {\footnotesize\color{gris} Material complementario de cátedra de uso libre · Licencia CC BY-SA 4.0 · Fuente y cambios: \url{$repo$}\par}
 \end{titlepage}
+
+\clearpage
+{\noindent\Large\bfseries\color{tinta}Contenido\par\vspace{2pt}{\color{acento}\hrule height 1.2pt}\vspace{6pt}}
+\begingroup\makeatletter\let\seccionoriginal\section\def\section{\@ifstar\@gobble\@gobble}\makeatother
+\tableofcontents
+\endgroup
+$if(tiene_lejer)$\indice{lejer}{Índice de ejercicios}$endif$
+$if(tiene_lwarn)$\indice{lwarn}{Índice de advertencias}$endif$
+$if(tiene_ltip)$\indice{ltip}{Índice de tips}$endif$
+$if(tiene_lterm)$\indice{lterm}{Índice de tips de terminal}$endif$
+$if(tiene_lvim)$\indice{lvim}{Índice de tips de Vim}$endif$
+$if(tiene_lhint)$\indice{lhint}{Índice de pistas}$endif$
+$if(tiene_lidea)$\indice{lidea}{Índice de analogías}$endif$
+$if(tiene_lnote)$\indice{lnote}{Índice de notas}$endif$
+\clearpage
 
 $body$
 

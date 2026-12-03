@@ -17,6 +17,7 @@ etiqueta() {
     04) echo "Módulo 4|D97706" ;;
     05) echo "Guía docente|0F766E" ;;
     06) echo "Banco de dudas|BE185D" ;;
+    07) echo "Contrato y evaluación|0369A1" ;;
     *)  echo "Cuadernillo|2563EB" ;;
   esac
 }
@@ -30,7 +31,7 @@ archivos=("$@")
 for md in "${archivos[@]}"; do
   base="$(basename "$md" .md)"
   IFS='|' read -r etq color <<<"$(etiqueta "${base:0:2}")"
-  pandoc "$md" -f gfm+yaml_metadata_block -t latex -s \
+  sed -E 's/^```vim +(normal|insertar|comando|visual)[[:space:]]*$/```vim-\1/' "$md" | pandoc -f gfm+yaml_metadata_block -t latex -s \
     --template latex/plantilla.tex --lua-filter latex/filtros.lua \
     --syntax-highlighting=breezedark --columns=50 \
     -V etiqueta="$etq" -V color="$color" -V assets="$PWD/latex/assets" \

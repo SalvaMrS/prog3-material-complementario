@@ -16,7 +16,24 @@ Está escrita para quien atiende las consultas (docente, JTP o ayudante) y para 
 
 ### 1.1. Cómo está organizada
 
-La guía responde a las dos preguntas de arriba. Para **dictar cada módulo**: secciones 2 y 3, checklists previas; secciones 4 a 7, un capítulo por módulo (plan minuto a minuto de la clase de consulta con los ejercicios de cada momento, guion de live coding, énfasis, errores típicos, señales de alarma, cierre y ajustes de tiempo). Para **resolver las dudas de cada alumno**: sección 8, atención de consultas (el capítulo central: protocolo, preguntas diagnósticas, escalera de ayuda y registro); sección 9, manual de situaciones, para buscar cuando algo se tuerce; sección 10, inseguridades de los estudiantes. Secciones 11 a 14: errores del docente, evaluación formativa, IA y registro docente. Sección 15: anexos.
+La guía responde a las dos preguntas de arriba. Para **dictar cada módulo**:
+
+- Secciones 2 y 3: checklists previas.
+- Secciones 4 a 7: un capítulo por módulo (plan minuto a minuto de la clase de consulta con los ejercicios de cada momento, guion de live coding, énfasis, errores típicos, señales de alarma, cierre y ajustes de tiempo).
+
+Para **resolver las dudas de cada alumno**:
+
+- Sección 8: atención de consultas (el capítulo central: protocolo, preguntas diagnósticas, escalera de ayuda y registro).
+- Sección 9: manual de situaciones, para buscar cuando algo se tuerce.
+- Sección 10: inseguridades de los estudiantes.
+
+El resto:
+
+- Secciones 11 y 12: errores del docente y evaluación formativa.
+- Sección 13: contrato de trabajo y evaluación.
+- Secciones 14 y 15: IA y registro docente.
+- Sección 16: fichas para tus propias situaciones.
+- Sección 17: anexos.
 
 Recuadros: **Énfasis** (lo que no puede faltar), **Tiempo** (reloj y dónde recortar), **Decí** (frases para el aula), **Checklist** (para tildar), **Situación** (algo que pasa y cómo resolverlo), **Inseguridad** (lo que dice o piensa un estudiante) y **Respuesta sugerida** (qué contestar).
 
@@ -24,7 +41,9 @@ Los ejercicios se citan como en los cuadernillos: **1.3** es el ejercicio interc
 
 ### 1.2. El contexto en dos líneas
 
-Unos 15 estudiantes de 3.er cuatrimestre de la TUIA (FCEIA, UNR), en las clases de consulta de Programación 3. Programan en Python, vieron la terminal y Git en primer año y casi no los usan. **No hay servidor**: cada uno trabaja en su compu (Windows, Linux o macOS) o en una del laboratorio. Cuatro módulos, cada uno dictado en una clase de consulta de 90 minutos en las semanas 2, 4, 6 y 8, ninguna en semana de parcial, con consultas aplicadas en el medio.
+Unos 15 estudiantes de 3.er cuatrimestre de la TUIA (FCEIA, UNR), en las clases de consulta de Programación 3. Programan en Python, vieron la terminal y Git en primer año y casi no los usan.
+
+**No hay servidor**: cada uno trabaja en su compu (Windows, Linux o macOS) o en una del laboratorio. Cuatro módulos, cada uno dictado en una clase de consulta de 90 minutos en las semanas 2, 4, 6 y 8, ninguna en semana de parcial, con consultas aplicadas en el medio.
 
 | Sem. | Módulo | Problema de arranque | Cuadernillo |
 |---|---|---|---|
@@ -75,14 +94,14 @@ Lo que sigue lleva unas cuatro a seis horas repartidas en dos o tres semanas. Ha
 > - [ ] ¿Hay proxy o firewall para `github.com`, `pypi.org` o `astral.sh`? Probar `uv add rich` y un `git clone`.
 > - [ ] `git commit` sin `-m` en el laboratorio: ¿abre Vim, nano o Notepad?
 > - [ ] Wi-Fi de invitado y alargues: quince notebooks con 40 % de batería es un clásico.
-> - [ ] Herramienta de teclas instalada y sabés pausarla (anexo 15.2); probado todo **con el proyector real**, desde la última fila.
+> - [ ] Herramienta de teclas instalada y sabés pausarla (anexo 17.2); probado todo **con el proyector real**, desde la última fila.
 
 > **Checklist:** estudiantes y repositorios (tarea de la semana 1)
 >
 > - [ ] Cuenta de GitHub con un mail que lean y **verificación en dos pasos activada con tiempo**, con los códigos de recuperación guardados. Si se activa el día de la consulta del Módulo 3, se pierde media clase.
 > - [ ] Usuario enviado por formulario (para armar parejas e invitar colaboradores). Opcional: `gh` instalado.
 > - [ ] `tp-biblioteca` (o el TP real) publicado con sus problemas intactos y probado desde cero en Windows y Linux.
-> - [ ] Scripts de escenarios del anexo 15.3 probados en tu máquina.
+> - [ ] Scripts de escenarios del anexo 17.3 probados en tu máquina.
 
 ## 3. Antes de cada clase: checklist de 10 minutos
 
@@ -94,7 +113,7 @@ Llegá diez minutos antes. Parece mucho; es lo que separa una clase que arranca 
 > 2. [ ] Herramienta de teclas abierta y visible abajo a un costado. Pausada si vas a escribir una contraseña.
 > 3. [ ] Notificaciones silenciadas (mail, chat, actualizaciones del sistema). Nadie necesita ver tu WhatsApp proyectado.
 > 4. [ ] Una carpeta limpia para la demo (`~/demo-moduloN`), sin restos de la vez anterior.
-> 5. [ ] Escenarios preparados si el módulo los usa (conflicto, bug escondido, remoto local): ver anexo 15.3.
+> 5. [ ] Escenarios preparados si el módulo los usa (conflicto, bug escondido, remoto local): ver anexo 17.3.
 > 6. [ ] Conexión a internet probada: `git ls-remote https://github.com/git/git HEAD` y `uv pip install --dry-run rich` (o simplemente abrir pypi.org).
 > 7. [ ] Pizarrón con el problema de arranque y la hora de cada momento; tarjetas repartidas; este apunte abierto en otra pantalla.
 
@@ -119,7 +138,7 @@ Producto de la consigna: encuesta diagnóstica completa y el proyecto, armado en
 | 12-20 | Diagnóstico | Encuesta diagnóstica por QR, individual | -- |
 | 20-30 | Live coding 1 | `ModuleNotFoundError` a propósito; `venv` en 3 minutos | 1.3 en voz alta, antes y después de activar |
 | 30-42 | Live coding 2 | `uv init`, `uv add rich`, `uv run`; `.gitignore`; `init`, `add`, `commit` | 1.2 a mano alzada antes de abrir el `.gitignore`; 1.6 como predicción antes del `git status` |
-| 42-47 | Vim al pasar | `git commit` sin `-m`: `i`, `Esc`, `:wq`, `:q!` | 1.7 todos a la vez, en su máquina |
+| 42-47 | Vim al pasar | `git commit` sin `-m`: <kbd>i</kbd>, `Esc`, `:wq`, `:q!` | 1.7 todos a la vez, en su máquina |
 | 47-75 | Parejas | Uno dicta, otro escribe; rotan cada 10 minutos | 1.5, después graduados 3 y 5, después el desafío |
 | 75-82 | Prueba de fuego | Borrar `.venv` y reconstruir frente a otra pareja | 1.8 |
 | 82-90 | Cierre | Ronda, bitácora (primer commit), ticket | -- |
@@ -206,7 +225,7 @@ git commit -a
 
 Se abre Vim. Dejá que la clase vea la pantalla un segundo, en silencio.
 
-> **Decí:** "Esto le pasa a todo el mundo la primera vez. No está colgado: es un editor que tiene modos. Ahora estoy en modo normal: las teclas son órdenes, no letras. Miren la ventana de teclas: aprieto `i` y paso a modo inserción. Escribo el mensaje. `Esc` para volver al modo normal. `:wq` es *write* y *quit*."
+> **Decí:** "Esto le pasa a todo el mundo la primera vez. No está colgado: es un editor que tiene modos. Ahora estoy en modo **Normal**: las teclas son órdenes, no letras. Miren la ventana de teclas: aprieto <kbd>i</kbd> y paso al modo **Insertar**. Escribo el mensaje. `Esc` para volver al modo **Normal**. `:wq` es *write* y *quit*."
 
 Después mostrá la salida de emergencia: otro cambio, `git commit -a`, `Esc`, `:q!`, y leé el mensaje `Aborting commit due to empty commit message.`
 
@@ -247,7 +266,7 @@ Salen de las soluciones del cuadernillo 01. Anticiparlos te deja preguntar en lu
 | 1.3 | Crear el entorno y olvidarse de activarlo; luego `ModuleNotFoundError` | "¿Qué Python estás usando? ¿Ves el `(.venv)`?" |
 | 1.5 | Agregar `.env` al `.gitignore` después del commit y creer que alcanza | "¿Qué muestra `git log -- .env`?" |
 | 1.6 | Confundir ` M` (sin preparar) con `M ` (en staging) en `--short` | "¿Qué significa cada columna?" |
-| 1.7 | `:wq` escrito en modo inserción (queda en el texto); `:q` sin `!` da `E37` | "¿En qué modo estás? Mirá la última línea" |
+| 1.7 | `:wq` escrito en modo **Insertar** (queda en el texto); `:q` sin `!` da `E37` | "¿En qué modo estás? Mirá la última línea" |
 | 1.8 | Correr `rm -rf .venv` desde otra carpeta | "`pwd` primero: ¿dónde estás parado?" |
 | Grad. 3 | `git add .` sin mirar `status` y meter algo de más | "¿Qué va a entrar en el commit?" |
 | Desafío | Copiar el `.venv` a la otra máquina, o commitear `pyproject.toml` sin `uv.lock` | "¿Qué viajó y qué no?" |
@@ -347,7 +366,7 @@ git diff --staged
 
 Hacé que **predigan** qué muestra el segundo `git diff` (vacío). La sorpresa enseña más que la explicación.
 
-**Paso 3. El commit que rompe (min 20).** Pasá al escenario `tp_notas` de la sección 7 del cuadernillo, o tené preparado uno con el script del anexo 15.3. Lo importante: un commit con mensaje inocente que rompe `promedio`.
+**Paso 3. El commit que rompe (min 20).** Pasá al escenario `tp_notas` de la sección 7 del cuadernillo, o tené preparado uno con el script del anexo 17.3. Lo importante: un commit con mensaje inocente que rompe `promedio`.
 
 ```bash
 git log --oneline
@@ -431,7 +450,7 @@ git log --oneline --graph --all
 
 ### 5.9. Si sobra o falta tiempo
 
-**Si sobra:** `git bisect` en vivo con el escenario del anexo 15.3 (diez commits, uno rompe el test). Es un momento "magia" que engancha a los adelantados. O `git reflog` para rescatar un `reset --hard`.
+**Si sobra:** `git bisect` en vivo con el escenario del anexo 17.3 (diez commits, uno rompe el test). Es un momento "magia" que engancha a los adelantados. O `git reflog` para rescatar un `reset --hard`.
 
 **Si falta:** recortá `stash` y el segundo merge. El orden de prioridad es: `log` y `diff`, después `revert` y `restore`, después ramas. Si se perdió la clase de consulta entera por paro o feriado, el Módulo 2 se reduce al cuadernillo y a la consulta aplicada de la semana 5.
 
@@ -517,7 +536,7 @@ git log --oneline --graph
 
 > **Decí:** "El PR no es un trámite: es una conversación sobre el código. La descripción es para alguien que no estuvo en mi cabeza cuando lo escribí."
 
-**Paso 4. Un conflicto, mostrado rápido (min 27).** No hace falta resolverlo entero en el live coding: la práctica lo hace en parejas. Mostrá solo los marcadores con el escenario del anexo 15.3 (`conflicto.sh`), que queda listo en un segundo.
+**Paso 4. Un conflicto, mostrado rápido (min 27).** No hace falta resolverlo entero en el live coding: la práctica lo hace en parejas. Mostrá solo los marcadores con el escenario del anexo 17.3 (`conflicto.sh`), que queda listo en un segundo.
 
 ```bash
 bash conflicto.sh ~/demo-conflicto
@@ -850,7 +869,11 @@ Muchas dudas llegan fuera del horario, casi siempre la noche anterior a una entr
 >
 > No lo abras para arreglarlo. Respondé con la plantilla de buena consulta y una pregunta diagnóstica de la sección 8.2. Si a la segunda vuelta sigue trabado, invitalo a la próxima clase de consulta con la pantalla abierta.
 
-> **Ojo:** si en una consulta aparece una clave, un token o una contraseña (en un `.env` pegado, en una captura, en un repositorio público), avisá de inmediato y en privado, pedí que la revoque y no la reproduzcas en la respuesta pública.
+> **Ojo:** si en una consulta aparece una clave, un token o una contraseña (en un `.env` pegado, una captura o un repositorio público):
+>
+> - Avisá de inmediato y en privado.
+> - Pedí que la revoque.
+> - No la reproduzcas en la respuesta pública.
 
 ### 8.6. Remitir al banco de dudas
 
@@ -858,7 +881,7 @@ El **Banco de dudas (06)** es el material del alumno para resolver problemas sol
 
 - **Que aprenda a buscar su error ahí.** Antes de dar la respuesta, preguntá: "¿lo buscaste en el banco de dudas?". Si no, buscalo **con** él: copiar la última línea del error y buscarla en el PDF (`Ctrl+F`). La segunda vez lo va a hacer solo.
 - **Si la duda está**, la respuesta es el número de entrada: "es la 14". Después, protocolo normal para verificar que la entrada alcanzó.
-- **Si la duda no está**, es una buena noticia: el material tiene un hueco. Se redacta una entrada nueva (síntoma con el mensaje textual, causa, pasos para resolverla, cómo evitarla), se agrega al banco en una rama y queda registrada en el `CHANGELOG.md` del repositorio, como cualquier otro cambio (sección 14.2).
+- **Si la duda no está**, es una buena noticia: el material tiene un hueco. Se redacta una entrada nueva (síntoma con el mensaje textual, causa, pasos para resolverla, cómo evitarla), se agrega al banco en una rama y queda registrada en el `CHANGELOG.md` del repositorio, como cualquier otro cambio (sección 15.2).
 - **Si la entrada existía pero no sirvió**, también se corrige: el mensaje estaba distinto, faltaba el caso de Windows, el paso era ambiguo.
 
 Así cada consulta alimenta el material, y el material le ahorra consultas a la cohorte siguiente. Es el ciclo de mejora de la investigación-acción: diagnosticar (la planilla), intervenir (la entrada nueva), reflexionar (¿bajaron las consultas sobre ese tema?) y reformular.
@@ -875,7 +898,7 @@ Una fila por consulta. Una planilla compartida entre docentes y ayudantes, en un
 | 2026-04-22 | 3 | Push rechazado, `non-fast-forward` | No hizo `pull` antes de empezar | 7 | 2 | Sí, pero no lo buscó |
 | 2026-04-22 | 3 | Conflicto en `notas.py` tras `pull` | Los dos editaron la misma función | 12 | 3 | No: entrada nueva |
 
-Lo que se mira al final de cada mes, y lo que pasa al registro docente (sección 14):
+Lo que se mira al final de cada mes, y lo que pasa al registro docente (sección 15):
 
 - Las tres causas más frecuentes y si están en el banco.
 - Los minutos totales en problemas de entorno (es el indicador de línea de base del checklist de la sección 2).
@@ -942,7 +965,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 > **Situación:** Vim lo atrapó y está apretando teclas al azar.
 
 1. "Soltá el teclado un segundo." Después `Esc` dos o tres veces, `:q!` y `Enter`.
-2. Si estaba en un commit, se aborta: repetir con `i`, mensaje, `Esc`, `:wq`. Si dice `recording @q`, `q` lo corta.
+2. Si estaba en un commit, se aborta: repetir con <kbd>i</kbd>, mensaje, `Esc`, `:wq`. Si dice `recording @q`, <kbd>q</kbd> lo corta.
 3. Si no quiere Vim nunca más: `git config --global core.editor "nano"` (o `"code --wait"`, `"notepad"`). Es legítimo.
 
 > **Situación:** no puede entrar a GitHub porque perdió el segundo factor.
@@ -960,7 +983,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 > **Situación:** se cae internet en el aula (o no hay Wi-Fi para todos).
 
 1. M1 y M2 funcionan casi enteros sin red: Git es local; si `uv` ya bajó un paquete, `uv add --offline rich` usa la caché.
-2. M3: remoto local con `git init --bare` en una carpeta compartida o pendrive (anexo 15.3). Los PR quedan para la consulta siguiente.
+2. M3: remoto local con `git init --bare` en una carpeta compartida o pendrive (anexo 17.3). Los PR quedan para la consulta siguiente.
 3. M4: el repo de práctica viaja por pendrive (es una carpeta con su `.git`).
 
 > **Situación:** en el aula hay Windows, macOS y Linux mezclados y cada uno ve algo distinto.
@@ -1017,7 +1040,7 @@ No se lee de corrido: se busca. Regla general: **primero el estudiante lee el me
 
 1. Sin sospecha ni sermón: "¿qué esperás que haga? ¿qué pasa con tus cambios?".
 2. Si no sabe, que lo pruebe primero en una carpeta de prueba.
-3. Que lo anote en la bitácora según la guía de IA (sección 13): la decisión tiene que ser suya.
+3. Que lo anote en la bitácora según la guía de IA (sección 14): la decisión tiene que ser suya.
 
 > **Situación:** una pareja no funciona: uno hace todo y el otro mira el celular, o discuten, o uno corrige con mala onda.
 
@@ -1147,7 +1170,7 @@ Muchas de estas frases no se dicen en voz alta: aparecen en el ticket de salida,
 
 > **Respuesta sugerida:** "Un conflicto es Git preguntándote '¿cuál de las dos querés?'. No es un error tuyo. Y `git merge --abort` vuelve todo como estaba."
 >
-> *Acción:* el ejercicio 3.7, o el script `conflicto.sh` del anexo 15.3, resuelto tres veces seguidas: a la tercera es rutina.
+> *Acción:* el ejercicio 3.7, o el script `conflicto.sh` del anexo 17.3, resuelto tres veces seguidas: a la tercera es rutina.
 
 > **Inseguridad:** "Vim es para genios. Nunca lo voy a usar."
 
@@ -1227,7 +1250,11 @@ git log --stat -5
 
 > **Énfasis:** el historial muestra el proceso, no el talento. Un equipo con commits torpes pero frecuentes y honestos está mucho mejor que uno con un único commit perfecto. Mirá la tendencia, no la foto.
 
-> **Ojo:** cero commits de alguien no prueba que no trabajó (pudo dictar, programar en pareja o commitear desde la cuenta del otro). Antes de concluir, preguntá. Para eso está `Co-authored-by:`.
+> **Ojo:** cero commits de alguien no prueba que no trabajó.
+>
+> - Pudo dictar, programar en pareja o commitear desde la cuenta del otro.
+> - Antes de concluir, preguntá.
+> - Para eso está `Co-authored-by:`.
 
 ### 12.2. Rúbrica breve de tres niveles
 
@@ -1253,11 +1280,132 @@ Fórmula que funciona:
 
 > **Decí:** "Vi que [algo concreto que hizo bien]. Eso sirve porque [por qué importa]. Para el próximo, probá [un paso concreto]. ¿Te parece?"
 
-## 13. Uso de IA en el aula
+## 13. Contrato de trabajo y evaluación
+
+Este capítulo es la versión para el equipo docente de **Contrato de trabajo y evaluación (07)**, que es el documento que reciben los estudiantes. Acá figura lo mismo con el "cómo" agregado: qué mirar, cómo devolver y qué hacer cuando algo se tuerce.
+
+Leé primero el 07: lo que prometés en esta guía tiene que coincidir con lo que el estudiante leyó. La rúbrica transversal por criterio ya está en la sección 12.2; acá se la baja a cada módulo.
+
+### 13.1. Qué se pretende que el estudiante sepa y pueda hacer
+
+No se busca que memorice comandos. Se busca que pueda resolver, con sus manos, la situación que abrió cada módulo. Cada resultado esperado tiene un verbo que se puede observar y una evidencia que lo muestra.
+
+| Módulo | Resultado esperado (al terminar, el estudiante...) | Evidencia |
+|---|---|---|
+| **Referencia rápida (00)** | Se mueve por carpetas con la terminal y sale de Vim sin ayuda. | Observación en la consulta: abre, edita y cierra un archivo con Vim. |
+| **Módulo 1** | Crea un entorno virtual, reconstruye uno borrado y justifica qué se versiona y qué no. | Repositorio con al menos tres commits legibles y el entorno reconstruido en la consulta. |
+| **Módulo 2** | Lee un historial, compara versiones, recupera una que andaba y prueba una idea en una rama antes de integrarla. | Repositorio con commits claros, una versión recuperada y una rama integrada. |
+| **Módulo 3** | Publica cambios en GitHub, revisa un pull request y resuelve un conflicto conversando con su pareja. | Un PR propio revisado, uno ajeno revisado y un conflicto resuelto. |
+| **Módulo 4** | Reproduce un proyecto ajeno, diagnostica el primer error con una hipótesis y propone una mejora con un PR. | Proyecto corriendo en su máquina, diario de errores y un PR con descripción y pasos para probarlo. |
+
+### 13.2. Qué se evalúa y qué no
+
+La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. El material complementario no tiene nota propia.
+
+- **Se evalúa el razonamiento y el proceso**: qué probó, qué esperaba y qué aprendió cuando no salió.
+- **Se evalúa la evolución**: la referencia es el estudiante unas semanas antes, no su compañero.
+- **No se penaliza el error**: un error leído, explicado y corregido vale más que un comando acertado de casualidad.
+- **No se evalúa la velocidad ni la memoria**: la referencia rápida y el banco de dudas están para usarse.
+- **No se usa para vigilar**: la bitácora se lee para ajustar la enseñanza, no para juzgar a la persona.
+
+Si la cátedra incorporó el ejercicio de Git en un TP, el historial de commits de ese TP sigue la regla de la sección 12.1: peso bajo, y se mira la tendencia.
+
+### 13.3. Instrumentos y evidencias
+
+Las cinco evidencias valen aunque no estén perfectas. Ninguna alcanza sola: se cruzan.
+
+| Instrumento | Qué muestra | Cuándo se mira |
+|---|---|---|
+| Historial de commits | Frecuencia, autoría, mensajes y decisiones de ramas | Entre consultas, sobre un clon del repo |
+| Ejercicios | Qué subproblemas resolvió y con qué estrategia | Durante la práctica en parejas |
+| Bitácora | Hipótesis, pruebas, lo que descartó y por qué | Al cierre de cada módulo |
+| Ticket de salida | Una cosa aprendida y una confusa | Al final de cada consulta |
+| Observación en la consulta | Cómo lee un error y qué pregunta antes de actuar | Mientras recorrés las parejas |
+
+Anotá lo observado en la planilla de la sección 8.7 o en el registro de la sección 15.1. Una frase concreta vale más que una impresión general.
+
+### 13.4. Rúbrica de tres niveles, por módulo
+
+Los niveles son **en proceso**, **logrado** y **autónomo**. Estar en proceso es el punto de partida normal de casi todos: describe un recorrido, no una etiqueta.
+
+| Módulo | En proceso | Logrado | Autónomo |
+|---|---|---|---|
+| Módulo 1 | Instala y activa el entorno siguiendo la receta del cuadernillo. | Borra y reconstruye el entorno con un comando; su `.gitignore` deja afuera `.venv`. | Diagnostica por qué un entorno ajeno no arma y explica qué conviene versionar. |
+| Módulo 2 | Hace commits sueltos y usa `restore` o `revert` con ayuda. | Lee `log` y `diff` antes de volver atrás y elige la forma de deshacer según el caso. | Usa ramas para probar ideas, escribe mensajes que otro entiende y explica por qué no usó `reset`. |
+| Módulo 3 | Publica y trae cambios con ayuda. | Abre un PR con descripción, revisa el de otro y resuelve un conflicto hablando con su pareja. | Coordina al equipo, deja comentarios que enseñan y evita secretos en el repositorio sin que se lo recuerden. |
+| Módulo 4 | Sigue el método con ayuda y anota los errores. | Anota error textual, hipótesis y prueba antes de arreglar; deja el proyecto reproducible. | Mejora el README hasta que otra pareja lo sigue sin ayuda y propone un PR justificado. |
+
+Para la referencia rápida (00) alcanza con la observación: en proceso si necesita la guía para salir de Vim, logrado si sale solo, autónomo si ayuda a otro sin tomarle el teclado.
+
+### 13.5. Cómo dar devoluciones
+
+La regla general está en la sección 12.3. Para que sea ágil, usá una plantilla de tres líneas:
+
+1. **Lo que vi:** un hecho concreto, sin adjetivos ("hiciste cuatro commits en tres días").
+2. **Por qué sirve:** qué ganó el proyecto o él con eso ("podés volver a cualquiera de esos puntos").
+3. **Próximo paso:** una sola cosa para probar ("el próximo mensaje, en imperativo y de menos de 50 caracteres").
+
+Dos reglas más:
+
+- **Un punto fuerte y un paso siguiente**, nunca una lista de defectos.
+- **Por escrito si es sobre un commit o un PR**, en el mismo lugar donde está el trabajo.
+
+### 13.6. Contrato de comportamiento de la clase de consulta
+
+Estos acuerdos valen para la clase de consulta, el foro y los repositorios compartidos. Son ocho, y cada uno viene con su porqué:
+
+| Acuerdo | Porqué |
+|---|---|
+| **Respeto, siempre** | Nadie se ríe de lo que otro no sabe: todos llegamos sabiendo cosas distintas. |
+| **Pedir ayuda sin vergüenza** | La consulta existe para eso, y preguntar temprano ahorra horas. |
+| **Manos en el teclado** | Cada uno escribe lo suyo: se aprende haciendo, no mirando cómo otro tipea. |
+| **El error es material de trabajo** | Leemos el mensaje en voz alta y probamos una hipótesis. |
+| **Honestidad sobre autoría y uso de IA** | Si usás un asistente, anotás qué te propuso, qué aceptaste y cómo lo verificaste. |
+| **Cuidado de los equipos y de los datos** | No se borran archivos ajenos ni se prueban comandos destructivos fuera de la carpeta de prueba. |
+| **Privacidad** | Se tapan claves, tokens, mails y datos personales antes de proyectar o sacar una captura. |
+| **Ritmo propio** | Cada módulo vale por sí solo y no todos llegan con el mismo recorrido ni con la misma compu. |
+
+#### Guion de 5 minutos para el primer día
+
+Leelo con tus palabras, de pie y sin apuro. Los tiempos son orientativos.
+
+1. **Apertura (30 segundos).** "Esto no tiene nota y nadie va a quedar expuesto. Les cuento cómo trabajamos para que ninguno tenga que adivinar las reglas."
+2. **Respeto y pedir ayuda (1 minuto).** "Nadie se ríe de lo que otro no sabe. Si se traban, levantan la tarjeta roja o preguntan: preguntar rápido ahorra horas."
+3. **Manos en el teclado y error como material (1 minuto).** "Cada uno escribe en su compu. Cuando algo falla, leemos el mensaje en voz alta y proponemos una hipótesis: ahí está lo que enseña."
+4. **Honestidad sobre autoría y uso de IA (1 minuto).** "Pueden usar un asistente. Lo que pido es que anoten qué les propuso, qué aceptaron y cómo lo comprobaron. La decisión tiene que ser de ustedes."
+5. **Cuidado de los equipos y de los datos (30 segundos).** "El laboratorio es de todos: no borren cosas ajenas ni prueben comandos destructivos fuera de su carpeta de prueba."
+6. **Privacidad (30 segundos).** "Antes de proyectar o sacar una captura, tapen claves, tokens, mails y datos personales. Una captura queda dando vueltas."
+7. **Cierre (30 segundos).** "¿Falta algún acuerdo? ¿Hay alguno que no puedan cumplir? Lo hablamos ahora." Después, repartí el 07 y pedí que lo lean en casa.
+
+Si alguien objeta un acuerdo, anotalo y respondé en la próxima consulta: un contrato que se puede discutir se cumple mejor.
+
+### 13.7. Qué se hace con tal situación
+
+Las situaciones del manual (sección 9) cuentan **cómo resolver**. Esta tabla fija **qué postura tomar** cuando afecta la evaluación o la convivencia.
+
+| Situación | Qué se hace | Qué se evita |
+|---|---|---|
+| **Faltó** | Decirle por dónde retomar: cada módulo es autosuficiente y el cuadernillo lo espera. | Pedirle que justifique la falta o hacerle repetir lo que se vio. |
+| **Se atrasó** | Recortar el objetivo ("hoy, si sale un commit entendido, es un éxito") y fijar un paso chico. | Comparar con el resto del grupo o sumarle tarea. |
+| **No tiene compu** | Reservar una máquina del laboratorio o armar pareja con rotación de teclado y `Co-authored-by:`. | Tratarlo como caso especial frente a la clase. |
+| **Usó IA sin entender** | Preguntar qué esperaba que hiciera el comando y probarlo juntos en una carpeta de prueba. | El sermón, la sospecha o pedirle que borre lo hecho. |
+| **Copió** | Hablarlo en privado, buscar juntos la solución y dejar registro de la autoría real. | Exponerlo ante el grupo o tratarlo como una falta moral. |
+| **Conflicto de pareja** | Intervenir con la regla ("cambien de rol cada 10 minutos") y, si persiste, rearmar parejas sin escena. | Tomar partido o discutir quién tiene razón. |
+| **Semana de parcial** | Si trae un problema real del TP, usarlo de problema de arranque; hacer el núcleo en 60 minutos. | Cargar tarea obligatoria esa semana. |
+| **Quiere ir más rápido** | Darle desafíos y ejercicios graduados; que ayude a otra pareja con las manos en los bolsillos. | Usarlo de ayudante permanente o dejarlo sin tarea. |
+| **Perdió su trabajo en el laboratorio** | Rehacer el proyecto de práctica en diez minutos con el cuadernillo y recordar `git push` después de cada paso desde el Módulo 3. | Culparlo o dar la clase por perdida para esa persona. |
+
+> **Nota:** si una situación no está en la tabla ni en el manual, no improvises en silencio.
+>
+> - Resolvela con las preguntas de la sección 16.7.
+> - Anotala en una ficha de la sección 16.
+> - Llevala al repositorio si puede servirle a otro docente.
+
+## 14. Uso de IA en el aula
 
 Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ingenuo y, además, contradictorio. La propuesta adopta una **guía de uso responsable** con tres reglas, que se presentan en el Módulo 1 y se recuerdan en cada uno.
 
-### 13.1. Las tres reglas
+### 14.1. Las tres reglas
 
 1. **Primero la hipótesis propia.** Antes de consultar, anotar en la bitácora qué se cree que pasó y qué se probó. Es el antídoto contra la ilusión de competencia.
 2. **Pedir pistas, no soluciones,** mientras se aprende la herramienta: que el asistente explique el error y sugiera qué verificar, pero que el comando lo decida y lo ejecute el estudiante. Cuando el procedimiento ya se domina, pedir la solución es legítimo.
@@ -1265,7 +1413,7 @@ Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ing
 
 > **Énfasis:** la guía parte de la confianza, no de la sospecha. No buscamos "cazar" a quien usa IA: buscamos que quien la usa siga pensando. La evidencia (Bastani et al., 2025; Prather et al., 2024) sugiere que el chat sin restricciones puede perjudicar el aprendizaje de quien se traba, y que las pistas evitan ese daño. Ninguno de los estudios trata de Git: presentalo como exploratorio.
 
-### 13.2. Qué permitir y qué no
+### 14.2. Qué permitir y qué no
 
 | Situación | ¿IA? | Cómo |
 |---|---|---|
@@ -1276,7 +1424,7 @@ Los estudiantes de una tecnicatura en IA usan asistentes. Prohibirlos sería ing
 | Ejecutar un comando que no se entiende | No | Primero entenderlo; si es destructivo, probarlo en una carpeta de prueba |
 | Escribir la bitácora | No | Es el registro del propio razonamiento |
 
-### 13.3. Prompts buenos y malos
+### 14.3. Prompts buenos y malos
 
 Mostralos en el Módulo 1 y dejalos publicados.
 
@@ -1290,15 +1438,15 @@ Mostralos en el Módulo 1 y dejalos publicados.
 
 > **Decí:** "Una buena pregunta a la IA tiene tres partes: qué intentaba hacer, qué pasó (el error textual) y qué creo que pasa. Y termina con qué tipo de ayuda quiero: pista o explicación."
 
-### 13.4. Cuando la IA se equivoca
+### 14.4. Cuando la IA se equivoca
 
 Es material excelente. Si alguien trae una respuesta incorrecta o peligrosa (`git push --force`, `sudo pip install`, `chmod 777`), proyectala con permiso y analizala con la clase: ¿qué hubiera pasado?, ¿cómo nos damos cuenta antes de ejecutarla?
 
-## 14. Registro docente e investigación-acción
+## 15. Registro docente e investigación-acción
 
 El material complementario es también una investigación-acción: diagnóstico, intervención, reflexión, reformulación. El registro docente es lo que convierte la experiencia en algo que se puede pensar y mejorar. Diez minutos después de cada clase, en caliente. Si lo dejás para mañana, mañana ya te olvidaste lo importante.
 
-### 14.1. Plantilla de registro post-clase
+### 15.1. Plantilla de registro post-clase
 
 Copiala en un archivo por clase de consulta (por ejemplo, `registro/2026-modulo1.md`, en un lugar privado, porque puede tener datos de estudiantes).
 
@@ -1320,7 +1468,7 @@ Qué cambio para la próxima: un cambio en el material (archivo, sección)
 
 > **Énfasis:** la sección más importante es "qué cambio para la próxima". Si no tiene un cambio concreto (un archivo, una sección, un minuto del plan), el registro es un diario, no una herramienta.
 
-### 14.2. Del registro al CHANGELOG del repositorio
+### 15.2. Del registro al CHANGELOG del repositorio
 
 Los cuadernillos viven en un repositorio público que registra cada cambio. El circuito es:
 
@@ -1339,13 +1487,351 @@ Ejemplo de entrada:
   pasa al paso principal (6 de 14 estudiantes con Windows se trabaron).
 ```
 
-> **Ojo:** el CHANGELOG es público. Nada de nombres, notas ni situaciones personales. "Un estudiante subió una clave" sí; quién, nunca.
+> **Ojo:** el CHANGELOG es público.
+>
+> - Nada de nombres, notas ni situaciones personales.
+> - "Un estudiante subió una clave" sí; quién, nunca.
 
 Así se practica con el material lo mismo que se enseña: historial legible, cambios justificados y revisión por pares. Es la mejor demostración de que el oficio se usa, no solo se predica.
 
-## 15. Anexos
+## 16. Tus propias situaciones: fichas para completar
 
-### 15.1. Frases útiles para el aula
+Ningún manual prevé todo lo que pasa en una clase de consulta. Este capítulo es para lo que no está escrito: te da un método para registrar una situación nueva y una vía para que, si sirve, llegue al material.
+
+Se completa a mano o en el archivo, durante el cuatrimestre. Un docente que anota lo que hace se vuelve mejor docente.
+
+### 16.1. Cuándo agregar una situación nueva
+
+Agregá una situación cuando se cumplan las tres condiciones:
+
+- **No está en el manual** de la sección 9 ni en la de inseguridades de la sección 10.
+- **No está en el banco de dudas (06)**, o está pero no alcanzó para resolverla.
+- **Es probable que se repita**, o te costó resolverla y no querés volver a improvisar.
+
+Si es un error técnico que se resuelve con un comando, es una duda para el banco. Si trata de personas, de aula o de evaluación, es una situación docente.
+
+### 16.2. Cómo registrarla
+
+Registrala el mismo día, en caliente, con una ficha de la sección 16.5. Son diez minutos y alcanzan tres reglas:
+
+- **Hechos antes que juicios**: qué pasó y qué dijo cada uno, no qué intención tenía.
+- **Sin datos personales**: ni nombres, ni usuarios de GitHub, ni rutas con el nombre de nadie.
+- **Con lo que no funcionó**: lo que probaste y falló es tan valioso como lo que anduvo.
+
+Cada consulta también va como una fila en la tabla de la sección 16.6 (o en la planilla de la sección 8.7).
+
+### 16.3. Cómo llevarla al repositorio
+
+El circuito sigue el de la sección 15.2 y el archivo `CONTRIBUTING.md`:
+
+1. **Abrí un issue** con la plantilla "Situación docente nueva": describí la situación, el contexto, qué probaste y qué funcionó. Sin nombres.
+2. **Si sirve a los estudiantes**, redactá una entrada nueva `D-NN` en el banco de dudas (06): síntoma textual, causa, pasos y cómo evitarla.
+3. **Si sirve a otros docentes**, proponé un cambio en esta guía (la sección 9 o la 10) en una rama y un pull request.
+4. **Registrá el cambio** en el `CHANGELOG.md`, con fecha, qué cambió y por qué.
+
+Todo pasa por una rama y un pull request, igual que cualquier otro cambio del material.
+
+### 16.4. Ficha modelo
+
+Es la situación del ejemplo de la planilla de la sección 8.7, completada como modelo. Los detalles son ilustrativos: reemplazalos por lo que te pase a vos.
+
+**Fecha y módulo:** 2026-04-22, Módulo 3.
+
+**Situación:** conflicto en `notas.py` después de un `pull`.
+
+**Qué pasaba:** una pareja hizo `git pull` y vio los marcadores `<<<<<<<` en `notas.py`. Los dos habían editado la misma función. Uno de ellos dijo "rompimos todo" y quiso borrar el repositorio y clonar de nuevo.
+
+**Qué probé:** le pedí que leyera `git status` en voz alta (apareció `both modified`). Le pregunté de quién era el código entre `<<<<<<<` y `=======`. Mostré en mi pantalla un conflicto de juguete (escalón 3 de la escalera de ayuda).
+
+**Qué funcionó:** el ejemplo paralelo con `conflicto.sh` en mi pantalla. Después, que le preguntaran a su pareja qué quería que hiciera la función.
+
+**Qué no funcionó:** decirle "no rompiste nada": no lo registró hasta que vio `git merge --abort`.
+
+**Cuándo escalo o derivo:** si el conflicto toca archivos del TP de la materia y hay una entrega al día siguiente, escalo al escalón 4 y aviso a la cátedra.
+
+**A quién consulto:** al ayudante de la consulta y, si es de convivencia, a la cátedra.
+
+**Para el banco de dudas:** sí (entrada nueva `D-NN`, a numerar al agregarla).
+
+**Idea para mejorar el material:** mostrar `git merge --abort` antes de los marcadores, no después.
+
+### 16.5. Fichas en blanco
+
+Seis fichas para completar a mano. Si se te acaban, copiá una en tu registro (sección 15.1).
+
+#### Ficha 1
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### Ficha 2
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### Ficha 3
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### Ficha 4
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### Ficha 5
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### Ficha 6
+
+**Fecha y módulo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Situación:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué pasaba:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué probé:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Qué no funcionó:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Cuándo escalo o derivo:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**A quién consulto:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Para el banco de dudas:** sí / no
+
+**Idea para mejorar el material:**
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### 16.6. Mi registro de consultas
+
+Una fila por consulta. Si querés una versión compartida, usá la planilla de la sección 8.7.
+
+| Fecha | Módulo | Síntoma | Causa | Escalón de ayuda | ¿Estaba en el banco? |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+
+### 16.7. Preguntas para mi propio criterio
+
+Cuando aparece algo que nadie previó, no busques la respuesta correcta: ordená la situación con estas preguntas, en este orden.
+
+1. **¿Qué quiere lograr el estudiante?** Qué intentaba hacer, no qué comando corrió.
+2. **¿Es del entorno, del concepto o emocional?** Una máquina que no anda, una idea que no cierra y un "no sirvo para esto" se atienden distinto.
+3. **¿Qué es lo mínimo que lo destraba?** La pista más chica posible (el escalón 1 de la sección 8.3), no la explicación completa.
+4. **¿Hay riesgo?** Trabajo que se pierde, un secreto expuesto o una persona incómoda: si hay riesgo, subí de escalón ya.
+5. **¿Cómo verifico?** Que lo vea andar él, en su pantalla, y que pueda decir qué pasó con sus palabras.
+6. **¿Qué evito?** Tomar el teclado, exponerlo frente al grupo o dar la respuesta antes de la hipótesis.
+7. **¿Quién más debería saberlo?** El ayudante, la cátedra o el banco de dudas.
+8. **¿Qué cambio en el material?** Si no sale ningún cambio concreto, la situación todavía no está entendida.
+
+## 17. Anexos
+
+### 17.1. Frases útiles para el aula
 
 | Para | Frases |
 |---|---|
@@ -1356,9 +1842,9 @@ Así se practica con el material lo mismo que se enseña: historial legible, cam
 | Cerrar | "¿Qué hicimos hoy, por qué y de qué otra forma lo podríamos haber hecho?" "Una cosa que aprendieron, una que les quedó confusa." "Lo que hoy les costó, la semana que viene lo usamos en el TP." |
 | Cuando falla la tecnología | "Hoy la tecnología nos falló, que es justo lo que pasa en el oficio. Veamos qué podemos hacer con lo que hay." |
 
-### 15.2. Mostrar las teclas pulsadas y proyectar bien
+### 17.2. Mostrar las teclas pulsadas y proyectar bien
 
-Cuando proyectás la terminal o Vim, la clase no ve **qué tecla** apretás, y con Vim eso lo cambia todo (`Esc`, `:wq`, `dd`). Una herramienta que muestre las teclas en pantalla evita el clásico "¿qué apretaste?" y hace visible el conocimiento tácito.
+Cuando proyectás la terminal o Vim, la clase no ve **qué tecla** apretás, y con Vim eso lo cambia todo (`Esc`, `:wq`, <kbd>d</kbd><kbd>d</kbd>). Una herramienta que muestre las teclas en pantalla evita el clásico "¿qué apretaste?" y hace visible el conocimiento tácito.
 
 | Sistema | Herramienta | Instalación | Notas |
 |---|---|---|---|
@@ -1369,13 +1855,19 @@ Cuando proyectás la terminal o Vim, la clase no ve **qué tecla** apretás, y c
 
 Cómo saber si estás en X11 o Wayland: `echo $XDG_SESSION_TYPE` imprime `x11` o `wayland`.
 
-Prueba rápida de `screenkey` con ajustes: `screenkey --show-settings` abre el diálogo para elegir posición y tamaño (útil si no hay ícono en la bandeja). En `showmethekey`, la ventana de teclas se activa con el interruptor de la app; en Wayland puede que haya que fijarla "siempre visible" con las reglas de ventana del compositor (el repositorio de la herramienta tiene los pasos para GNOME, KDE, Sway y Hyprland).
+Prueba rápida de `screenkey` con ajustes: `screenkey --show-settings` abre el diálogo para elegir posición y tamaño (útil si no hay ícono en la bandeja).
 
-> **Ojo:** estas herramientas muestran **todo** lo que tecleás, incluidas contraseñas. Pausalas (o cerralas) antes de entrar a una cuenta, de pegar un token o de usar `sudo`. En `showmethekey`, apretar `Alt` dos veces pausa; en `screenkey` se puede desactivar desde el ícono.
+En `showmethekey`, la ventana de teclas se activa con el interruptor de la app; en Wayland puede que haya que fijarla "siempre visible" con las reglas de ventana del compositor (el repositorio de la herramienta tiene los pasos para GNOME, KDE, Sway y Hyprland).
+
+> **Ojo:** estas herramientas muestran **todo** lo que tecleás, incluidas contraseñas.
+>
+> - Pausalas (o cerralas) antes de entrar a una cuenta, pegar un token o usar `sudo`.
+> - En `showmethekey`, apretar `Alt` dos veces pausa.
+> - En `screenkey` se puede desactivar desde el ícono.
 
 Consejos de proyección:
 
-- **Fuente grande:** 20 a 24 pt como mínimo en la terminal; desde la última fila tiene que leerse. `Ctrl +` y `Ctrl -` (o `Ctrl+Shift++`) amplían y reducen en la mayoría de las terminales.
+- **Fuente grande:** 20 a 24 pt como mínimo en la terminal; desde la última fila tiene que leerse. `Ctrl++` y `Ctrl+-` (o `Ctrl+Shift++`) amplían y reducen en la mayoría de las terminales.
 - **Tema claro y alto contraste:** el proyector deslava los colores. Fondo claro, texto oscuro, sin grises tenues ni verde sobre negro.
 - **Prompt corto:** `PS1='$ '` en bash; en PowerShell, `function prompt { "PS> " }`. Se pierde al cerrar la terminal, que es lo que querés.
 - **Ventana de teclas visible:** abajo y a un costado, sin tapar el código.
@@ -1384,9 +1876,13 @@ Consejos de proyección:
 - **Vim:** `:set number` muestra números de línea; sirve para señalar "mirá la línea 12".
 - **Probar antes:** ensayo con el proyector real, porque la resolución cambia lo que se ve.
 
-**Autenticación en GitHub (Módulo 3).** Los comandos de `gh auth login` y de generación de claves SSH ed25519 del cuadernillo 03 se contrastaron con la documentación oficial vigente al prepararlo. Antes de la consulta, revisá que las URL sigan vivas; si alguna cambió, buscá el título en el sitio oficial correspondiente. Avisá a la clase que los textos de salida de ejemplo (hashes, códigos, tiempos) son ilustrativos y en su pantalla van a variar. En la clase de consulta la opción principal es HTTPS con `gh` o token; SSH queda para el material asincrónico.
+**Autenticación en GitHub (Módulo 3).** Los comandos de `gh auth login` y de generación de claves SSH ed25519 del cuadernillo 03 se contrastaron con la documentación oficial vigente al prepararlo.
 
-### 15.3. Referencia rápida de comandos para el docente
+Antes de la consulta, revisá que las URL sigan vivas; si alguna cambió, buscá el título en el sitio oficial correspondiente. Avisá a la clase que los textos de salida de ejemplo (hashes, códigos, tiempos) son ilustrativos y en su pantalla van a variar.
+
+En la clase de consulta la opción principal es HTTPS con `gh` o token; SSH queda para el material asincrónico.
+
+### 17.3. Referencia rápida de comandos para el docente
 
 **Diagnóstico rápido de una máquina** (copiar en el pizarrón el primer día):
 
@@ -1468,7 +1964,7 @@ git bisect reset
 
 `git bisect run` termina diciendo cuál es el primer commit malo ("Cambio menor 6"). Los mensajes de commit son inocentes a propósito: obliga a mirar los diffs.
 
-### 15.4. Plan B si falla la tecnología
+### 17.4. Plan B si falla la tecnología
 
 | Falla | Plan B inmediato | Plan C |
 |---|---|---|

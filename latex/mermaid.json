@@ -1,1 +1,15 @@
-{ "theme": "base", "themeVariables": { "primaryColor": "#E0ECFF", "primaryBorderColor": "#1B3A6B", "lineColor": "#334155", "fontFamily": "DejaVu Sans, Liberation Sans, sans-serif", "fontSize": "15px" } }
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#E0ECFF", "primaryBorderColor": "#1B3A6B", "lineColor": "#334155",
+    "fontFamily": "DejaVu Sans, Liberation Sans, sans-serif", "fontSize": "15px",
+    "git0": "#2563EB", "git1": "#7C3AED", "git2": "#059669", "git3": "#D97706",
+    "git4": "#DB2777", "git5": "#0891B2", "git6": "#65A30D", "git7": "#DC2626",
+    "gitBranchLabel0": "#FFFFFF", "gitBranchLabel1": "#FFFFFF", "gitBranchLabel2": "#FFFFFF", "gitBranchLabel3": "#FFFFFF",
+    "gitBranchLabel4": "#FFFFFF", "gitBranchLabel5": "#FFFFFF", "gitBranchLabel6": "#FFFFFF", "gitBranchLabel7": "#FFFFFF",
+    "commitLabelColor": "#1E293B", "commitLabelBackground": "#F1F5F9", "commitLabelFontSize": "13px",
+    "tagLabelColor": "#1E293B", "tagLabelBackground": "#FEF3C7", "tagLabelBorder": "#D97706"
+  },
+  "gitGraph": { "mainBranchName": "main", "showCommitLabel": true, "showBranches": true, "rotateCommitLabel": false },
+  "flowchart": { "htmlLabels": true, "curve": "basis" }
+}
