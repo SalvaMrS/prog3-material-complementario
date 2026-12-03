@@ -131,7 +131,7 @@ Ninguna de estas situaciones se resuelve sola ni se castiga. Si te pasa algo de 
 
 ## 8. Cómo mejorar este material
 
-Este material es abierto y se corrige con lo que pasa en las consultas. Hay tres formas de aportar, y las tres se agradecen:
+Este material es abierto: **cualquiera puede proponer cambios** para adecuarlo a más casos (otro sistema operativo, otro editor, otro grupo), sin pedir permiso. Se corrige con lo que pasa en las consultas. Hay tres formas de aportar, y las tres se agradecen:
 
 - **Issues:** si un comando no funciona, un paso no se entiende o falta una situación, abrí un issue en [el repositorio](https://github.com/SalvaMrS/prog3-taller-herramientas/issues) con el módulo, lo que esperabas y lo que pasó.
 - **Pull requests:** si querés corregir una frase, un ejemplo o una salida, mandá un PR chico y contá qué probaste. Se revisa como cualquier otro cambio.

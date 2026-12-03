@@ -6,6 +6,8 @@ entornos virtuales (`venv`, `uv`), Git y GitHub, y proyectos reproducibles.
 
 Autor: Salvador Sanchez. Licencia: [CC BY-SA 4.0](LICENSE).
 
+> **Este material es abierto: cualquiera puede proponer cambios.** Si tu grupo, tu carrera o tu laboratorio tiene otro caso (otro sistema operativo, otro editor, otra herramienta, un error que acá no aparece), abrí un *issue* o mandá un *pull request* para adecuar el apunte. No hace falta pedir permiso ni conocer el repositorio: la guía está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
 El material tiene tres partes:
 
 1. **Para el alumno**: módulos autosuficientes con ejercicios y soluciones, y un banco de dudas para resolver los errores más comunes antes de consultar.

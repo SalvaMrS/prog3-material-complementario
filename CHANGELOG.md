@@ -3,6 +3,11 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-03: abierto a aportes de cualquiera
+
+- README, CONTRIBUTING, portada de los PDF y documento de contrato dicen que cualquiera puede proponer cambios para adecuar el apunte a más casos, con issues o con pull requests desde un fork.
+- CONTRIBUTING lista qué tipo de cambios sirven.
+
 ## 2026-12-02: pulido visual, contrato de evaluación y fichas docentes
 
 - Ejercicios: se quitó la línea "Para qué"; cada ejercicio muestra una etiqueta mini con su número y debajo el título.

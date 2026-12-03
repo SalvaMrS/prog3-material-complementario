@@ -1,8 +1,18 @@
 # Cómo contribuir
 
-Este es material complementario de **Programación 3** (TUIA, FCEIA, UNR) para las **clases de consulta**. Cualquiera puede proponer cambios: la cátedra, los ayudantes y los estudiantes. No hace falta ser experto: si encontraste un error, una explicación confusa o una duda que se repite, tu aporte sirve.
+Este es material complementario de **Programación 3** (TUIA, FCEIA, UNR) para las **clases de consulta**. **Cualquiera puede proponer cambios** para adecuar el apunte a más casos: la cátedra, los ayudantes, los estudiantes, docentes de otras materias o de otras facultades que quieran adaptarlo. No hace falta pedir permiso: se propone con un issue o con un pull request desde un fork. No hace falta ser experto: si encontraste un error, una explicación confusa o una duda que se repite, tu aporte sirve.
 
 Antes de escribir, leé [GUIA_ESTILO.md](GUIA_ESTILO.md). Ahí están el enfoque, la terminología y las reglas de redacción. Este archivo es el trámite; la guía es el cómo.
+
+## Qué tipo de cambios sirven
+
+- Un caso que el material no cubre: otro sistema operativo, otro editor, otra versión de una herramienta.
+- Un error nuevo para el banco de dudas.
+- Un ejercicio con otra situación o con otro nivel de dificultad.
+- Una explicación que a tu grupo no le quedó clara, reescrita como a vos te funcionó.
+- Una corrección de un comando, un resultado o un dato.
+
+Si no tenés permisos de escritura en el repositorio, hacé un *fork*, creá la rama ahí y abrí el pull request contra `main`.
 
 ## Flujo: issue, rama y pull request
 
