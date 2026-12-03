@@ -3,6 +3,10 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-03: coherencia entre contrato y defensa del TP
+
+- El contrato y la guía docente ya no dicen que "no hay nota" en general: las consultas y los ejercicios no tienen nota, y la evaluación es la defensa del TP, con la misma rúbrica; la cátedra decide cómo pesa.
+
 ## 2026-12-03: el repositorio pasa a llamarse prog3-material-complementario
 
 - Nuevo nombre del repositorio: `prog3-material-complementario`. Se actualizaron los enlaces de los PDF, el README y los documentos.
