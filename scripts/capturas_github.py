@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-REPO_URL = "https://github.com/SalvaMrS/prog3-taller-herramientas"
+REPO_URL = "https://github.com/SalvaMrS/prog3-material-complementario"
 SALIDA = Path(__file__).resolve().parent.parent / "capturas"
 
 PAGINAS = {

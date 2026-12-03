@@ -3,6 +3,11 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-03: el repositorio pasa a llamarse prog3-material-complementario
+
+- Nuevo nombre del repositorio: `prog3-material-complementario`. Se actualizaron los enlaces de los PDF, el README y los documentos.
+- Las capturas de GitHub se volvieron a tomar con el nombre nuevo.
+
 ## 2026-12-03: repositorio recreado y capturas de GitHub nuevas
 
 - Se recreó el repositorio con el historial limpio: el único colaborador es Salvador Sanchez.
