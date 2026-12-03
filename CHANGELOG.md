@@ -3,6 +3,11 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-03: repositorio recreado y capturas de GitHub nuevas
+
+- Se recreó el repositorio con el historial limpio: el único colaborador es Salvador Sanchez.
+- Las capturas de GitHub de los módulos 3 y 4 se volvieron a tomar sobre el repositorio nuevo.
+
 ## 2026-12-03: abierto a aportes de cualquiera
 
 - README, CONTRIBUTING, portada de los PDF y documento de contrato dicen que cualquiera puede proponer cambios para adecuar el apunte a más casos, con issues o con pull requests desde un fork.

@@ -30,9 +30,9 @@ def main():
         pg = ctx.new_page()
         for nombre, (url, ancho, alto) in paginas.items():
             pg.set_viewport_size({"width": ancho, "height": alto})
-            pg.goto(url, wait_until="networkidle", timeout=60000)
+            pg.goto(url, wait_until="domcontentloaded", timeout=60000)
             pg.add_style_tag(content="header.HeaderMktg, .js-header-wrapper, [data-testid='banner'], .flash-full {display:none !important}")
-            pg.wait_for_timeout(800)
+            pg.wait_for_timeout(5000)
             pg.screenshot(path=str(SALIDA / f"{nombre}.png"))
             print("OK", nombre)
         nav.close()
