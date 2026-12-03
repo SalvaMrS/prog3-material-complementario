@@ -6,7 +6,7 @@ Formato: fecha, qué cambió y por qué.
 ## 2026-12-03: repositorio recreado y capturas de GitHub nuevas
 
 - Se recreó el repositorio con el historial limpio: el único colaborador es Salvador Sanchez.
-- Las capturas de GitHub de los módulos 3 y 4 se volvieron a tomar sobre el repositorio nuevo.
+- Las capturas de GitHub de los módulos 3 y 4 se volvieron a tomar sobre el repositorio nuevo, con un pull request de rama neutra.
 
 ## 2026-12-03: abierto a aportes de cualquiera
 
