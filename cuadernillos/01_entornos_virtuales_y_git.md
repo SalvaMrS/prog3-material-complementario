@@ -84,7 +84,11 @@ uv 0.9.0
 
 Si alguno dice "comando no encontrado" o "no se reconoce como nombre de un cmdlet", seguí con la instalación de ese programa.
 
-> **Tip de terminal:** en Linux y macOS, si `python` no existe pero `python3` sí, usá `python3`. En Windows el comando suele ser `python` (o `py`). En el resto del cuadernillo escribo `python`; adaptalo a tu sistema.
+> **Tip de terminal:** el nombre del comando depende del sistema.
+>
+> - En Linux y macOS, si `python` no existe pero `python3` sí, usá `python3`.
+> - En Windows el comando suele ser `python` (o `py`).
+> - En el resto del cuadernillo escribo `python`; adaptalo a tu sistema.
 
 ### 3.2 Instalar Git
 
@@ -147,7 +151,10 @@ uv --version
 
 > **Ojo:** `uv : El término 'uv' no se reconoce como nombre de un cmdlet...` (PowerShell) o `uv: command not found` (bash/zsh) casi siempre significa que no reabriste la terminal, así que el `PATH` todavía no incluye a `uv`. Cerrá la ventana y abrí otra.
 
-> **Tip:** en el laboratorio de la facultad quizá no tengas permisos de administrador. El instalador de `uv` instala en tu carpeta de usuario y no los necesita. Para Git, preguntale al ayudante.
+> **Tip:** en el laboratorio de la facultad quizá no tengas permisos de administrador.
+>
+> - El instalador de `uv` instala en tu carpeta de usuario y no los necesita.
+> - Para Git, preguntale al ayudante.
 
 ### 3.4 Configurar Git la primera vez (una sola vez por computadora)
 
@@ -179,17 +186,20 @@ user.email=ana@ejemplo.com
 init.defaultBranch=main
 ```
 
-> **Ojo:** si te olvidás de este paso, el primer `git commit` falla con:
-> `Author identity unknown *** Please tell me who you are.`
-> La solución son exactamente los dos `git config` de arriba.
+> **Ojo:** si te olvidás de este paso, el primer `git commit` falla.
+>
+> - El error dice `Author identity unknown *** Please tell me who you are.`
+> - La solución son exactamente los dos `git config` de arriba.
 
-> **Tip de terminal:** `--global` guarda la configuración en tu usuario (archivo `~/.gitconfig`, en Windows `C:\Users\vos\.gitconfig`) para todos los repos. Sin `--global`, vale solo para el repo actual. En una computadora compartida del laboratorio, considerá omitir `--global` y configurar solo dentro de tu proyecto, para no dejar tu identidad pegada a la máquina.
+> **Tip de terminal:** `--global` marca el alcance de la configuración.
+>
+> - `--global` guarda la configuración en tu usuario (archivo `~/.gitconfig`, en Windows `C:\Users\vos\.gitconfig`) para todos los repos.
+> - Sin `--global`, vale solo para el repo actual.
+> - En una computadora compartida del laboratorio, considerá omitir `--global` y configurar solo dentro de tu proyecto, para no dejar tu identidad pegada a la máquina.
 
 > **Ejercicio 1.1 · Completá el comando de configuración**
 >
 > **Situación.** Tu compañera de TP te dicta: "quiero que Git use `nano` como editor en todos mis repos". Es el problema 4 del mapa (Git sin historia): antes de commitear, Git tiene que estar configurado.
->
-> **Para qué.** Aprender la forma `git config --global clave valor` y cómo leer lo que quedó guardado.
 >
 > **Necesitás.** Una terminal con Git instalado.
 >
@@ -213,7 +223,7 @@ Un **entorno virtual** es **una cocina propia para cada proyecto**: una carpeta 
 
 ```mermaid
 flowchart LR
-    S[Python del sistema] -.no se toca.-> S
+    S[Python del sistema<br/>no se toca]
     A[proyecto-A] --> VA[.venv de A<br/>requests 2.32]
     B[proyecto-B] --> VB[.venv de B<br/>requests 2.20]
 ```
@@ -271,13 +281,15 @@ Si tenés la receta y el ticket, cualquiera te cocina el mismo plato. El plato s
 | `__pycache__/` | **No** | Basura que Python genera sola al ejecutar; cambia en cada corrida. |
 | Contraseñas, `.env` con claves | **No** | Una vez subidas, quedan en la historia para siempre. |
 
-> **Ojo (concepto clave):** `.venv` tiene rutas absolutas de tu máquina adentro y binarios compilados para tu SO. Copiarlo a la computadora de otra persona suele no funcionar. Lo que viaja es la **receta**, no el plato.
+> **Ojo (concepto clave):** `.venv` no es portable entre máquinas.
+>
+> - Tiene rutas absolutas de tu máquina adentro y binarios compilados para tu SO.
+> - Copiarlo a la computadora de otra persona suele no funcionar.
+> - Lo que viaja es la **receta**, no el plato.
 
 > **Ejercicio 1.2 · Decidí qué va a Git y qué no**
 >
 > **Situación.** Tu TP tiene siete archivos y tenés que decidir cuáles viajan en el repositorio. Es el problema 3 del mapa (no saber qué se versiona).
->
-> **Para qué.** Distinguir la receta (se versiona) de lo que se regenera o es secreto (se ignora).
 >
 > **Necesitás.** Papel y lápiz. Los archivos son `main.py`, `pyproject.toml`, `uv.lock`, `.venv/`, `__pycache__/`, `.env` (con una API key) y `datos_de_prueba.csv` (12 KB, el programa lo necesita para arrancar).
 >
@@ -356,15 +368,18 @@ Cuando funciona, el prompt cambia y aparece el nombre del entorno entre parénte
 
 Ese `(.venv)` es tu señal de "estoy dentro de la cocina del proyecto".
 
-> **Ojo (Windows, PowerShell):** al activar puede aparecer
-> `.venv\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system.`
-> (en español: "la ejecución de scripts está deshabilitada en este sistema"). Windows bloquea por defecto los scripts de PowerShell. Se arregla una vez, solo para tu usuario:
+> **Ojo (Windows, PowerShell):** al activar puede aparecer un error de política de scripts.
+>
+> - El mensaje es `.venv\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system.` (en español: "la ejecución de scripts está deshabilitada en este sistema").
+> - Windows bloquea por defecto los scripts de PowerShell.
+> - Se arregla una vez, solo para tu usuario:
 >
 > ```powershell
 > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 > ```
 >
-> Después volvé a activar. Si no tenés permiso para cambiarlo (laboratorio), usá `cmd.exe` con `activate.bat`, o directamente evitá activar usando `uv run` (sección 5.2).
+> - Después volvé a activar.
+> - Si no tenés permiso para cambiarlo (laboratorio), usá `cmd.exe` con `activate.bat`, o directamente evitá activar usando `uv run` (sección 5.2).
 
 **Instalar y probar:**
 
@@ -418,13 +433,14 @@ Los problemas del camino clásico, para entender por qué existe `uv`:
 - Si te olvidás de activar el entorno, instalás en el Python del sistema (y después nada anda).
 - No controla la versión de Python.
 
-> **Tip de terminal:** `deactivate`, `source`, `ls`, `cd` y las flechas arriba/abajo (para repetir comandos) son tus mejores amigos. Con la tecla **Tab** la terminal autocompleta nombres de archivos: escribí `.venv\Sc` + Tab.
+> **Tip de terminal:** unos pocos comandos y teclas te ahorran mucho tipeo.
+>
+> - `deactivate`, `source`, `ls`, `cd` y las flechas arriba/abajo (para repetir comandos) son tus mejores amigos.
+> - Con la tecla `Tab` la terminal autocompleta nombres de archivos: escribí `.venv\Sc` y apretá `Tab`.
 
 > **Ejercicio 1.3 · Predecí si el entorno está activo**
 >
 > **Situación.** Creaste un `.venv` pero no estás seguro de si estás "adentro". Es el problema 1 del mapa (el entorno no viaja ni se aísla): hay que saber en qué Python estás parado.
->
-> **Para qué.** Comprobar con código, y no solo con el prompt, si el entorno está activado.
 >
 > **Necesitás.** Una carpeta con un `.venv` recién creado con `python -m venv .venv`.
 >
@@ -456,7 +472,11 @@ ls -a
 .git  .gitignore  .python-version  README.md  main.py  pyproject.toml
 ```
 
-> **Nota:** `uv init` ya hace algunas cosas por vos: crea `pyproject.toml`, `.python-version`, `main.py`, `README.md`, un `.gitignore` básico y, si Git está instalado, inicializa el repositorio. Usamos `--no-package` porque en versiones recientes de `uv` el `init` a secas arma un paquete con carpeta `src/` en lugar de un `main.py` simple (probado con uv 0.13.9). Si tu salida no tiene `.git`, no pasa nada: lo hacemos nosotros en la sección 5.4.
+> **Nota:** `uv init` ya hace algunas cosas por vos.
+>
+> - Crea `pyproject.toml`, `.python-version`, `main.py`, `README.md`, un `.gitignore` básico y, si Git está instalado, inicializa el repositorio.
+> - Usamos `--no-package` porque en versiones recientes de `uv` el `init` a secas arma un paquete con carpeta `src/` en lugar de un `main.py` simple (probado con uv 0.13.9).
+> - Si tu salida no tiene `.git`, no pasa nada: lo hacemos nosotros en la sección 5.4.
 
 Mirá el `pyproject.toml`:
 
@@ -562,8 +582,6 @@ Antes de correr, comprueba que el entorno esté al día con el `uv.lock` y, si n
 >
 > **Situación.** Agregás `requests` a un proyecto y `uv` instala más paquetes de los que pediste. Es el problema 2 del mapa (dependencias sin registro): hay que ver qué anota `uv.lock`.
 >
-> **Para qué.** Entender que `uv.lock` registra también las dependencias de tus dependencias.
->
 > **Necesitás.** `uv` instalado y conexión a internet.
 >
 > **Hacé esto:**
@@ -631,15 +649,16 @@ Cada línea es un patrón:
 - `*.pyc` ignora cualquier archivo que termine en `.pyc`.
 - `.env` ignora el archivo donde suelen ir claves secretas.
 
-> **Ojo:** el `.gitignore` solo evita que se agreguen archivos **nuevos**. Si ya hiciste `git add` de `.venv` antes de ignorarlo, Git lo sigue siguiendo. Se arregla con `git rm -r --cached .venv` (saca la carpeta del seguimiento sin borrarla del disco) y un commit.
+> **Ojo:** el `.gitignore` solo evita que se agreguen archivos **nuevos**.
+>
+> - Si ya hiciste `git add` de `.venv` antes de ignorarlo, Git lo sigue siguiendo.
+> - Se arregla con `git rm -r --cached .venv` (saca la carpeta del seguimiento sin borrarla del disco) y un commit.
 
 > **Ojo:** **no** pongas `uv.lock` en el `.gitignore`. Es el archivo que hace reproducible tu proyecto.
 
 > **Ejercicio 1.5 · Encontrá el error del `.env`**
 >
 > **Situación.** Un compañero hizo `git init`, creó `main.py` y un `.env` con `API_KEY=abc123`, y recién después de `git add .` y `git commit` se acordó de que no tenía `.gitignore`. Es el problema 3 del mapa (qué se versiona): el secreto ya quedó adentro.
->
-> **Para qué.** Aprender que `.gitignore` no alcanza si el archivo ya está en el seguimiento.
 >
 > **Necesitás.** Una carpeta nueva y vacía.
 >
@@ -668,7 +687,10 @@ Initialized empty Git repository in /home/ana/saludador/.git/
 
 Eso crea la carpeta oculta `.git`, donde Git guarda toda la historia. **Nunca la borres ni la toques a mano**: es el cerebro del repo.
 
-> **Ojo:** si ves `hint: Using 'master' as the name for the initial branch`, te saltaste la configuración de la sección 3.4. Arreglala con `git config --global init.defaultBranch main` y renombrá la rama actual con `git branch -m main`.
+> **Ojo:** si ves `hint: Using 'master' as the name for the initial branch`, te saltaste la configuración de la sección 3.4.
+>
+> - Arreglala con `git config --global init.defaultBranch main`.
+> - Renombrá la rama actual con `git branch -m main`.
 
 **Mirar el estado, el comando que más vas a usar:**
 
@@ -762,8 +784,6 @@ nothing to commit, working tree clean
 >
 > **Situación.** Ya tenés `saludador` commiteado y empezás a cambiar cosas. Es el problema 4 del mapa (sin historia): hay que leer bien en qué estado está cada archivo.
 >
-> **Para qué.** Leer `git status` sin sorpresas: modificado, sin seguimiento, preparado e ignorado.
->
 > **Necesitás.** El proyecto `saludador` con su primer commit.
 >
 > **Hacé esto:**
@@ -793,7 +813,7 @@ git commit
 
 De pronto la terminal se transforma en algo así:
 
-```
+```vim normal
 
 # Please enter the commit message for your changes. Lines starting
 # with '#' will be ignored, and an empty message aborts the commit.
@@ -812,36 +832,47 @@ Entraste a **Vim** (o a veces a `nano`, según el sistema). No te asustes: es un
 
 Es tal el mito que en internet hay un chiste con millones de visitas sobre gente que lleva años atrapada ahí. Vos vas a salir en 10 segundos.
 
-> **Tip de Vim:** Vim tiene **modos**. Ahora estás en *modo normal*, donde las teclas **no escriben texto**, son órdenes. Por eso tipeás y no pasa nada (o pasan cosas raras). Es como un auto con la palanca en punto muerto: apretás el acelerador y no avanza.
+> **Tip de Vim:** Vim tiene **modos**.
+>
+> - Ahora estás en modo **Normal**, donde las teclas **no escriben texto**, son órdenes.
+> - Por eso tipeás y no pasa nada (o pasan cosas raras).
+> - Es como un auto con la palanca en punto muerto: apretás el acelerador y no avanza.
 
 Los cuatro comandos que necesitás:
 
 | Tecla | Qué hace | Analogía |
 |---|---|---|
-| `i` | Entra en **modo inserción**: ahora sí podés escribir. | Poner la primera. |
-| `Esc` | Vuelve al **modo normal**. | Punto muerto. |
-| `:wq` + Enter | **W**rite y **q**uit: guarda y sale. | "Guardar y cerrar". |
-| `:q!` + Enter | **Q**uit sin guardar (el `!` es "sí, estoy seguro"). | Abortar misión. |
+| <kbd>i</kbd> | Entra en modo **Insertar**: ahora sí podés escribir. | Poner la primera. |
+| `Esc` | Vuelve al modo **Normal**. | Punto muerto. |
+| `:wq` + `Enter` | **W**rite y **q**uit: guarda y sale. | "Guardar y cerrar". |
+| `:q!` + `Enter` | **Q**uit sin guardar (el `!` es "sí, estoy seguro"). | Abortar misión. |
 
 Receta completa para escribir el mensaje:
 
-1. Apretá `i`. Abajo aparece `-- INSERT --`.
+1. Apretá <kbd>i</kbd>. Abajo aparece `-- INSERT --`.
 2. Escribí tu mensaje en la primera línea, por ejemplo `Agrega fila de ejemplo a la tabla`.
 3. Apretá `Esc`. Desaparece `-- INSERT --`.
-4. Escribí `:wq` y Enter.
+4. Escribí `:wq` y apretá `Enter`.
 
 ```
 [main 9f8e7d6] Agrega fila de ejemplo a la tabla
  1 file changed, 1 insertion(+)
 ```
 
-Si te arrepentiste y no querés commitear: `Esc`, luego `:q!` y Enter. Git dice `Aborting commit due to empty commit message.` y no pasa nada malo.
+Si te arrepentiste y no querés commitear: `Esc`, luego `:q!` y `Enter`. Git dice `Aborting commit due to empty commit message.` y no pasa nada malo.
 
-> **Ojo:** si Vim te muestra `E37: No write since last change (add ! to override)` es porque intentaste `:q` sin guardar. Elegí: `:wq` para guardar y salir, o `:q!` para salir sin guardar.
+> **Ojo:** si Vim te muestra `E37: No write since last change (add ! to override)`, intentaste `:q` sin guardar.
+>
+> - `:wq` guarda y sale.
+> - `:q!` sale sin guardar.
 
 > **Ojo:** si apretaste teclas a lo loco y la pantalla parece rota, apretá `Esc` dos veces y probá `:q!`. Siempre alcanza.
 
-> **Tip de Vim:** si te sale `nano` en vez de Vim, abajo hay una ayuda: `Ctrl+O` guarda, Enter confirma y `Ctrl+X` sale.
+> **Tip de Vim:** si te sale `nano` en vez de Vim, abajo hay una ayuda.
+>
+> - `Ctrl+O` guarda.
+> - `Enter` confirma.
+> - `Ctrl+X` sale.
 
 **Cambiar el editor.** Si no querés pasar por esto cada vez, decile a Git cuál usar:
 
@@ -861,17 +892,18 @@ El `--wait` de VS Code es importante: hace que Git espere hasta que cierres la p
 
 Sin él, Git cree que terminaste enseguida y aborta.
 
-> **Ojo:** `code: command not found` significa que VS Code no tiene el comando `code` en el `PATH`. En Windows se agrega marcando la opción al instalar; en macOS desde la paleta de comandos ("Shell Command: Install 'code' command in PATH").
+> **Ojo:** `code: command not found` significa que VS Code no tiene el comando `code` en el `PATH`.
+>
+> - En Windows se agrega marcando la opción al instalar.
+> - En macOS se agrega desde la paleta de comandos ("Shell Command: Install 'code' command in PATH").
 
 Y el atajo para evitar el editor por completo: `git commit -m "mensaje"`. Con la práctica, la mitad de los commits se hacen así; el editor queda para mensajes largos.
 
-![Captura real: `git commit` sin `-m` abrió Vim. Se escribió el mensaje en la primera línea (con `i`), se apretó `Esc` y abajo se ve `:wq` listo para guardar y salir.](../capturas/01_vim_commit.png)
+![Captura real: `git commit` sin `-m` abrió Vim. Se escribió el mensaje en la primera línea (con <kbd>i</kbd>), se apretó `Esc` y abajo se ve `:wq` listo para guardar y salir.](../capturas/01_vim_commit.png)
 
 > **Ejercicio 1.7 · Seguí la receta de Vim**
 >
 > **Situación.** Hacés `git commit` sin `-m` y se abre Vim. Es el problema 4 del mapa (sin historia): no podés quedar atrapada en el editor.
->
-> **Para qué.** Practicar el orden de las cuatro acciones de Vim hasta que sea automático.
 >
 > **Necesitás.** Un repo de práctica con al menos un commit. Si no se abre Vim, usá `GIT_EDITOR=vim git commit`.
 >
@@ -934,15 +966,19 @@ Misma tabla que antes. **Reproducido.**
 
 Quien la recibe hace `uv sync` y listo. Si la compartieron con Git, mejor: `git clone`.
 
-> **Ojo:** `error: No `pyproject.toml` found in current directory or any parent directory` significa que `uv sync` se corrió en una carpeta equivocada. Hacé `cd` a la que contiene `pyproject.toml`.
+> **Ojo:** `error: No `pyproject.toml` found in current directory or any parent directory` significa que corriste `uv sync` en una carpeta equivocada.
+>
+> - Hacé `cd` a la que contiene `pyproject.toml`.
 
-> **Ojo:** si la persona que recibe tiene una versión de Python más vieja que la que pide el proyecto (`requires-python = ">=3.12"`), `uv` puede descargar e instalar la que falta automáticamente. Si no puede, el error dice algo como `No interpreter found for Python >=3.12`; resolvelo con `uv python install 3.12`.
+> **Ojo:** la persona que recibe puede tener un Python más viejo que el que pide el proyecto (`requires-python = ">=3.12"`).
+>
+> - `uv` puede descargar e instalar la versión que falta automáticamente.
+> - Si no puede, el error dice algo como `No interpreter found for Python >=3.12`.
+> - Resolvelo con `uv python install 3.12`.
 
 > **Ejercicio 1.8 · Borrá el plato, conservá la receta**
 >
 > **Situación.** Tu compañera recibe el proyecto sin `.venv` y tiene que reconstruirlo. Es el problema 5 del mapa (reproducir en otra máquina): lo simulás con la copia que hiciste en la sección 5.6.
->
-> **Para qué.** Comprobar que el entorno se regenera desde `pyproject.toml` y `uv.lock`, sin tocar Git.
 >
 > **Necesitás.** La carpeta `saludador-copia` de la sección 5.6.
 >
@@ -1018,7 +1054,7 @@ Hacelos en orden. Cada uno tiene subproblemas, un "terminaste cuando" y una pist
 - **c)** Hacé otro cambio, `git add` y `git commit` sin `-m`.
 - **d)** Abortá este segundo commit saliendo con `:q!`.
 
-*Pista:* `i`, `Esc`, `:wq`; para abortar `Esc`, `:q!`. Si querés, cambiá el editor con `core.editor` y repetí.
+*Pista:* <kbd>i</kbd>, `Esc`, `:wq`; para abortar `Esc`, `:q!`. Si querés, cambiá el editor con `core.editor` y repetí.
 
 *Terminaste cuando* tenés un commit hecho desde Vim y viste el aborto (`Aborting commit due to empty commit message.`) sin dañar nada.
 
@@ -1106,10 +1142,10 @@ Pensalo antes de probarlo.
 
 | Teclas | Efecto |
 |---|---|
-| `i` | Empezar a escribir |
+| <kbd>i</kbd> | Empezar a escribir |
 | `Esc` | Dejar de escribir |
-| `:wq` + Enter | Guardar y salir |
-| `:q!` + Enter | Salir sin guardar |
+| `:wq` + `Enter` | Guardar y salir |
+| `:q!` + `Enter` | Salir sin guardar |
 
 ### Qué va a Git y qué no
 
@@ -1416,13 +1452,13 @@ A  notas.txt
 
 ### Ejercicio 1.7 · Seguí la receta de Vim
 
-**Idea.** Vim tiene modos: hay que entrar en inserción para escribir y volver al modo normal para guardar.
+**Idea.** Vim tiene modos: hay que entrar en modo **Insertar** para escribir y volver al modo **Normal** para guardar.
 
 **Paso a) Anotar las cuatro acciones.**
 
-Orden: `i` (entrar en modo inserción), escribir, `Esc` (volver al modo normal), `:wq` + Enter (guardar y salir).
+Orden: <kbd>i</kbd> (entrar en modo **Insertar**), escribir, `Esc` (volver al modo **Normal**), `:wq` + `Enter` (guardar y salir).
 
-*Qué hace este paso:* fija la secuencia por escrito. Si te salteás el `Esc`, estás en modo inserción y `:wq` se escribe como texto dentro del mensaje: Vim sigue abierto y el commit no se hizo.
+*Qué hace este paso:* fija la secuencia por escrito. Si te salteás el `Esc`, estás en modo **Insertar** y `:wq` se escribe como texto dentro del mensaje: Vim sigue abierto y el commit no se hizo.
 
 **Paso b) Hacer el cambio y prepararlo.**
 
@@ -1439,7 +1475,7 @@ git add hola.py
 git commit
 ```
 
-Dentro de Vim: `i`, escribir `Agrega despedida`, `Esc`, `:wq` y Enter.
+Dentro de Vim: <kbd>i</kbd>, escribir `Agrega despedida`, `Esc`, `:wq` y `Enter`.
 
 ```
 [main 1cb71e9] Agrega despedida
@@ -1692,7 +1728,7 @@ git add hola.py
 git commit
 ```
 
-En Vim: `i`, `Agrega despedida`, `Esc`, `:wq` y Enter.
+En Vim: <kbd>i</kbd>, `Agrega despedida`, `Esc`, `:wq` y `Enter`.
 
 ```
 [main 567da64] Agrega despedida
@@ -1713,7 +1749,7 @@ git commit
 
 **Paso d) Abortar.**
 
-Dejá el mensaje vacío, o salí con `Esc` y `:q!` + Enter:
+Dejá el mensaje vacío, o salí con `Esc` y `:q!` + `Enter`:
 
 ```
 Aborting commit due to empty commit message.

@@ -5,7 +5,9 @@ subtitle: "Me pasa esto: por qué pasa y cómo lo resuelvo"
 
 # Banco de dudas
 
-Este banco junta los errores y las dudas que más aparecen cuando trabajás con la terminal, los entornos virtuales, Git, GitHub y proyectos ajenos. La idea es que puedas resolver solo la mayoría antes de la clase de consulta, y que lo que no se resuelva llegue a la consulta bien armado, así la aprovechamos para lo difícil.
+Este banco junta los errores y las dudas que más aparecen cuando trabajás con la terminal, los entornos virtuales, Git, GitHub y proyectos ajenos.
+
+La idea es que puedas resolver solo la mayoría antes de la clase de consulta, y que lo que no se resuelva llegue a la consulta bien armado, así la aprovechamos para lo difícil.
 
 > **Analogía:** esto es la guardia de un hospital chico. No reemplaza al médico, pero la mitad de las veces el problema se arregla con una curita y una explicación. Y si hace falta el médico, llegás con los estudios hechos.
 
@@ -17,7 +19,9 @@ Este banco junta los errores y las dudas que más aparecen cuando trabajás con 
 
 **O buscá por tema.** Si no tenés un mensaje (por ejemplo, "Vim no me deja salir"), andá a la sección del tema o al índice rápido de la sección 2. Ahí cada fila dice el ID de la entrada y el módulo donde se explica el tema con calma.
 
-**Cómo leer un error: la última línea primero.** Los mensajes largos asustan, pero casi siempre la información importante está al final. En un `Traceback` de Python, la última línea dice *qué* pasó (`ModuleNotFoundError: No module named 'rich'`) y la anteúltima *dónde*. En Git y en `uv`, las líneas que empiezan con `fatal:` o `error:` dicen qué falló, y las que empiezan con `hint:` te sugieren qué hacer. Leé en este orden:
+**Cómo leer un error: la última línea primero.** Los mensajes largos asustan, pero casi siempre la información importante está al final.
+
+En un `Traceback` de Python, la última línea dice *qué* pasó (`ModuleNotFoundError: No module named 'rich'`) y la anteúltima *dónde*. En Git y en `uv`, las líneas que empiezan con `fatal:` o `error:` dicen qué falló, y las que empiezan con `hint:` te sugieren qué hacer. Leé en este orden:
 
 1. La última línea (o la que dice `error:` / `fatal:`): qué pasó.
 2. Las líneas `hint:` o `cause:`: por qué y qué probar.
@@ -32,11 +36,19 @@ ModuleNotFoundError: No module named 'rich'
 
 Acá la última línea ya te da la respuesta: Python no encuentra el paquete `rich`. Todo lo de arriba es el "recorrido" hasta el accidente.
 
-> **Tip de terminal:** si la salida no entra en la pantalla, corré el comando de nuevo y mandá todo a un archivo para leerlo tranquilo: `uv sync > salida.txt 2>&1`. El `2>&1` hace que también se guarden los errores.
+> **Tip de terminal:** si la salida no entra en la pantalla, mandá todo a un archivo para leerlo tranquilo.
+>
+> - Corré el comando de nuevo con la salida redirigida: `uv sync > salida.txt 2>&1`.
+> - El `2>&1` hace que también se guarden los errores.
 
-**Cada entrada tiene la misma forma:** el mensaje, por qué pasa, cómo lo resolvés, cómo verificás que quedó, qué traer a la consulta si no se resuelve y dónde se explica el tema. Los mensajes que dicen *(mensaje de referencia, puede variar)* no se pudieron reproducir en todos los sistemas (por ejemplo, los de Windows): la idea es la misma aunque cambie alguna palabra.
+**Cada entrada tiene la misma forma:** el mensaje, por qué pasa, cómo lo resolvés, cómo verificás que quedó, qué traer a la consulta si no se resuelve y dónde se explica el tema.
 
-> **Ojo:** los mensajes están en inglés porque así salen por defecto. Si tu sistema está en español, vas a ver la traducción (`orden no encontrada` en vez de `command not found`). Para buscar en este banco, probá con la parte que no se traduce: el nombre del comando o del archivo.
+Los mensajes que dicen *(mensaje de referencia, puede variar)* no se pudieron reproducir en todos los sistemas (por ejemplo, los de Windows): la idea es la misma aunque cambie alguna palabra.
+
+> **Ojo:** los mensajes están en inglés porque así salen por defecto.
+>
+> - Si tu sistema está en español, vas a ver la traducción (`orden no encontrada` en vez de `command not found`).
+> - Para buscar en este banco, probá con la parte que no se traduce: el nombre del comando o del archivo.
 
 ---
 
@@ -339,7 +351,10 @@ Remove-Item : A parameter cannot be found that matches parameter name 'rf'.
 Remove-Item -Recurse -Force .venv
 ```
 
-> **Ojo:** este comando no pregunta y no manda nada a la papelera. Antes, mirá con `pwd` dónde estás y con `ls` qué vas a borrar.
+> **Ojo:** este comando no pregunta y no manda nada a la papelera.
+>
+> - Antes, mirá con `pwd` dónde estás.
+> - Mirá con `ls` qué vas a borrar.
 
 **Cómo verificás que quedó.** `ls` ya no muestra la carpeta.
 
@@ -450,7 +465,10 @@ source .venv/bin/activate
 pip install rich
 ```
 
-> **Ojo:** el mensaje sugiere `--break-system-packages`. El nombre ya avisa: "rompé los paquetes del sistema". No lo uses.
+> **Ojo:** el mensaje sugiere `--break-system-packages`.
+>
+> - El nombre ya avisa: "rompé los paquetes del sistema".
+> - No lo uses.
 
 **Cómo verificás que quedó.** `uv run python -c "import rich; print('ok')"` imprime `ok`.
 
@@ -696,7 +714,10 @@ error: Failed to add dependencies
 uv add scikit-learn
 ```
 
-> **Ojo:** antes de instalar un nombre "parecido", fijate que sea el paquete real. Hay paquetes maliciosos con nombres casi iguales a los conocidos, esperando un error de tipeo.
+> **Ojo:** antes de instalar un nombre "parecido", fijate que sea el paquete real.
+>
+> - Hay paquetes maliciosos con nombres casi iguales a los conocidos.
+> - Esos paquetes esperan que cometas un error de tipeo.
 
 **Cómo verificás que quedó.** El paquete aparece en `dependencies` dentro de `pyproject.toml`.
 
@@ -825,7 +846,11 @@ Si el proyecto todavía no es un repositorio y querés que lo sea, estando **ade
 git init
 ```
 
-> **Ojo:** no hagas `git init` en tu carpeta personal (`~`) ni en `Documentos`: Git va a querer seguir todo tu disco. Si ya lo hiciste, `git rev-parse --show-toplevel` te dice dónde quedó el repo; traelo a la consulta antes de borrar nada.
+> **Ojo:** no hagas `git init` en tu carpeta personal (`~`) ni en `Documentos`.
+>
+> - Git va a querer seguir todo tu disco.
+> - Si ya lo hiciste, `git rev-parse --show-toplevel` te dice dónde quedó el repo.
+> - Traelo a la consulta antes de borrar nada.
 
 **Cómo verificás que quedó.** `git status` muestra `On branch main` en vez del error.
 
@@ -1017,7 +1042,10 @@ git commit -m "Deja de versionar .env"
 
 Para una carpeta, agregá `-r`: `git rm -r --cached .venv`.
 
-> **Ojo:** si `.env` tenía una clave real y ya hiciste `push`, la clave está publicada aunque la saques ahora. Lo primero es revocarla y generar una nueva en el sitio que la emitió. Después, este arreglo.
+> **Ojo:** si `.env` tenía una clave real y ya hiciste `push`, la clave está publicada aunque la saques ahora.
+>
+> - Lo primero es revocarla y generar una nueva en el sitio que la emitió.
+> - Después, este arreglo.
 
 **Cómo verificás que quedó.** `git check-ignore -v .env` muestra la regla del `.gitignore`, y `git status` ya no lista `.env`.
 
@@ -1068,7 +1096,9 @@ git log --oneline
 git show 57b9fa2
 ```
 
-> **Ojo:** antes de cualquier `git reset`, corré `git status` y `git log --oneline -5`. Si dudás, usá `git revert`, que no reescribe la historia.
+> **Ojo:** antes de cualquier `git reset`, corré `git status` y `git log --oneline -5`.
+>
+> - Si dudás, usá `git revert`, que no reescribe la historia.
 
 **Cómo verificás que quedó.** `git show <hash>` muestra el commit que buscabas.
 
@@ -1218,7 +1248,9 @@ git push
 
 Si el `pull` da conflicto, seguí con D-41. Si dice `divergent branches`, mirá D-40.
 
-> **Ojo:** no uses `git push --force` para "destrabar". Borra del remoto el trabajo de los demás.
+> **Ojo:** no uses `git push --force` para "destrabar".
+>
+> - Borra del remoto el trabajo de los demás.
 
 **Cómo verificás que quedó.** `git status` dice `Your branch is up to date with 'origin/main'`.
 
@@ -1764,16 +1796,16 @@ git commit -m "Termina de resolver el conflicto en notas.py"
 
 No hay mensaje de error: ves un texto con líneas que empiezan con `#` y abajo el nombre `COMMIT_EDITMSG`.
 
-```text
+```vim normal
 # Please enter the commit message for your changes. Lines starting
 # with '#' will be ignored, and an empty message aborts the commit.
 ```
 
-**Por qué pasa.** Hiciste `git commit` sin `-m` y Git abrió su editor por defecto, que suele ser Vim. Vim tiene modos: arranca en modo "comandos", no en modo "escribir". Bienvenido al club más grande de la informática.
+**Por qué pasa.** Hiciste `git commit` sin `-m` y Git abrió su editor por defecto, que suele ser Vim. Vim tiene modos: arranca en **Normal**, no en **Insertar**. Bienvenido al club más grande de la informática.
 
 **Cómo lo resolvés.**
 
-1. Apretá `i` (entrás en modo inserción) y escribí el mensaje en la primera línea.
+1. Apretá <kbd>i</kbd> (entrás en **Insertar**) y escribí el mensaje en la primera línea.
 2. Apretá `Esc`.
 3. Escribí `:wq` y `Enter` (guardar y salir).
 
@@ -1823,7 +1855,7 @@ Type  :qa!  and press <Enter> to abandon all changes and exit Vim
 
 **Por qué pasa.** En Vim, `Ctrl+C` no cierra: cancela lo que estabas haciendo y te recuerda cómo salir. Y `Ctrl+Z` tampoco: lo manda a segundo plano y vas a ver `Suspended` (con `fg` volvés).
 
-**Cómo lo resolvés.** Hacé lo que dice el mensaje: `Esc`, `:qa!`, `Enter`. Si apretaste teclas al azar y la pantalla parece rota, `Esc` dos o tres veces y de nuevo `:qa!`. Si abajo dice `recording @q`, apretá `q` para cortar la grabación.
+**Cómo lo resolvés.** Hacé lo que dice el mensaje: `Esc`, `:qa!`, `Enter`. Si apretaste teclas al azar y la pantalla parece rota, `Esc` dos o tres veces y de nuevo `:qa!`. Si abajo dice `recording @q`, apretá <kbd>q</kbd> para cortar la grabación.
 
 **Cómo verificás que quedó.** Volvés al prompt de la terminal.
 
@@ -1866,7 +1898,7 @@ Swap file ".COMMIT_EDITMSG.swp" already exists!
 
 **Por qué pasa.** Vim guarda un archivo de respaldo (`.swp`) mientras editás. Si la vez anterior cerraste la terminal a la fuerza, ese respaldo quedó tirado y Vim cree que alguien más está editando.
 
-**Cómo lo resolvés.** Si es un mensaje de commit (no tiene nada valioso), apretá `D` para borrar el respaldo y seguí. Si era un archivo tuyo con trabajo a medias, apretá `R` para recuperarlo, guardá con `:w` y después borrá el `.swp` a mano.
+**Cómo lo resolvés.** Si es un mensaje de commit (no tiene nada valioso), apretá <kbd>D</kbd> para borrar el respaldo y seguí. Si era un archivo tuyo con trabajo a medias, apretá <kbd>R</kbd> para recuperarlo, guardá con `:w` y después borrá el `.swp` a mano.
 
 **Cómo verificás que quedó.** El archivo abre sin el aviso.
 
@@ -2039,7 +2071,10 @@ Si probaste lo del banco y no se resolvió, buenísimo: ahora tenés una duda de
 7. **Qué probaste:** las entradas del banco que intentaste y qué pasó con cada una.
 8. **Tu hipótesis:** qué creés que pasa, aunque no estés seguro. Equivocarse acá está perfecto: es la mitad del razonamiento.
 
-> **Ojo:** antes de pegar una salida, fijate que no tenga claves, tokens ni contraseñas (por ejemplo, el contenido de tu `.env`). Si aparece uno, borralo del mensaje y, si ya lo mandaste, revocalo.
+> **Ojo:** antes de pegar una salida, fijate que no tenga claves, tokens ni contraseñas (por ejemplo, el contenido de tu `.env`).
+>
+> - Si aparece uno, borralo del mensaje.
+> - Si ya lo mandaste, revocalo.
 
 Para juntar todo de una, corré esto en la carpeta del proyecto y pegá el resultado:
 
@@ -2083,4 +2118,35 @@ Qué creo que pasa:
 <tu hipótesis, aunque no estés seguro>
 ```
 
-> **Tip:** muchas veces, al completar la plantilla, la duda se resuelve sola. No es magia: ordenar el problema es la mitad de resolverlo. Si te pasa, mandala igual con un "ya lo resolví, era esto": le sirve al próximo.
+> **Tip:** muchas veces, al completar la plantilla, la duda se resuelve sola.
+>
+> - No es magia: ordenar el problema es la mitad de resolverlo.
+> - Si te pasa, mandala igual con un "ya lo resolví, era esto": le sirve al próximo.
+
+---
+
+## 11. Tus propias entradas
+
+Si te encontrás con un error que no está en el banco, podés sumar una entrada. Copiá esta ficha, completala y mandala.
+
+```text
+### D-NN · Me pasa: <mensaje corto o síntoma>
+
+**Mensaje de error.**
+
+<pegá el mensaje completo, o "sin mensaje de error">
+
+**Por qué pasa.** <...>
+
+**Cómo lo resolvés.**
+
+<comandos o pasos>
+
+**Cómo verificás que quedó.** <...>
+
+**Si no se resuelve, traé a la consulta:** <...>
+
+**Ver también:** <...>
+```
+
+Antes de mandarla, leé `CONTRIBUTING.md` para ver el formato y cómo proponer el cambio.

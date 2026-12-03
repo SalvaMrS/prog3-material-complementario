@@ -4,28 +4,143 @@ local figuras = os.getenv("FIGURAS_DIR") or "latex/figuras"
 local primer_h1_visto = false
 
 local CALLOUTS = {
-  { "^Ejercicio", "cexer", "\\faPencil*" },
-  { "^Situación", "chint", "\\faBolt" },
-  { "^Inseguridad", "cidea", "\\faHeart" },
-  { "^Respuesta sugerida", "ctip", "\\faComments" },
-  { "^Decí", "ctip", "\\faComments" },
-  { "^Énfasis", "cteach", "\\faStar" },
-  { "^Tiempo", "cnote", "\\faClock" },
-  { "^Checklist", "cterm", "\\faTasks" },
-  { "^Ojo", "cwarn", "\\faExclamationTriangle" },
-  { "^Cuidado", "cwarn", "\\faExclamationTriangle" },
-  { "^Si ya subiste", "cwarn", "\\faExclamationTriangle" },
-  { "^Antes de cualquier rescate", "cwarn", "\\faLifeRing" },
-  { "^Tip de terminal", "cterm", "\\faTerminal" },
-  { "^Tip de Vim", "cvim", "\\faEdit" },
-  { "^Tip", "ctip", "\\faLightbulb" },
-  { "^Prevención", "ctip", "\\faShield*" },
-  { "^Pista", "chint", "\\faSearch" },
-  { "^Si el commit", "chint", "\\faSearch" },
-  { "^Analogía", "cidea", "\\faBrain" },
-  { "^Nota para quien enseña", "cteach", "\\faChalkboardTeacher" },
-  { "^Nota", "cnote", "\\faThumbtack" },
+  { "^Ejercicio", "cexer", "\\faPencil*", "lejer" },
+  { "^Situación", "chint", "\\faBolt", "lextra" },
+  { "^Inseguridad", "cidea", "\\faHeart", "lextra" },
+  { "^Respuesta sugerida", "ctip", "\\faComments", "lextra" },
+  { "^Decí", "ctip", "\\faComments", "lextra" },
+  { "^Énfasis", "cteach", "\\faStar", "lextra" },
+  { "^Tiempo", "cnote", "\\faClock", "lextra" },
+  { "^Checklist", "cterm", "\\faTasks", "lextra" },
+  { "^Ojo", "cwarn", "\\faExclamationTriangle", "lwarn" },
+  { "^Cuidado", "cwarn", "\\faExclamationTriangle", "lwarn" },
+  { "^Si ya subiste", "cwarn", "\\faExclamationTriangle", "lwarn" },
+  { "^Antes de cualquier rescate", "cwarn", "\\faLifeRing", "lwarn" },
+  { "^Tip de terminal", "cterm", "\\faTerminal", "lterm" },
+  { "^Tip de Vim", "cvim", "\\faEdit", "lvim" },
+  { "^Tip", "ctip", "\\faLightbulb", "ltip" },
+  { "^Prevención", "ctip", "\\faShield*", "ltip" },
+  { "^Pista", "chint", "\\faSearch", "lhint" },
+  { "^Si el commit", "chint", "\\faSearch", "lhint" },
+  { "^Analogía", "cidea", "\\faBrain", "lidea" },
+  { "^Nota para quien enseña", "cteach", "\\faChalkboardTeacher", "lextra" },
+  { "^Nota", "cnote", "\\faThumbtack", "lnote" },
 }
+
+local usadas = {}
+
+local function esc(s)
+  local mapa = { ["\\"] = "\\textbackslash{}", ["{"] = "\\{", ["}"] = "\\}", ["&"] = "\\&", ["%"] = "\\%",
+    ["$"] = "\\$", ["#"] = "\\#", ["_"] = "\\_", ["^"] = "\\^{}", ["~"] = "\\~{}" }
+  return (s:gsub("[\\{}&%%$#_%^~]", mapa))
+end
+
+local function texto_de_lista(bloques)
+  local s = pandoc.utils.stringify(bloques[1] or "")
+  s = s:gsub("%s+", " ")
+  if #s > 72 then
+    s = s:sub(1, 72)
+    s = s:gsub("[^%s]*$", "") .. "…"
+  end
+  return esc(s)
+end
+
+-- Teclas, comandos y modos de Vim
+local NOMBRES_TECLA = {
+  ctrl = "Ctrl", control = "Ctrl", alt = "Alt", altgr = "AltGr", shift = "Shift", cmd = "Cmd", command = "Cmd",
+  super = "Super", win = "Win", windows = "Win", esc = "Esc", escape = "Esc", enter = "Enter", ["return"] = "Enter",
+  intro = "Enter", tab = "Tab", backspace = "Backspace", supr = "Supr", del = "Supr", delete = "Supr",
+  space = "Espacio", espacio = "Espacio", ["mayús"] = "Mayús", mayus = "Mayús", inicio = "Inicio", home = "Inicio",
+  fin = "Fin", ["end"] = "Fin", ["repág"] = "RePág", ["avpág"] = "AvPág", pgup = "RePág", pgdn = "AvPág",
+  insert = "Insert",
+}
+local MODIFICADORES = { ctrl = true, control = true, alt = true, altgr = true, shift = true, cmd = true, command = true, super = true, win = true, windows = true }
+local FLECHAS = { ["↑"] = true, ["↓"] = true, ["←"] = true, ["→"] = true }
+
+local function tecla_nombre(p)
+  local k = p:lower()
+  if NOMBRES_TECLA[k] then return NOMBRES_TECLA[k] end
+  if FLECHAS[p] then return p end
+  if p:match("^[Ff]%d%d?$") then return p:upper() end
+  return nil
+end
+
+local function tecla_tex(nombre) return "\\tecla{" .. esc(nombre) .. "}" end
+
+local function atajo(texto)
+  local partes = {}
+  for p in (texto .. "+"):gmatch("(.-)%+") do
+    table.insert(partes, (p:gsub("^%s+", ""):gsub("%s+$", "")))
+  end
+  if #partes == 1 then
+    local n = tecla_nombre(partes[1])
+    return n and tecla_tex(n) or nil
+  end
+  local hay_modificador = false
+  local salida = {}
+  for _, p in ipairs(partes) do
+    if p == "" then return nil end
+    local n = tecla_nombre(p)
+    if n then
+      if MODIFICADORES[p:lower()] then hay_modificador = true end
+      table.insert(salida, tecla_tex(n))
+    elseif #p == 1 or (utf8.len(p) == 1) then
+      table.insert(salida, tecla_tex(p:upper()))
+    else
+      return nil
+    end
+  end
+  if not hay_modificador then return nil end
+  return table.concat(salida, "\\sumatecla{}")
+end
+
+local MODOS = {
+  normal = { "vimnormal", "Normal" }, insertar = { "viminsertar", "Insertar" }, insert = { "viminsertar", "Insertar" },
+  comando = { "vimcomando", "Comando" }, visual = { "vimvisual", "Visual" },
+}
+
+function Inlines(inls)
+  local salida = {}
+  local i = 1
+  while i <= #inls do
+    local el = inls[i]
+    if el.t == "RawInline" and el.format:match("html") and el.text:lower() == "<kbd>" then
+      local j, contenido = i + 1, {}
+      while j <= #inls and not (inls[j].t == "RawInline" and inls[j].text:lower() == "</kbd>") do
+        table.insert(contenido, inls[j]); j = j + 1
+      end
+      if j <= #inls then
+        local txt = pandoc.utils.stringify(pandoc.Inlines(contenido))
+        local n = tecla_nombre(txt) or txt
+        table.insert(salida, pandoc.RawInline("latex", tecla_tex(n)))
+        i = j
+      else
+        table.insert(salida, el)
+      end
+    elseif el.t == "Code" then
+      local tex = atajo(el.text)
+      if tex then
+        table.insert(salida, pandoc.RawInline("latex", tex))
+      elseif el.text:match("^:%S") and #el.text <= 30 then
+        table.insert(salida, pandoc.RawInline("latex", "\\vimcmd{" .. esc(el.text) .. "}"))
+      else
+        table.insert(salida, el)
+      end
+    elseif el.t == "Strong" then
+      local txt = pandoc.utils.stringify(el):lower():gsub("^modo%s+", "")
+      local m = MODOS[txt]
+      if m then
+        table.insert(salida, pandoc.RawInline("latex", "\\modo{" .. m[1] .. "}{" .. m[2] .. "}"))
+      else
+        table.insert(salida, el)
+      end
+    else
+      table.insert(salida, el)
+    end
+    i = i + 1
+  end
+  return salida
+end
 
 local TERMINALES = { bash = "Terminal", sh = "Terminal", shell = "Terminal", console = "Terminal", powershell = "PowerShell" }
 local EDITORES = { python = "editor · Python", toml = "editor · TOML", markdown = "editor · Markdown", yaml = "editor · YAML", ini = "editor · config" }
@@ -96,10 +211,21 @@ local function diagrama(texto)
     .. pdf .. "}\\end{center}")
 end
 
+local VIM_MODOS = {
+  normal = { "vimnormal", "-- NORMAL --" }, insertar = { "viminsertar", "-- INSERTAR --" },
+  insert = { "viminsertar", "-- INSERTAR --" }, comando = { "vimcomando", "-- COMANDO --" },
+  command = { "vimcomando", "-- COMANDO --" }, visual = { "vimvisual", "-- VISUAL --" },
+}
+
 function CodeBlock(el)
   local lang = (el.classes[1] or ""):lower()
   if lang == "mermaid" then
     return diagrama(el.text)
+  elseif lang == "vim" or lang:match("^vim%-") then
+    local m = VIM_MODOS[lang:match("^vim%-(.+)$") or "normal"] or VIM_MODOS.normal
+    local pre = antes_de_ventana(el.text)
+    return raw(pre .. "\\begin{ventanavim}{" .. m[1] .. "}{}\n\\begin{Verbatim}\n" .. el.text ..
+      "\n\\end{Verbatim}\n\\tcblower\n" .. m[2] .. "\n\\end{ventanavim}")
   elseif TERMINALES[lang] then
     return ventana_terminal(lang, el.text)
   elseif EDITORES[lang] then
@@ -115,6 +241,10 @@ function BlockQuote(el)
   while el.content[1] and el.content[1].t == "RawBlock" and el.content[1].text:match("^\\needspace") do
     table.remove(el.content, 1)
   end
+  for _, b in ipairs(el.content) do
+    local x = b.t == "Para" and b.content[1]
+    if x and x.t == "RawInline" and x.text == "\\noindent{}" then table.remove(b.content, 1) end
+  end
   local primero = el.content[1]
   if not primero or primero.t ~= "Para" or not primero.content[1] or primero.content[1].t ~= "Strong" then
     return nil
@@ -122,18 +252,37 @@ function BlockQuote(el)
   local titulo = pandoc.utils.stringify(primero.content[1])
   for _, c in ipairs(CALLOUTS) do
     if titulo:match(c[1]) then
+      usadas[c[4]] = (usadas[c[4]] or 0) + 1
       if c[2] == "cexer" then
-        local titulo_ej = titulo:gsub("[%.:]%s*$", "")
+        -- "Ejercicio N.M · Título": número a la etiqueta mini, título a la barra
+        local inls = primero.content[1].content
+        local numero, titulo_inls, visto = {}, {}, false
+        for _, x in ipairs(inls) do
+          if not visto and x.t == "Str" and x.text == "·" then
+            visto = true
+          elseif visto then
+            table.insert(titulo_inls, x)
+          else
+            table.insert(numero, x)
+          end
+        end
+        if not visto then numero, titulo_inls = {}, inls end
+        local function latex(lista)
+          local s = pandoc.write(pandoc.Pandoc({ pandoc.Plain(lista) }), "latex")
+          return (s:gsub("[%.:]%s*$", ""):gsub("%s+$", ""))
+        end
+        local num = pandoc.utils.stringify(pandoc.Inlines(numero)):gsub("^Ejercicio%s*", "")
         local resto = {}
         for i = 2, #primero.content do table.insert(resto, primero.content[i]) end
         while #resto > 0 and (resto[1].t == "Space" or resto[1].t == "SoftBreak") do table.remove(resto, 1) end
-        local bloques = { raw("\\needspace{10\\baselineskip}\n\\begin{ejercicio}{" .. pandoc.write(pandoc.Pandoc({ pandoc.Plain(primero.content[1].content) }), "latex"):gsub("[%.:]%s*$", "") .. "}") }
+        local bloques = { raw("\\needspace{10\\baselineskip}\n\\begin{ejercicio}{" .. esc(num) .. "}{" .. latex(titulo_inls) .. "}") }
         if #resto > 0 then table.insert(bloques, pandoc.Para(resto)) end
         for i = 2, #el.content do table.insert(bloques, el.content[i]) end
         table.insert(bloques, raw("\\end{ejercicio}"))
         return bloques
       end
-      local bloques = { raw("\\needspace{5\\baselineskip}\n\\begin{recuadro}{" .. c[2] .. "}{" .. c[3] .. "}") }
+      local bloques = { raw("\\needspace{5\\baselineskip}\n\\begin{recuadro}{" .. c[2] .. "}{" .. c[3] .. "}{" .. c[4] ..
+        "}{" .. texto_de_lista(el.content) .. "}") }
       for _, b in ipairs(el.content) do table.insert(bloques, b) end
       table.insert(bloques, raw("\\end{recuadro}"))
       return bloques
@@ -170,8 +319,12 @@ local repo_dir = os.getenv("REPO_DIR") or "."
 
 -- Párrafo con una sola imagen: captura centrada, con marco suave y epígrafe.
 function Para(el)
-  if el.content[1] and el.content[1].t == "Strong" and #pandoc.utils.stringify(el) < 90 then
-    return { raw("\\needspace{5\\baselineskip}"), el }
+  local k = 1
+  local x = el.content[1]
+  if x and x.t == "RawInline" and x.text == "\\noindent{}" then k = 2 end
+  if el.content[k] and el.content[k].t == "Strong" and #pandoc.utils.stringify(el) < 90 then
+    local n = pandoc.utils.stringify(el):match("^Paso ") and 10 or 5
+    return { raw("\\needspace{" .. n .. "\\baselineskip}"), el }
   end
   if #el.content ~= 1 or el.content[1].t ~= "Image" then return nil end
   local im = el.content[1]
@@ -199,10 +352,23 @@ local function presenta_algo(b)
   return texto:match(":%s*$") or (b.content[1] and b.content[1].t == "Strong" and #texto < 120)
 end
 
+local function sin_sangria(b)
+  if (b.t == "Para" or b.t == "Plain") and b.t == "Para" then
+    table.insert(b.content, 1, pandoc.RawInline("latex", "\\noindent{}"))
+  end
+end
+
+local function es_etiqueta(b)
+  if b.t ~= "Para" then return false end
+  local primero = b.content[1]
+  return primero and (primero.t == "Strong") and #pandoc.utils.stringify(b) < 120
+end
+
 function Blocks(bloques)
   local salida = {}
   for i, b in ipairs(bloques) do
     local sig = bloques[i + 1]
+    local prev = bloques[i - 1]
     local reserva = sig and reserva_para(sig)
     if reserva and presenta_algo(b) then
       table.insert(salida, pandoc.RawBlock("latex", "\\needspace{" .. reserva .. "\\baselineskip}"))
@@ -213,6 +379,8 @@ function Blocks(bloques)
         table.insert(item, #item, pandoc.RawBlock("latex", "\\needspace{" .. reserva .. "\\baselineskip}"))
       end
     end
+    -- Sangría solo entre párrafos consecutivos de texto corrido
+    if b.t == "Para" and not (prev and prev.t == "Para" and not es_etiqueta(b)) then sin_sangria(b) end
     table.insert(salida, b)
   end
   return salida
@@ -235,7 +403,16 @@ function Pandoc(doc)
   return doc
 end
 
+function Listas(doc)
+  for nombre, n in pairs(usadas) do
+    if n > 0 then doc.meta["tiene_" .. nombre] = true end
+  end
+  return doc
+end
+
 return {
   { Blocks = Blocks, Pandoc = Pandoc },
+  { Inlines = Inlines },
   { CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table, Para = Para },
+  { Pandoc = Listas },
 }

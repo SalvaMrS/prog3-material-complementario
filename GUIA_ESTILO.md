@@ -68,8 +68,6 @@ Usá exactamente esta estructura, con líneas en blanco entre los bloques, para 
 >
 > **Situación.** Dos o tres líneas que lo conectan con la problemática del módulo (un TP real).
 >
-> **Para qué.** Una línea: el sentido.
->
 > **Necesitás.** Archivos, carpeta o comandos de partida.
 >
 > **Hacé esto:**
@@ -125,3 +123,34 @@ Reglas:
 ## Recuadros de la guía docente
 
 `> **Énfasis:**`, `> **Situación:**`, `> **Inseguridad:**`, `> **Respuesta sugerida:**` (o `> **Decí:**`), `> **Tiempo:**`, `> **Checklist:**`.
+
+
+## Convenciones de marcado (v2, 2026-12-02)
+
+### Teclas y atajos
+- Cada atajo se escribe como código en línea con `+` entre teclas: `Ctrl+C`, `Ctrl+Shift+V`, `Alt+F4`. El PDF dibuja **una tecla por cada parte** del atajo (cada tecla en su propio recuadro).
+- Teclas sueltas (`Esc`, `Enter`, `Tab`, `Backspace`, `Supr`, `Espacio`, flechas `↑ ↓ ← →`, `F1` a `F12`) también salen como tecla.
+- Para una tecla de letra suelta (por ejemplo `i` en Vim) usá `<kbd>i</kbd>`; para una secuencia, una `<kbd>` por tecla: `<kbd>d</kbd><kbd>d</kbd>`.
+- Los comandos de Vim que empiezan con dos puntos (`:wq`, `:q!`, `:w`) se escriben como código en línea normal; el PDF los dibuja como **comando de Vim** (recuadro violeta con monoespaciado), distinto de una tecla.
+
+### Modos de Vim
+- Nombres de modo en negrita exacta: **Normal**, **Insertar**, **Comando**, **Visual**. El PDF los dibuja como etiquetas de color (Normal = azul, Insertar = verde, Comando = naranja, Visual = violeta).
+- Pantallas de Vim: bloque ```` ```vim normal ````, ```` ```vim insertar ````, ```` ```vim comando ```` o ```` ```vim visual ```` (la palabra después de `vim` define la barra de modo de color al pie de la ventana).
+
+### Recuadros con ítems
+- Todo recuadro `> **Tip...**`, `> **Ojo...**`, `> **Pista...**`: si tiene más de una idea, va como **lista con viñetas**, una idea por ítem, con una frase de apertura de una línea. Nada de párrafos largos dentro de un recuadro.
+
+### Diagramas
+- Todo diagrama va como ```` ```mermaid ````. **Nunca** se duplica el mismo diagrama en ASCII ni en una segunda versión. Tampoco se repite el mismo diagrama en dos lugares del mismo documento (si hay que volver a mencionarlo, se remite a la sección).
+- Elegí el tipo de diagrama según lo que se muestra:
+  - Historial de commits y ramas: `gitGraph`.
+  - Flujos y árboles de decisión: `flowchart` (TD o LR).
+  - Estados (modos de Vim, estados de un archivo en Git): `stateDiagram-v2`.
+  - Quién hace qué entre local, remoto y personas (push, pull, PR): `sequenceDiagram`.
+  - Zonas o áreas (working directory, staging, repositorio): `flowchart LR` con `subgraph`.
+
+### Ejercicios
+- Formato: `> **Ejercicio N.M · Título corto con verbo**`. El PDF muestra arriba una etiqueta mini "EJERCICIO N.M" y debajo el título. No hay línea "Para qué".
+
+### Problemas de arranque
+- Cada módulo abre con un problema **distinto**: M1 no corre en otra máquina (falta una librería); M2 rompí algo y quiero volver (23:40, TP); M3 dos personas tocaron el mismo archivo; M4 heredé un proyecto que no trae instrucciones y hay que investigarlo (README ausente, rutas absolutas, versión de Python, datos faltantes). El primer error de M4 **no** es `ModuleNotFoundError`.

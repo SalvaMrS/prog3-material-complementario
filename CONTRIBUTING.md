@@ -6,9 +6,10 @@ Antes de escribir, leé [GUIA_ESTILO.md](GUIA_ESTILO.md). Ahí están el enfoque
 
 ## Flujo: issue, rama y pull request
 
-1. **Abrí un issue.** Contá qué querés cambiar y por qué. Hay dos plantillas:
+1. **Abrí un issue.** Contá qué querés cambiar y por qué. Hay tres plantillas:
    - **Duda nueva**: un error que te trabó y que todavía no está en el banco de dudas.
    - **Error en el material**: algo que dice mal, que falta o que confunde.
+   - **Situación docente nueva**: una situación de clase que la guía docente no contempla (para el equipo docente).
 2. **Esperá una respuesta** antes de escribir mucho. Así evitamos trabajo repetido o cambios que no van.
 3. **Creá una rama** desde `main`, con un nombre corto y descriptivo:
 

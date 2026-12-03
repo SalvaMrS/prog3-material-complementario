@@ -22,6 +22,7 @@ El material tiene tres partes:
 | [Módulo 3 · Los dos tocamos el mismo archivo](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/03_git_remoto_colaborativo.pdf) | GitHub, pull requests y conflictos |
 | [Módulo 4 · Me pasaron un proyecto y no corre](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/04_proyecto_reproducible.pdf) | Proyecto reproducible sobre un TP real |
 | [Banco de dudas](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/06_banco_de_dudas.pdf) | "Me pasa esto": por qué pasa, cómo lo resolvés y qué traer a la consulta |
+| [Contrato de trabajo y evaluación](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/07_contrato_y_evaluacion.pdf) | Qué se espera de vos, qué se evalúa, cómo se devuelve y qué hacemos si pasa algo |
 
 Cada módulo trae ejercicios intercalados y, al final, la sección **Soluciones**.
 
