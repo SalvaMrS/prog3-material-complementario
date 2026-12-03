@@ -13,6 +13,7 @@
 \renewcommand{\checkmark}{\ding{51}}
 \usepackage[most]{tcolorbox}
 \usepackage{fvextra}
+\usepackage{needspace}
 \usepackage{longtable,booktabs,array,calc}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -36,6 +37,9 @@
   pdftitle={$title$},pdfauthor={$autor$},pdfsubject={$materia$ · $carrera$}}
 
 \setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
 \setlength{\parskip}{4pt plus 1pt}
 \setlist{itemsep=2pt,topsep=3pt}
 \providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
@@ -49,8 +53,8 @@
 \def\seccionaux#1. #2\relax{\ifx\relax#2\relax #1\else\tcbox[on line,colback=acento,colframe=acento,arc=3pt,boxsep=1pt,left=4pt,right=4pt,top=1pt,bottom=1pt]{\color{white}#1}\hspace{6pt}#2\fi}
 % Cada sección arranca en página nueva (salvo la primera, que sigue a la intro)
 \newcommand{\sectionbreak}{\ifnum\value{section}>0 \clearpage\fi}
-\titleformat{\subsection}{\large\bfseries\color{acento}}{}{0pt}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\color{tinta}}{}{0pt}{}
+\titleformat{\subsection}{\needspace{8\baselineskip}\large\bfseries\color{acento}}{}{0pt}{}
+\titleformat{\subsubsection}{\needspace{6\baselineskip}\normalsize\bfseries\color{tinta}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{16pt}{8pt}
 \titlespacing*{\subsection}{0pt}{12pt}{4pt}
 
@@ -69,9 +73,9 @@
 \tcbset{ventana/.style={enhanced,breakable,arc=4pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
   colback=#1,coltext=textoterm,fonttitle=\scriptsize\sffamily,toptitle=1pt,bottomtitle=1pt,
   drop fuzzy shadow=black!40,before skip=6pt,after skip=8pt}}
-\newtcolorbox{terminal}[1]{ventana=fondoterm,colbacktitle=barraterm,coltitle=gris!40,title={\botones\hspace{6pt}#1}}
-\newtcolorbox{salida}{ventana=fondosalida,colbacktitle=black,coltitle=gris!40,title={\botones\hspace{6pt}salida}}
-\newtcolorbox{editor}[1]{ventana=fondoterm,colbacktitle=barraterm,coltitle=gris!40,title={\botones\hspace{6pt}#1}}
+\newtcolorbox{terminal}[2][]{ventana=fondoterm,colbacktitle=barraterm,coltitle=gris!40,title={\botones\hspace{6pt}#2},#1}
+\newtcolorbox{salida}[1][]{ventana=fondosalida,colbacktitle=black,coltitle=gris!40,title={\botones\hspace{6pt}salida},#1}
+\newtcolorbox{editor}[2][]{ventana=fondoterm,colbacktitle=barraterm,coltitle=gris!40,title={\botones\hspace{6pt}#2},#1}
 \newcommand{\prompt}[1]{\textcolor{prompt}{\textbf{#1}}}
 \newcommand{\comentario}[1]{\textcolor{comentario}{\textit{#1}}}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
@@ -85,11 +89,19 @@
   \includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{#1}\par\vspace{4pt}
   \begin{minipage}{0.88\linewidth}\centering\footnotesize\color{gris}\faCamera\ }{\end{minipage}\end{minipage}\end{center}\par}
 
+
+% Ejercicio: caja con barra de título, aireada
+\newtcolorbox{ejercicio}[1]{enhanced,breakable,colback=cexer!4,colframe=cexer,boxrule=0.8pt,arc=5pt,
+  left=12pt,right=12pt,top=8pt,bottom=10pt,colbacktitle=cexer,coltitle=white,
+  fonttitle=\bfseries\large,title={\faPencil*\hspace{6pt}#1},toptitle=3pt,bottomtitle=3pt,
+  before skip=14pt,after skip=14pt,
+  before upper={\setlength{\parskip}{7pt}\setlist{itemsep=5pt,topsep=4pt}}}
+
 % Recuadros
 \newtcolorbox{recuadro}[3]{enhanced,breakable,colback=#1!7,colframe=#1,boxrule=0pt,leftrule=4pt,arc=4pt,
   left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=6pt,after skip=8pt,
   overlay unbroken and first={\node[anchor=north west,text=#1] at ([xshift=8pt,yshift=-5pt]frame.north west) {\large #2};},
-  left=30pt}
+  left=30pt,before upper={\setlength{\parskip}{5pt}}}
 \colorlet{cwarn}{red!75!black}\colorlet{ctip}{green!55!black}\colorlet{cterm}{blue!70!black}
 \colorlet{cvim}{violet}\colorlet{chint}{orange!85!black}\colorlet{cidea}{magenta!70!black}
 \colorlet{cnote}{gray!80!black}\colorlet{cexer}{teal!70!black}\colorlet{cteach}{cyan!60!black}

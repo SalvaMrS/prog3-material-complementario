@@ -32,6 +32,20 @@ local EDITORES = { python = "editor · Python", toml = "editor · TOML", markdow
 
 local function raw(s) return pandoc.RawBlock("latex", s) end
 
+local function contar_lineas(texto)
+  local n = 1
+  for _ in texto:gmatch("\n") do n = n + 1 end
+  return n
+end
+
+-- Reserva lugar antes de una ventana y evita cortarla si es corta.
+local function antes_de_ventana(texto)
+  local n = contar_lineas(texto)
+  local reserva = math.min(n + 4, 18)
+  local opcion = n <= 22 and "[unbreakable]" or ""
+  return "\\needspace{" .. reserva .. "\\baselineskip}\n", opcion
+end
+
 -- Caracteres de control de Verbatim: ¦ escape, « abre, » cierra.
 local function escapar_verbatim(s)
   return (s:gsub("¦", "|"):gsub("«", "<<"):gsub("»", ">>"))
@@ -50,12 +64,14 @@ local function ventana_terminal(lang, texto)
       table.insert(lineas, "¦prompt«" .. prompt .. "» " .. l)
     end
   end
-  return raw("\\begin{terminal}{" .. TERMINALES[lang] .. "}\n\\begin{Verbatim}[commandchars=¦«»]\n"
+  local pre, opcion = antes_de_ventana(texto)
+  return raw(pre .. "\\begin{terminal}" .. opcion .. "{" .. TERMINALES[lang] .. "}\n\\begin{Verbatim}[commandchars=¦«»]\n"
     .. table.concat(lineas, "\n") .. "\n\\end{Verbatim}\n\\end{terminal}")
 end
 
 local function ventana_salida(texto)
-  return raw("\\begin{salida}\n\\begin{Verbatim}\n" .. texto .. "\n\\end{Verbatim}\n\\end{salida}")
+  local pre, opcion = antes_de_ventana(texto)
+  return raw(pre .. "\\begin{salida}" .. opcion .. "\n\\begin{Verbatim}\n" .. texto .. "\n\\end{Verbatim}\n\\end{salida}")
 end
 
 local function diagrama(texto)
@@ -87,13 +103,18 @@ function CodeBlock(el)
   elseif TERMINALES[lang] then
     return ventana_terminal(lang, el.text)
   elseif EDITORES[lang] then
-    return { raw("\\begin{editor}{" .. EDITORES[lang] .. "}"), el, raw("\\end{editor}") }
+    local pre, opcion = antes_de_ventana(el.text)
+    return { raw(pre .. "\\begin{editor}" .. opcion .. "{" .. EDITORES[lang] .. "}"), el, raw("\\end{editor}") }
   else
     return ventana_salida(el.text)
   end
 end
 
 function BlockQuote(el)
+  -- Saca reservas de espacio que el filtro de párrafos haya puesto adentro.
+  while el.content[1] and el.content[1].t == "RawBlock" and el.content[1].text:match("^\\needspace") do
+    table.remove(el.content, 1)
+  end
   local primero = el.content[1]
   if not primero or primero.t ~= "Para" or not primero.content[1] or primero.content[1].t ~= "Strong" then
     return nil
@@ -101,7 +122,18 @@ function BlockQuote(el)
   local titulo = pandoc.utils.stringify(primero.content[1])
   for _, c in ipairs(CALLOUTS) do
     if titulo:match(c[1]) then
-      local bloques = { raw("\\begin{recuadro}{" .. c[2] .. "}{" .. c[3] .. "}") }
+      if c[2] == "cexer" then
+        local titulo_ej = titulo:gsub("[%.:]%s*$", "")
+        local resto = {}
+        for i = 2, #primero.content do table.insert(resto, primero.content[i]) end
+        while #resto > 0 and (resto[1].t == "Space" or resto[1].t == "SoftBreak") do table.remove(resto, 1) end
+        local bloques = { raw("\\needspace{10\\baselineskip}\n\\begin{ejercicio}{" .. pandoc.write(pandoc.Pandoc({ pandoc.Plain(primero.content[1].content) }), "latex"):gsub("[%.:]%s*$", "") .. "}") }
+        if #resto > 0 then table.insert(bloques, pandoc.Para(resto)) end
+        for i = 2, #el.content do table.insert(bloques, el.content[i]) end
+        table.insert(bloques, raw("\\end{ejercicio}"))
+        return bloques
+      end
+      local bloques = { raw("\\needspace{5\\baselineskip}\n\\begin{recuadro}{" .. c[2] .. "}{" .. c[3] .. "}") }
       for _, b in ipairs(el.content) do table.insert(bloques, b) end
       table.insert(bloques, raw("\\end{recuadro}"))
       return bloques
@@ -138,11 +170,52 @@ local repo_dir = os.getenv("REPO_DIR") or "."
 
 -- Párrafo con una sola imagen: captura centrada, con marco suave y epígrafe.
 function Para(el)
+  if el.content[1] and el.content[1].t == "Strong" and #pandoc.utils.stringify(el) < 90 then
+    return { raw("\\needspace{5\\baselineskip}"), el }
+  end
   if #el.content ~= 1 or el.content[1].t ~= "Image" then return nil end
   local im = el.content[1]
   local ruta = im.src:gsub("^%.%./", "")
   local epigrafe = pandoc.write(pandoc.Pandoc({ pandoc.Plain(im.caption) }), "latex")
   return raw("\\begin{captura}{" .. repo_dir .. "/" .. ruta .. "}\n" .. epigrafe .. "\n\\end{captura}")
+end
+
+-- Una línea que presenta una ventana ("Salida esperada:") no queda sola al pie:
+-- se reserva lugar para la línea y la ventana completa.
+local function reserva_para(sig)
+  if sig.t == "CodeBlock" then
+    local n = 1
+    for _ in sig.text:gmatch("\n") do n = n + 1 end
+    return math.min(n + 7, 26)
+  elseif sig.t == "Table" or sig.t == "BulletList" or sig.t == "OrderedList" then
+    return 9
+  end
+  return nil
+end
+
+local function presenta_algo(b)
+  if b.t ~= "Para" and b.t ~= "Plain" then return false end
+  local texto = pandoc.utils.stringify(b)
+  return texto:match(":%s*$") or (b.content[1] and b.content[1].t == "Strong" and #texto < 120)
+end
+
+function Blocks(bloques)
+  local salida = {}
+  for i, b in ipairs(bloques) do
+    local sig = bloques[i + 1]
+    local reserva = sig and reserva_para(sig)
+    if reserva and presenta_algo(b) then
+      table.insert(salida, pandoc.RawBlock("latex", "\\needspace{" .. reserva .. "\\baselineskip}"))
+    elseif reserva and (b.t == "OrderedList" or b.t == "BulletList") and sig.t == "CodeBlock" then
+      local item = b.content[#b.content]
+      local ultimo = item[#item]
+      if ultimo and presenta_algo(ultimo) then
+        table.insert(item, #item, pandoc.RawBlock("latex", "\\needspace{" .. reserva .. "\\baselineskip}"))
+      end
+    end
+    table.insert(salida, b)
+  end
+  return salida
 end
 
 function Pandoc(doc)
@@ -163,6 +236,6 @@ function Pandoc(doc)
 end
 
 return {
-  { Pandoc = Pandoc },
+  { Blocks = Blocks, Pandoc = Pandoc },
   { CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table, Para = Para },
 }

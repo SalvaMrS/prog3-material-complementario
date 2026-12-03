@@ -3,6 +3,16 @@
 Todos los cambios del material quedan registrados acá y en el historial de commits.
 Formato: fecha, qué cambió y por qué.
 
+## 2026-12-02: ejercicios más claros y saltos de página
+
+- Cada módulo empieza con un **mapa del módulo**: la problemática central dividida en problemas, con la sección y los ejercicios de cada uno.
+- Los ejercicios se dividen en **subproblemas** a), b), c) con una sola idea cada uno, siguiendo lo que plantea la Diplomatura sobre carga cognitiva (segmentación, andamiaje y ejemplos progresivos) y las cinco dimensiones de una consigna.
+- Cada ejercicio tiene situación, para qué, qué necesitás, qué hacer, cuándo terminaste y una pista mínima.
+- Las soluciones van **paso a paso**, con idea, un paso por subproblema, qué hace cada paso, error típico y una pregunta para pensar. Se probaron con git y uv reales.
+- Párrafos más cortos y listas en lugar de enumeraciones.
+- Saltos de página: ningún título ni presentación queda suelto al pie. `scripts/revisar_saltos.py` lo comprueba en cada PDF.
+- Nuevo recuadro de ejercicio con barra de título.
+
 ## 2026-12-02: enfoque de material complementario
 
 - El material deja de presentarse como un taller aparte: es material complementario de Programación 3 para las clases de consulta.

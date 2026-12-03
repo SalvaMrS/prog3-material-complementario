@@ -46,6 +46,20 @@ Al terminar este módulo vas a poder:
 
 Si algo no te sale, buscá el mensaje de error en el *Banco de dudas* antes de la consulta.
 
+### Mapa del módulo
+
+La problemática central del módulo es "en mi máquina anda": el proyecto funciona en tu computadora y no en la de otra persona. Se divide en cinco problemas, cada uno con su sección y sus ejercicios.
+
+| Problema | Dónde se ve | Ejercicios |
+|---|---|---|
+| 1. El entorno no se aísla ni viaja: no sabés si estás "adentro" de tu `.venv` | Secciones 4.1 y 5.1 | 1.3 |
+| 2. Las dependencias no quedan registradas: ¿qué pedí y qué se instaló? | Secciones 4.3 y 5.2 | 1.4 |
+| 3. No saber qué se versiona y qué se ignora | Secciones 4.4 y 5.3 | 1.2, 1.5 |
+| 4. Sin historia: Git sin configurar, sin commits y con Vim de sorpresa | Secciones 3.4, 4.5, 5.4 y 5.5 | 1.1, 1.6, 1.7 |
+| 5. Reproducir el proyecto en otra máquina | Secciones 5.6 y 5.7 | 1.8 |
+
+Los ejercicios graduados de la sección 6 recorren los mismos cinco problemas de punta a punta.
+
 ## 3. Antes de empezar
 
 Necesitás tres herramientas: **Python 3.12 o superior**, **Git** y **uv**. Para cada una hay un chequeo que te dice si ya la tenés.
@@ -74,7 +88,9 @@ Si alguno dice "comando no encontrado" o "no se reconoce como nombre de un cmdle
 
 ### 3.2 Instalar Git
 
-**Windows.** Descargá **Git for Windows** desde <https://git-scm.com/download/win> y ejecutá el instalador. Las opciones por defecto sirven; si te pregunta por el editor, elegí uno que no sea Vim si no querés conocerlo todavía (más abajo vas a ver cómo cambiarlo igual). Alternativa por terminal:
+**Windows.** Descargá **Git for Windows** desde <https://git-scm.com/download/win> y ejecutá el instalador. Las opciones por defecto sirven.
+
+Si te pregunta por el editor, elegí uno que no sea Vim si no querés conocerlo todavía (más abajo vas a ver cómo cambiarlo igual). Alternativa por terminal:
 
 ```powershell
 winget install --id Git.Git -e
@@ -105,7 +121,9 @@ O con Homebrew: `brew install git`.
 
 ### 3.3 Instalar uv
 
-`uv` es un gestor de paquetes y proyectos de Python escrito en Rust, hecho por Astral. Es rápido (la analogía: `pip` es ir en colectivo; `uv` es ir en moto) y reemplaza a varias herramientas a la vez: `pip`, `venv`, e incluso instala versiones de Python.
+`uv` es un gestor de paquetes y proyectos de Python escrito en Rust, hecho por Astral.
+
+Es rápido (la analogía: `pip` es ir en colectivo; `uv` es ir en moto) y reemplaza a varias herramientas a la vez: `pip`, `venv`, e incluso instala versiones de Python.
 
 **Linux y macOS:**
 
@@ -167,7 +185,23 @@ init.defaultBranch=main
 
 > **Tip de terminal:** `--global` guarda la configuración en tu usuario (archivo `~/.gitconfig`, en Windows `C:\Users\vos\.gitconfig`) para todos los repos. Sin `--global`, vale solo para el repo actual. En una computadora compartida del laboratorio, considerá omitir `--global` y configurar solo dentro de tu proyecto, para no dejar tu identidad pegada a la máquina.
 
-> **Ejercicio 1.1 · Completá el comando.** Tu compañera de TP te dicta: "quiero que Git use `nano` como editor en todos mis repos". Completá los huecos: `git config ____ core.____ "____"`. Ejecutalo y leé el valor con un segundo `git config`. Terminaste cuando ese segundo comando imprime `nano`. (Para volver atrás: `git config --global --unset core.editor`.)
+> **Ejercicio 1.1 · Completá el comando de configuración**
+>
+> **Situación.** Tu compañera de TP te dicta: "quiero que Git use `nano` como editor en todos mis repos". Es el problema 4 del mapa (Git sin historia): antes de commitear, Git tiene que estar configurado.
+>
+> **Para qué.** Aprender la forma `git config --global clave valor` y cómo leer lo que quedó guardado.
+>
+> **Necesitás.** Una terminal con Git instalado.
+>
+> **Hacé esto:**
+>
+> - **a)** Completá los huecos: `git config ____ core.____ "____"`.
+> - **b)** Ejecutá el comando completo.
+> - **c)** Leé el valor guardado con un segundo `git config`.
+>
+> **Terminaste cuando** el segundo comando imprime `nano`.
+>
+> **Si te trabás:** para leer un valor se usa la misma clave, sin el valor al final. Para volver atrás: `git config --global --unset core.editor`.
 
 ## 4. Conceptos
 
@@ -220,7 +254,9 @@ flowchart TD
 - **`.python-version`**: qué versión de Python usa el proyecto.
 - **`.venv/`**: el entorno construido. Es un resultado, no una fuente.
 
-Analogía: `pyproject.toml` es la receta ("harina, huevos"); `uv.lock` es el ticket del supermercado con marca y lote de cada cosa; `.venv` es el plato servido. Si tenés la receta y el ticket, cualquiera te cocina el mismo plato. El plato servido no lo mandás por correo.
+Analogía: `pyproject.toml` es la receta ("harina, huevos"); `uv.lock` es el ticket del supermercado con marca y lote de cada cosa; `.venv` es el plato servido.
+
+Si tenés la receta y el ticket, cualquiera te cocina el mismo plato. El plato servido no lo mandás por correo.
 
 ### 4.4 ¿Qué se versiona y qué no?
 
@@ -237,7 +273,23 @@ Analogía: `pyproject.toml` es la receta ("harina, huevos"); `uv.lock` es el tic
 
 > **Ojo (concepto clave):** `.venv` tiene rutas absolutas de tu máquina adentro y binarios compilados para tu SO. Copiarlo a la computadora de otra persona suele no funcionar. Lo que viaja es la **receta**, no el plato.
 
-> **Ejercicio 1.2 · ¿Va a Git o no?** Tu TP tiene estos archivos: `main.py`, `pyproject.toml`, `uv.lock`, `.venv/`, `__pycache__/`, `.env` (con una API key) y `datos_de_prueba.csv` (12 KB, el programa lo necesita para arrancar). En papel, elegí cuáles se versionan y cuáles se ignoran. Terminaste cuando tenés las dos listas y una frase de justificación por cada archivo que dejaste afuera.
+> **Ejercicio 1.2 · Decidí qué va a Git y qué no**
+>
+> **Situación.** Tu TP tiene siete archivos y tenés que decidir cuáles viajan en el repositorio. Es el problema 3 del mapa (no saber qué se versiona).
+>
+> **Para qué.** Distinguir la receta (se versiona) de lo que se regenera o es secreto (se ignora).
+>
+> **Necesitás.** Papel y lápiz. Los archivos son `main.py`, `pyproject.toml`, `uv.lock`, `.venv/`, `__pycache__/`, `.env` (con una API key) y `datos_de_prueba.csv` (12 KB, el programa lo necesita para arrancar).
+>
+> **Hacé esto:**
+>
+> - **a)** Armá la lista de los archivos que se versionan.
+> - **b)** Armá la lista de los que se ignoran.
+> - **c)** Escribí una frase de justificación por cada archivo que dejaste afuera.
+>
+> **Terminaste cuando** tenés las dos listas y una frase por cada archivo ignorado.
+>
+> **Si te trabás:** preguntate de cada archivo si se puede regenerar con un comando o si contiene un secreto.
 
 ### 4.5 Git en tres áreas
 
@@ -283,7 +335,9 @@ cd prueba-venv
 python -m venv .venv
 ```
 
-No imprime nada. Si ahora hacés `ls` (o `dir` en PowerShell) vas a ver la carpeta `.venv`. Significa: "usá el módulo `venv` de Python para crear un entorno en la carpeta `.venv`".
+No imprime nada. Si ahora hacés `ls` (o `dir` en PowerShell) vas a ver la carpeta `.venv`.
+
+El comando significa: "usá el módulo `venv` de Python para crear un entorno en la carpeta `.venv`".
 
 **Activarlo.** Acá cambia según el sistema:
 
@@ -366,7 +420,24 @@ Los problemas del camino clásico, para entender por qué existe `uv`:
 
 > **Tip de terminal:** `deactivate`, `source`, `ls`, `cd` y las flechas arriba/abajo (para repetir comandos) son tus mejores amigos. Con la tecla **Tab** la terminal autocompleta nombres de archivos: escribí `.venv\Sc` + Tab.
 
-> **Ejercicio 1.3 · Predecí antes de ejecutar.** Dentro de una carpeta con un `.venv` recién creado con `python -m venv .venv`, corré `python -c "import sys; print(sys.prefix == sys.base_prefix)"`. Anotá qué esperás que imprima **antes** de activar y **después** de activar el entorno, y recién ahí ejecutalo. Terminaste cuando tus dos predicciones coinciden con lo que imprime (y si no, sabés explicar por qué).
+> **Ejercicio 1.3 · Predecí si el entorno está activo**
+>
+> **Situación.** Creaste un `.venv` pero no estás seguro de si estás "adentro". Es el problema 1 del mapa (el entorno no viaja ni se aísla): hay que saber en qué Python estás parado.
+>
+> **Para qué.** Comprobar con código, y no solo con el prompt, si el entorno está activado.
+>
+> **Necesitás.** Una carpeta con un `.venv` recién creado con `python -m venv .venv`.
+>
+> **Hacé esto:**
+>
+> - **a)** Predecí qué imprime `python -c "import sys; print(sys.prefix == sys.base_prefix)"` **antes** de activar el entorno. Anotalo.
+> - **b)** Predecí qué imprime **después** de activarlo. Anotalo.
+> - **c)** Ejecutá el comando en los dos momentos.
+> - **d)** Compará con tus predicciones y explicá cualquier diferencia.
+>
+> **Terminaste cuando** tus dos predicciones coinciden con lo que imprime (y si no, sabés explicar por qué).
+>
+> **Si te trabás:** `sys.prefix` es la carpeta del Python que corre y `sys.base_prefix` la del Python original; compará a qué carpeta apunta cada uno.
 
 ### 5.2 Camino moderno: `uv`
 
@@ -473,7 +544,9 @@ uv run main.py
 └─────────────┴────────────────┘
 ```
 
-`uv run` ejecuta tu programa **dentro** del entorno del proyecto, sin que tengas que activar nada. Antes de correr, comprueba que el entorno esté al día con el `uv.lock` y, si no, lo arregla. Por eso en `uv` casi nunca hace falta `source .venv/bin/activate`.
+`uv run` ejecuta tu programa **dentro** del entorno del proyecto, sin que tengas que activar nada.
+
+Antes de correr, comprueba que el entorno esté al día con el `uv.lock` y, si no, lo arregla. Por eso en `uv` casi nunca hace falta `source .venv/bin/activate`.
 
 > **Ojo:** `error: Failed to spawn: main.py ... No such file or directory` o `No pyproject.toml found` casi siempre significa que estás parado en una carpeta que no es la del proyecto. Mirá con `pwd` (en PowerShell también funciona `pwd`) dónde estás y hacé `cd saludador`.
 
@@ -485,7 +558,25 @@ uv run main.py
 | Windows PowerShell | `.venv\Scripts\Activate.ps1` |
 | Windows cmd | `.venv\Scripts\activate.bat` |
 
-> **Ejercicio 1.4 · Pediste una, llegaron cinco.** Creá un proyecto con `uv init --no-package contador`, entrá a la carpeta, agregá `requests` con `uv add` y contá cuántas entradas `name = ` tiene `uv.lock` (`grep -c '^name = ' uv.lock`). Después quitá la dependencia con `uv remove requests` y contá de nuevo. Terminaste cuando podés explicar de dónde sale cada número.
+> **Ejercicio 1.4 · Pediste una, llegaron cinco**
+>
+> **Situación.** Agregás `requests` a un proyecto y `uv` instala más paquetes de los que pediste. Es el problema 2 del mapa (dependencias sin registro): hay que ver qué anota `uv.lock`.
+>
+> **Para qué.** Entender que `uv.lock` registra también las dependencias de tus dependencias.
+>
+> **Necesitás.** `uv` instalado y conexión a internet.
+>
+> **Hacé esto:**
+>
+> - **a)** Creá el proyecto con `uv init --no-package contador` y entrá a la carpeta.
+> - **b)** Agregá `requests` con `uv add requests`.
+> - **c)** Contá las entradas del lock con `grep -c '^name = ' uv.lock`.
+> - **d)** Quitá la dependencia con `uv remove requests` y contá de nuevo.
+> - **e)** Explicá de dónde sale cada número.
+>
+> **Terminaste cuando** podés explicar de dónde sale cada número.
+>
+> **Si te trabás:** una de las entradas es tu propio proyecto; las otras son `requests` y lo que necesita.
 
 **Otros comandos de uso diario:**
 
@@ -534,13 +625,34 @@ __pycache__/
 .env
 ```
 
-Cada línea es un patrón: `.venv/` ignora esa carpeta y todo lo que tiene adentro; `*.pyc` ignora cualquier archivo que termine en `.pyc`; `.env` ignora el archivo donde suelen ir claves secretas.
+Cada línea es un patrón:
+
+- `.venv/` ignora esa carpeta y todo lo que tiene adentro.
+- `*.pyc` ignora cualquier archivo que termine en `.pyc`.
+- `.env` ignora el archivo donde suelen ir claves secretas.
 
 > **Ojo:** el `.gitignore` solo evita que se agreguen archivos **nuevos**. Si ya hiciste `git add` de `.venv` antes de ignorarlo, Git lo sigue siguiendo. Se arregla con `git rm -r --cached .venv` (saca la carpeta del seguimiento sin borrarla del disco) y un commit.
 
 > **Ojo:** **no** pongas `uv.lock` en el `.gitignore`. Es el archivo que hace reproducible tu proyecto.
 
-> **Ejercicio 1.5 · Encontrá el error.** Un compañero hizo `git init`, creó `main.py` y un `.env` con `API_KEY=abc123`, y recién después de `git add .` y `git commit` se acordó de que no tenía `.gitignore`. Reproducí la situación en una carpeta nueva y dejá el repositorio de modo que `.env` quede ignorado y fuera del seguimiento, sin borrar el archivo del disco. Terminaste cuando `git status` dice `working tree clean`, `ls -a` todavía muestra `.env` y `git ls-files` no lo lista.
+> **Ejercicio 1.5 · Encontrá el error del `.env`**
+>
+> **Situación.** Un compañero hizo `git init`, creó `main.py` y un `.env` con `API_KEY=abc123`, y recién después de `git add .` y `git commit` se acordó de que no tenía `.gitignore`. Es el problema 3 del mapa (qué se versiona): el secreto ya quedó adentro.
+>
+> **Para qué.** Aprender que `.gitignore` no alcanza si el archivo ya está en el seguimiento.
+>
+> **Necesitás.** Una carpeta nueva y vacía.
+>
+> **Hacé esto:**
+>
+> - **a)** Reproducí la situación: `git init`, `main.py`, `.env` con la clave, `git add .` y primer commit.
+> - **b)** Escribí un `.gitignore` que ignore `.env`.
+> - **c)** Sacá `.env` del seguimiento sin borrarlo del disco.
+> - **d)** Commiteá el arreglo y verificá el estado.
+>
+> **Terminaste cuando** `git status` dice `working tree clean`, `ls -a` todavía muestra `.env` y `git ls-files` no lo lista.
+>
+> **Si te trabás:** buscá la opción de `git rm` que actúa solo sobre el índice. Lo que no tiene que hacer es borrar el archivo.
 
 ### 5.4 Git desde el día uno: init, status, add, commit
 
@@ -612,7 +724,9 @@ Changes to be committed:
 	new file:   uv.lock
 ```
 
-El punto en `git add .` significa "todo lo de esta carpeta (menos lo ignorado)". Ahora los archivos están en *staging*: listos para la foto. Para agregar uno solo: `git add main.py`.
+El punto en `git add .` significa "todo lo de esta carpeta (menos lo ignorado)".
+
+Ahora los archivos están en *staging*: listos para la foto. Para agregar uno solo: `git add main.py`.
 
 > **Tip:** antes de hacer `git add .` mirá siempre el `git status`. Es el hábito que evita subir `.venv`, claves o archivos de 300 MB por accidente.
 
@@ -644,7 +758,25 @@ nothing to commit, working tree clean
 
 **Un buen mensaje de commit** describe qué hace el cambio, en una línea, en tiempo verbal consistente: `Agrega tabla con rich`, `Corrige error al leer el archivo`. Evitá `cambios`, `asdf` o `fix fix fix definitivo v2`. El Ana del futuro te lo agradece.
 
-> **Ejercicio 1.6 · Predecí el `git status`.** Con `saludador` ya commiteado, agregale una línea a `main.py`, creá un `notas.txt` nuevo y tirá un archivo `__pycache__/x.pyc` (con `mkdir -p __pycache__ && touch __pycache__/x.pyc`). Antes de correr `git status`, escribí qué archivos esperás ver y en qué sección. Después hacé `git add notas.txt` y predecí `git status --short`. Terminaste cuando tu predicción coincide con la pantalla en las dos consultas.
+> **Ejercicio 1.6 · Predecí el `git status`**
+>
+> **Situación.** Ya tenés `saludador` commiteado y empezás a cambiar cosas. Es el problema 4 del mapa (sin historia): hay que leer bien en qué estado está cada archivo.
+>
+> **Para qué.** Leer `git status` sin sorpresas: modificado, sin seguimiento, preparado e ignorado.
+>
+> **Necesitás.** El proyecto `saludador` con su primer commit.
+>
+> **Hacé esto:**
+>
+> - **a)** Agregale una línea a `main.py`, creá `notas.txt` y generá `__pycache__/x.pyc` con `mkdir -p __pycache__ && touch __pycache__/x.pyc`.
+> - **b)** Predecí qué archivos va a mostrar `git status` y en qué sección. Anotalo.
+> - **c)** Ejecutá `git status` y compará con tu predicción.
+> - **d)** Hacé `git add notas.txt` y predecí la salida de `git status --short`.
+> - **e)** Ejecutalo y compará.
+>
+> **Terminaste cuando** tu predicción coincide con la pantalla en las dos consultas.
+>
+> **Si te trabás:** en la versión corta, la primera columna es el staging y la segunda el directorio de trabajo.
 
 ![Captura real: `git status` antes del primer commit. Fijate que `.venv` no aparece: el `.gitignore` lo está ocultando.](../capturas/01_git_status.png)
 
@@ -676,7 +808,9 @@ De pronto la terminal se transforma en algo así:
 -- (nada más) --
 ```
 
-Entraste a **Vim** (o a veces a `nano`, según el sistema). No te asustes: es un editor de texto de los años 70, muy poderoso y con una particularidad famosa: **no se sabe salir de él**. Es tal el mito que en internet hay un chiste con millones de visitas sobre gente que lleva años atrapada ahí. Vos vas a salir en 10 segundos.
+Entraste a **Vim** (o a veces a `nano`, según el sistema). No te asustes: es un editor de texto de los años 70, muy poderoso y con una particularidad famosa: **no se sabe salir de él**.
+
+Es tal el mito que en internet hay un chiste con millones de visitas sobre gente que lleva años atrapada ahí. Vos vas a salir en 10 segundos.
 
 > **Tip de Vim:** Vim tiene **modos**. Ahora estás en *modo normal*, donde las teclas **no escriben texto**, son órdenes. Por eso tipeás y no pasa nada (o pasan cosas raras). Es como un auto con la palanca en punto muerto: apretás el acelerador y no avanza.
 
@@ -723,7 +857,9 @@ Otras opciones frecuentes:
 | VS Code | `git config --global core.editor "code --wait"` |
 | Notepad (Windows) | `git config --global core.editor "notepad"` |
 
-El `--wait` de VS Code es importante: hace que Git espere hasta que cierres la pestaña del mensaje. Sin él, Git cree que terminaste enseguida y aborta.
+El `--wait` de VS Code es importante: hace que Git espere hasta que cierres la pestaña del mensaje.
+
+Sin él, Git cree que terminaste enseguida y aborta.
 
 > **Ojo:** `code: command not found` significa que VS Code no tiene el comando `code` en el `PATH`. En Windows se agrega marcando la opción al instalar; en macOS desde la paleta de comandos ("Shell Command: Install 'code' command in PATH").
 
@@ -731,7 +867,24 @@ Y el atajo para evitar el editor por completo: `git commit -m "mensaje"`. Con la
 
 ![Captura real: `git commit` sin `-m` abrió Vim. Se escribió el mensaje en la primera línea (con `i`), se apretó `Esc` y abajo se ve `:wq` listo para guardar y salir.](../capturas/01_vim_commit.png)
 
-> **Ejercicio 1.7 · La receta de Vim.** Hacé un cambio en cualquier archivo de un repo de práctica, `git add` y `git commit` sin `-m` (si no se abre Vim, ejecutá `GIT_EDITOR=vim git commit`). Escribí el mensaje `Agrega despedida` siguiendo la receta, pero antes anotá en orden las cuatro acciones y qué pasa si te salteás el `Esc`. Terminaste cuando `git log --format=%s -1` imprime exactamente `Agrega despedida`.
+> **Ejercicio 1.7 · Seguí la receta de Vim**
+>
+> **Situación.** Hacés `git commit` sin `-m` y se abre Vim. Es el problema 4 del mapa (sin historia): no podés quedar atrapada en el editor.
+>
+> **Para qué.** Practicar el orden de las cuatro acciones de Vim hasta que sea automático.
+>
+> **Necesitás.** Un repo de práctica con al menos un commit. Si no se abre Vim, usá `GIT_EDITOR=vim git commit`.
+>
+> **Hacé esto:**
+>
+> - **a)** Anotá en orden las cuatro acciones y qué pasa si te salteás el `Esc`.
+> - **b)** Hacé un cambio en cualquier archivo y `git add`.
+> - **c)** Commiteá sin `-m` y escribí el mensaje `Agrega despedida` siguiendo la receta.
+> - **d)** Verificá el mensaje con `git log --format=%s -1`.
+>
+> **Terminaste cuando** `git log --format=%s -1` imprime exactamente `Agrega despedida`.
+>
+> **Si te trabás:** si la pantalla parece rota, `Esc` dos veces y `:q!` siempre alcanza para salir sin guardar.
 
 ### 5.6 Reproducir el proyecto: `uv sync`
 
@@ -777,13 +930,32 @@ uv run main.py
 
 Misma tabla que antes. **Reproducido.**
 
-**Opción B: copiar por pendrive, mail o ZIP.** Copiá la carpeta del proyecto *sin* `.venv` (si no la excluís, ni la copies: se ignora y se regenera). Quien la recibe hace `uv sync` y listo. Si la compartieron con Git, mejor: `git clone`.
+**Opción B: copiar por pendrive, mail o ZIP.** Copiá la carpeta del proyecto *sin* `.venv` (si no la excluís, ni la copies: se ignora y se regenera).
+
+Quien la recibe hace `uv sync` y listo. Si la compartieron con Git, mejor: `git clone`.
 
 > **Ojo:** `error: No `pyproject.toml` found in current directory or any parent directory` significa que `uv sync` se corrió en una carpeta equivocada. Hacé `cd` a la que contiene `pyproject.toml`.
 
 > **Ojo:** si la persona que recibe tiene una versión de Python más vieja que la que pide el proyecto (`requires-python = ">=3.12"`), `uv` puede descargar e instalar la que falta automáticamente. Si no puede, el error dice algo como `No interpreter found for Python >=3.12`; resolvelo con `uv python install 3.12`.
 
-> **Ejercicio 1.8 · Borrar el plato, conservar la receta.** En `saludador-copia`, borrá la carpeta `.venv` (`rm -rf .venv`; en PowerShell `Remove-Item -Recurse -Force .venv`), reconstruila con `uv sync` y corré `uv run main.py`. Terminaste cuando la tabla se ve de nuevo y `git status` dice `working tree clean`: el entorno volvió y Git no se enteró.
+> **Ejercicio 1.8 · Borrá el plato, conservá la receta**
+>
+> **Situación.** Tu compañera recibe el proyecto sin `.venv` y tiene que reconstruirlo. Es el problema 5 del mapa (reproducir en otra máquina): lo simulás con la copia que hiciste en la sección 5.6.
+>
+> **Para qué.** Comprobar que el entorno se regenera desde `pyproject.toml` y `uv.lock`, sin tocar Git.
+>
+> **Necesitás.** La carpeta `saludador-copia` de la sección 5.6.
+>
+> **Hacé esto:**
+>
+> - **a)** Entrá a `saludador-copia` y borrá `.venv` (`rm -rf .venv`; en PowerShell `Remove-Item -Recurse -Force .venv`).
+> - **b)** Reconstruí el entorno con `uv sync`.
+> - **c)** Corré `uv run main.py`.
+> - **d)** Revisá `git status`.
+>
+> **Terminaste cuando** la tabla se ve de nuevo y `git status` dice `working tree clean`: el entorno volvió y Git no se enteró.
+>
+> **Si te trabás:** si `uv sync` dice `No pyproject.toml found`, estás en la carpeta equivocada; mirá con `pwd`.
 
 ### 5.7 Y lo mismo, con el camino clásico
 
@@ -803,46 +975,85 @@ Hacelos en este orden. Cada uno tiene un "terminaste cuando...". Intentalos prim
 
 ### Básicos
 
+Hacelos en orden. Cada uno tiene subproblemas, un "terminaste cuando" y una pista.
+
 **Ejercicio 1: tu entorno clásico.**
-Creá una carpeta `practica-venv`, un entorno con `python -m venv .venv`, activalo, instalá `requests` y mostrá su versión con `python -c`.
-*Pista:* revisá la tabla de activación de tu sistema; verificá con `pip --version` que la ruta pase por `.venv`.
+
+- **a)** Creá la carpeta `practica-venv` y, adentro, un entorno con `python -m venv .venv`.
+- **b)** Activalo con el comando de tu sistema.
+- **c)** Instalá `requests` y mostrá su versión con `python -c`.
+- **d)** Verificá con `pip --version` que la ruta pase por `.venv`.
+
+*Pista:* revisá la tabla de activación de tu sistema.
+
 *Terminaste cuando* imprimís la versión de `requests` y el prompt muestra `(.venv)`.
 
 **Ejercicio 2: configuración de Git.**
-Configurá `user.name`, `user.email` y `init.defaultBranch main`, y mostralos con un solo comando.
+
+- **a)** Configurá `user.name` y `user.email`.
+- **b)** Configurá `init.defaultBranch main`.
+- **c)** Mostrá los tres valores con un solo comando.
+
 *Pista:* `git config --global --list` o `git config --global user.name`.
+
 *Terminaste cuando* ves tus tres valores en pantalla.
 
 **Ejercicio 3: primer commit.**
-Dentro de `practica-venv` (o una carpeta nueva), creá un archivo `hola.py` con un `print`, un `.gitignore` que ignore `.venv/` y `__pycache__/`, hacé `git init` y un primer commit.
-*Pista:* mirá `git status` antes y después del `git add`; `.venv` no debe aparecer.
+
+- **a)** En `practica-venv` (o una carpeta nueva), creá `hola.py` con un `print`.
+- **b)** Creá un `.gitignore` que ignore `.venv/` y `__pycache__/`.
+- **c)** Hacé `git init` y mirá `git status`: `.venv` no debe aparecer.
+- **d)** Preparalo con `git add .` y hacé el primer commit.
+
+*Pista:* mirá `git status` antes y después del `git add`.
+
 *Terminaste cuando* `git status` dice `working tree clean` y `git log --oneline` muestra un commit.
 
 ### Intermedios
 
 **Ejercicio 4: Vim sin miedo.**
-Hacé un cambio en `hola.py`, `git add`, y commiteá **sin** `-m`. Escribí el mensaje en Vim. Después repetí con otro cambio, pero abortá el commit con `:q!`.
+
+- **a)** Hacé un cambio en `hola.py` y `git add hola.py`.
+- **b)** Commiteá **sin** `-m` y escribí el mensaje en Vim.
+- **c)** Hacé otro cambio, `git add` y `git commit` sin `-m`.
+- **d)** Abortá este segundo commit saliendo con `:q!`.
+
 *Pista:* `i`, `Esc`, `:wq`; para abortar `Esc`, `:q!`. Si querés, cambiá el editor con `core.editor` y repetí.
+
 *Terminaste cuando* tenés un commit hecho desde Vim y viste el aborto (`Aborting commit due to empty commit message.`) sin dañar nada.
 
 **Ejercicio 5: tu proyecto con uv.**
-Con `uv init --no-package` creá un proyecto `mini-clima` (o el tema que quieras), agregale `requests` con `uv add`, y escribí un script que haga un pedido HTTP a una API pública y muestre algo (por ejemplo, el `status_code`). Corrélo con `uv run`.
-*Pista:* `requests.get(url)`; elegí una API que no pida clave. Mirá cómo cambió `pyproject.toml` y qué hay en `uv.lock`.
+
+- **a)** Creá el proyecto con `uv init --no-package mini-clima` (o el tema que quieras).
+- **b)** Agregale `requests` con `uv add`.
+- **c)** Escribí un script que haga un pedido HTTP a una API pública sin clave y muestre el `status_code`.
+- **d)** Corrélo con `uv run`.
+
+*Pista:* `requests.get(url)`. Mirá cómo cambió `pyproject.toml` y qué hay en `uv.lock`.
+
 *Terminaste cuando* `uv run main.py` imprime el resultado sin haber activado nada.
 
 **Ejercicio 6: de pip a uv.**
-Con el entorno clásico del ejercicio 1, generá `requirements.txt` con `pip freeze`. Después, en una carpeta nueva, reconstruí el entorno con `uv venv` y `uv pip install -r requirements.txt`. Compará cuántos pasos hizo cada camino.
+
+- **a)** Con el entorno clásico del ejercicio 1, generá `requirements.txt` con `pip freeze`.
+- **b)** En una carpeta nueva, creá un entorno con `uv venv`.
+- **c)** Instalá las dependencias con `uv pip install -r requirements.txt`.
+- **d)** Compará cuántos pasos hizo cada camino.
+
 *Pista:* `uv pip` es la interfaz compatible con pip.
+
 *Terminaste cuando* `python -c "import requests"` funciona en el entorno nuevo.
 
 ### Desafío: "Reproducilo en la máquina de tu compañero"
 
 Trabajá en pareja (cada quien en su computadora).
 
-1. Cada integrante arma un proyecto mini con `uv` (ej. un script con `rich` o `requests`), con dos o tres commits que cuenten una historia: primer commit con la estructura, segundo con la funcionalidad, tercero con alguna mejora.
-2. Intercambiaron proyectos: copiá la carpeta de tu compañero por pendrive o red del laboratorio, o clonala si comparten una ruta (`git clone <ruta>`). **Excluí `.venv`.**
-3. En su máquina, reproduzcan el proyecto ajeno **solo con `uv sync` y `uv run`**.
-4. Rompan a propósito algo: agreguen una dependencia nueva con `uv add`, hagan commit, y vuelvan a sincronizar del otro lado con `uv sync` después de copiar los cambios.
+**Hacé esto:**
+
+- **a)** Cada integrante arma un proyecto mini con `uv` (por ejemplo, un script con `rich` o `requests`) y hace dos o tres commits que cuenten una historia: estructura, funcionalidad, mejora.
+- **b)** Intercambiaron proyectos: copiá la carpeta de tu compañero por pendrive o red del laboratorio, o clonala si comparten una ruta (`git clone <ruta>`). **Excluí `.venv`.**
+- **c)** En su máquina, reproduzcan el proyecto ajeno **solo con `uv sync` y `uv run`**.
+- **d)** Rompan a propósito algo: agreguen una dependencia con `uv add`, hagan commit y sincronicen del otro lado con `uv sync` después de copiar los cambios.
 
 *Pista:* si algo falla, lo primero es `git status` y `ls -a`: ¿viajaron `pyproject.toml` y `uv.lock`? ¿Hay un `.venv` heredado que molesta? Borralo (`rm -rf .venv` en Linux/macOS, `Remove-Item -Recurse -Force .venv` en PowerShell) y volvé a hacer `uv sync`.
 
@@ -850,7 +1061,11 @@ Trabajá en pareja (cada quien en su computadora).
 
 ### Pregunta para pensar
 
-Si borrás `uv.lock` del repositorio y tu compañera hace `uv sync`, ¿puede terminar con una versión distinta de `rich` que la tuya? ¿Qué pasa con las dependencias de `rich`? (Pensalo antes de probarlo.)
+Pensalo antes de probarlo.
+
+- **a)** Predecí: si borrás `uv.lock` del repositorio y tu compañera hace `uv sync`, ¿puede terminar con una versión distinta de `rich` que la tuya?
+- **b)** Predecí qué pasa con las dependencias de `rich`.
+- **c)** Probalo y compará con tu predicción.
 
 ## 7. Referencia rápida de comandos
 
@@ -904,10 +1119,29 @@ Sí: código, `pyproject.toml`, `uv.lock`, `.python-version`, `.gitignore`. No: 
 
 Mirá esta sección **después** de intentarlo: un `git status` sin pensar no enseña nada. Los directorios y nombres son de ejemplo; las versiones de los paquetes (y los hashes de los commits) van a ser distintas en tu máquina.
 
-### Ejercicio 1.1
+### Ejercicio 1.1 · Completá el comando de configuración
+
+**Idea.** `git config` guarda un valor bajo una clave. Con `--global` vale para todos tus repos.
+
+**Paso a) Completar los huecos.**
+
+Los huecos son `--global`, `editor` y `nano`:
 
 ```bash
 git config --global core.editor "nano"
+```
+
+*Qué hace este paso:* `--global` elige el archivo `~/.gitconfig` de tu usuario, `core.editor` es la clave y `"nano"` el valor.
+
+**Paso b) Ejecutar el comando.**
+
+No imprime nada: si no hay error, quedó guardado.
+
+*Qué hace este paso:* escribe la línea `editor = nano` en tu configuración.
+
+**Paso c) Leer el valor.**
+
+```bash
 git config --global core.editor
 ```
 
@@ -915,20 +1149,57 @@ git config --global core.editor
 nano
 ```
 
-Los huecos son `--global`, `editor` y `nano`. `--global` guarda el valor en tu usuario y vale para todos los repos. Error típico: escribir `git config core.editor nano` sin `--global` y después sorprenderse de que otro repo siga abriendo Vim: sin `--global` el valor queda solo en el repo actual (y falla con `fatal: not in a git directory` si estás afuera de uno).
+*Qué hace este paso:* sin valor al final, `git config` lee en vez de escribir.
 
-### Ejercicio 1.2
+**Error típico.** Escribir `git config core.editor nano` sin `--global` y sorprenderse de que otro repo siga abriendo Vim: el valor queda solo en el repo actual (y falla con `fatal: not in a git directory` si estás afuera de uno).
 
-Se versionan: `main.py`, `pyproject.toml`, `uv.lock` y `datos_de_prueba.csv`. Se ignoran: `.venv/`, `__pycache__/` y `.env`.
+**Para pensar.** ¿Qué pasa si configurás el editor con `--global` en una computadora compartida del laboratorio?
+
+### Ejercicio 1.2 · Decidí qué va a Git y qué no
+
+**Idea.** La regla no es "los datos no se versionan", sino "se versiona lo que hace falta para reproducir y no se puede regenerar".
+
+**Paso a) Lista de lo que se versiona.**
+
+`main.py`, `pyproject.toml`, `uv.lock` y `datos_de_prueba.csv`.
+
+*Qué hace este paso:* elige la receta (`pyproject.toml`), el ticket (`uv.lock`), el código y el dato mínimo para arrancar. El CSV es chico y sin él el proyecto de otra persona no arranca.
+
+**Paso b) Lista de lo que se ignora.**
+
+`.venv/`, `__pycache__/` y `.env`.
+
+*Qué hace este paso:* deja afuera lo que se regenera (`.venv/`, `__pycache__/`) y lo secreto (`.env`).
+
+**Paso c) Una frase por archivo ignorado.**
 
 - `.venv/`: pesa mucho, depende de tu sistema operativo y se regenera con `uv sync`.
 - `__pycache__/`: basura que Python regenera y cambia en cada corrida.
 - `.env`: tiene una clave secreta; una vez en la historia, queda para siempre.
-- El CSV sí va: es chico y sin él el proyecto de otra persona no arranca. La regla no es "los datos no se versionan", sino "se versiona lo que hace falta para reproducir y no se puede regenerar".
 
-Error típico: ignorar `uv.lock` porque "es un archivo generado". Lo genera `uv`, pero justamente por eso se versiona: fija las versiones exactas.
+*Qué hace este paso:* obliga a justificar con una razón concreta, no con "porque sí".
 
-### Ejercicio 1.3
+**Error típico.** Ignorar `uv.lock` porque "es un archivo generado". Lo genera `uv`, pero justamente por eso se versiona: fija las versiones exactas.
+
+**Para pensar.** Si el CSV pesara 2 GB, ¿seguirías versionándolo? ¿Qué cambia?
+
+### Ejercicio 1.3 · Predecí si el entorno está activo
+
+**Idea.** Un entorno virtual tiene un prefijo propio. Si `sys.prefix` es igual a `sys.base_prefix`, estás en el Python del sistema.
+
+**Paso a) Predecir antes de activar.**
+
+Predicción: `True`.
+
+*Qué hace este paso:* sin activar, `python` es el del sistema, y su prefijo es su propia base.
+
+**Paso b) Predecir después de activar.**
+
+Predicción: `False`.
+
+*Qué hace este paso:* al activar, `python` pasa a ser el del `.venv`, con un prefijo propio distinto del de la base.
+
+**Paso c) Ejecutar en los dos momentos.**
 
 ```bash
 python -m venv .venv
@@ -942,27 +1213,86 @@ True
 False
 ```
 
-Sin activar, `python` es el del sistema: su prefijo es su propia base, así que la comparación da `True`. Al activar, `python` pasa a ser el del `.venv`: tiene un prefijo propio (la carpeta `.venv`) distinto del de la base, y da `False`. Es la versión "de programadora" de mirar el `(.venv)` del prompt. Error típico: crear el entorno y creer que ya estás adentro; crear no es activar.
+*Qué hace este paso:* el primer `python` corre antes de activar y el segundo después; es la versión "de programadora" de mirar el `(.venv)` del prompt.
 
-### Ejercicio 1.4
+**Paso d) Comparar.**
+
+Si tus dos predicciones coinciden, listo. Si no, revisá si activaste el entorno antes del segundo comando.
+
+*Qué hace este paso:* convierte el resultado en una explicación y no solo en un número.
+
+**Error típico.** Crear el entorno y creer que ya estás adentro: crear no es activar.
+
+**Para pensar.** ¿Qué imprimiría el comando si lo corrés con `uv run python -c ...` sin activar nada?
+
+### Ejercicio 1.4 · Pediste una, llegaron cinco
+
+**Idea.** `uv.lock` registra también las dependencias de tus dependencias, además de tu propio proyecto.
+
+**Paso a) Crear el proyecto.**
 
 ```bash
 uv init --no-package contador
 cd contador
+```
+
+*Qué hace este paso:* arma la carpeta con `pyproject.toml` y `main.py`, sin estructura de paquete.
+
+**Paso b) Agregar `requests`.**
+
+```bash
 uv add requests
-grep -c '^name = ' uv.lock
-uv remove requests
+```
+
+```
+Installed 5 packages in 12ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + idna==3.20
+ + requests==2.34.2
+ + urllib3==2.8.0
+```
+
+*Qué hace este paso:* pediste uno y `uv` instaló cinco: `requests` y sus cuatro dependencias.
+
+**Paso c) Contar las entradas del lock.**
+
+```bash
 grep -c '^name = ' uv.lock
 ```
 
 ```
 6
+```
+
+*Qué hace este paso:* cuenta las líneas que empiezan con `name = `, una por paquete del lock. Son seis: tu proyecto `contador` más los cinco paquetes.
+
+**Paso d) Quitar y contar de nuevo.**
+
+```bash
+uv remove requests
+grep -c '^name = ' uv.lock
+```
+
+```
 1
 ```
 
-Con `requests` hay seis: tu propio proyecto `contador` más `requests` y sus cuatro dependencias (`certifi`, `charset-normalizer`, `idna`, `urllib3`). Al quitarlo, `uv remove` desinstala todo lo que solo existía por él y queda una sola entrada, la del proyecto. La cantidad exacta puede variar según la versión de `requests`. Error típico: ejecutar `uv add` fuera de la carpeta del proyecto y obtener `No pyproject.toml found`.
+*Qué hace este paso:* `uv remove` desinstala todo lo que solo existía por `requests` y queda una sola entrada, la del proyecto.
 
-### Ejercicio 1.5
+**Paso e) Explicar los números.**
+
+Seis es el proyecto más `requests` y sus cuatro dependencias (`certifi`, `charset-normalizer`, `idna`, `urllib3`). Uno es el proyecto solo. La cantidad exacta puede variar según la versión de `requests`.
+
+**Error típico.** Ejecutar `uv add` fuera de la carpeta del proyecto y obtener `No pyproject.toml found`.
+
+**Para pensar.** ¿Por qué `pyproject.toml` lista una dependencia y `uv.lock` seis?
+
+### Ejercicio 1.5 · Encontrá el error del `.env`
+
+**Idea.** `.gitignore` solo vale para archivos sin seguimiento. Si el archivo ya se commiteó, hay que sacarlo del índice.
+
+**Paso a) Reproducir la situación.**
 
 ```bash
 mkdir prueba-env && cd prueba-env
@@ -971,8 +1301,33 @@ echo 'print("hola")' > main.py
 echo 'API_KEY=abc123' > .env
 git add .
 git commit -m "Primer commit"
+```
+
+*Qué hace este paso:* arma el error: `.env` queda commiteado desde el primer momento.
+
+**Paso b) Escribir el `.gitignore`.**
+
+```bash
 printf '.env\n__pycache__/\n' > .gitignore
+```
+
+*Qué hace este paso:* crea el archivo con dos patrones. Por sí solo no arregla nada, porque `.env` ya está en el seguimiento.
+
+**Paso c) Sacar `.env` del seguimiento.**
+
+```bash
 git rm --cached .env
+```
+
+```
+rm '.env'
+```
+
+*Qué hace este paso:* `--cached` lo saca del índice sin borrarlo del disco.
+
+**Paso d) Commitear y verificar.**
+
+```bash
 git add .gitignore
 git commit -m "Saca .env del seguimiento"
 git status
@@ -980,26 +1335,43 @@ git ls-files
 ```
 
 ```
-rm '.env'
-...
 On branch main
 nothing to commit, working tree clean
 .gitignore
 main.py
 ```
 
-El error fue ignorar el archivo **después** de haberlo commiteado: `.gitignore` solo vale para archivos sin seguimiento. `git rm --cached` lo saca del índice sin borrarlo del disco (`ls -a` sigue mostrando `.env`). Ojo: la clave sigue viva en el primer commit, en la historia. Si fuera una clave real, hay que revocarla y generar una nueva. Error típico: usar `git rm .env` sin `--cached`, que además borra el archivo del disco.
+*Qué hace este paso:* guarda el arreglo. `ls -a` sigue mostrando `.env` y `git ls-files` ya no lo lista.
 
-### Ejercicio 1.6
+**Error típico.** Usar `git rm .env` sin `--cached`, que además borra el archivo del disco.
+
+**Para pensar.** La clave sigue viva en el primer commit, en la historia. Si fuera real, ¿qué tendrías que hacer además? (Pista: revocarla y generar una nueva.)
+
+### Ejercicio 1.6 · Predecí el `git status`
+
+**Idea.** Cada archivo está en un estado: modificado, sin seguimiento, preparado o ignorado.
+
+**Paso a) Preparar los cambios.**
 
 ```bash
 cd saludador
 echo 'print("fin")' >> main.py
 echo "apuntes" > notas.txt
 mkdir -p __pycache__ && touch __pycache__/x.pyc
+```
+
+*Qué hace este paso:* modifica un archivo versionado, crea uno nuevo y genera basura que el `.gitignore` ignora.
+
+**Paso b) Predecir `git status`.**
+
+Predicción: `main.py` modificado sin preparar, `notas.txt` sin seguimiento y `__pycache__/` ausente.
+
+*Qué hace este paso:* te obliga a razonar antes de ver la pantalla.
+
+**Paso c) Ejecutar y comparar.**
+
+```bash
 git status
-git add notas.txt
-git status --short
 ```
 
 ```
@@ -1016,22 +1388,67 @@ Untracked files:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
+*Qué hace este paso:* `main.py` ya estaba en Git, así que aparece como *modificado*. `notas.txt` es nuevo: *sin seguimiento*. `__pycache__/` no aparece porque el `.gitignore` de `uv init` lo ignora.
+
+**Paso d) Predecir `git status --short` tras el `add`.**
+
+Predicción: ` M main.py` y `A  notas.txt`.
+
+*Qué hace este paso:* aplica la regla de las dos columnas antes de verla.
+
+**Paso e) Ejecutar y comparar.**
+
+```bash
+git add notas.txt
+git status --short
+```
+
 ```
  M main.py
 A  notas.txt
 ```
 
-`main.py` ya estaba en Git, así que aparece como *modificado* y sin preparar. `notas.txt` es nuevo: *sin seguimiento*. `__pycache__/` no aparece, porque el `.gitignore` de `uv init` lo ignora. En la versión corta, la primera columna es el staging y la segunda el directorio de trabajo: ` M` es "modificado, sin preparar" y `A ` es "agregado y preparado". Error típico: esperar ver `__pycache__` o `.venv` y asustarse de que no estén; que no aparezcan es justamente lo correcto.
+*Qué hace este paso:* la primera columna es el staging y la segunda el directorio de trabajo: ` M` es "modificado, sin preparar" y `A ` es "agregado y preparado".
 
-### Ejercicio 1.7
+**Error típico.** Esperar ver `__pycache__` o `.venv` y asustarse de que no estén; que no aparezcan es justamente lo correcto.
+
+**Para pensar.** ¿Qué letra aparecería en cada columna si hicieras `git add main.py` y después lo volvieras a editar?
+
+### Ejercicio 1.7 · Seguí la receta de Vim
+
+**Idea.** Vim tiene modos: hay que entrar en inserción para escribir y volver al modo normal para guardar.
+
+**Paso a) Anotar las cuatro acciones.**
+
+Orden: `i` (entrar en modo inserción), escribir, `Esc` (volver al modo normal), `:wq` + Enter (guardar y salir).
+
+*Qué hace este paso:* fija la secuencia por escrito. Si te salteás el `Esc`, estás en modo inserción y `:wq` se escribe como texto dentro del mensaje: Vim sigue abierto y el commit no se hizo.
+
+**Paso b) Hacer el cambio y prepararlo.**
 
 ```bash
 echo 'print("chau")' >> hola.py
 git add hola.py
+```
+
+*Qué hace este paso:* deja un cambio listo para commitear.
+
+**Paso c) Commitear en Vim.**
+
+```bash
 git commit
 ```
 
 Dentro de Vim: `i`, escribir `Agrega despedida`, `Esc`, `:wq` y Enter.
+
+```
+[main 1cb71e9] Agrega despedida
+ 1 file changed, 1 insertion(+)
+```
+
+*Qué hace este paso:* sin `-m`, Git abre el editor y toma como mensaje lo que guardás.
+
+**Paso d) Verificar el mensaje.**
 
 ```bash
 git log --format=%s -1
@@ -1041,16 +1458,29 @@ git log --format=%s -1
 Agrega despedida
 ```
 
-Orden: `i` (entrar en modo inserción), escribir, `Esc` (volver al modo normal), `:wq` + Enter (guardar y salir). Si te salteás el `Esc`, estás en modo inserción y `:wq` se escribe como texto dentro del mensaje: Vim sigue abierto y el commit no se hizo. Para salir, `Esc` y después `:wq`, y revisá que el mensaje no incluya el `:wq` perdido.
+*Qué hace este paso:* imprime solo el asunto del último commit.
 
-### Ejercicio 1.8
+**Error típico.** Saltearse el `Esc`. Para salir, `Esc` y después `:wq`, y revisá que el mensaje no incluya el `:wq` perdido.
+
+**Para pensar.** ¿Cómo evitarías abrir el editor sin tener que cambiar la configuración?
+
+### Ejercicio 1.8 · Borrá el plato, conservá la receta
+
+**Idea.** `.venv` es un resultado: se regenera desde `pyproject.toml` y `uv.lock`, y Git nunca lo vio.
+
+**Paso a) Borrar `.venv`.**
 
 ```bash
 cd saludador-copia
 rm -rf .venv
+```
+
+*Qué hace este paso:* elimina el entorno. Mirá con `pwd` antes, para no borrar el entorno equivocado.
+
+**Paso b) Reconstruir con `uv sync`.**
+
+```bash
 uv sync
-uv run main.py
-git status
 ```
 
 ```
@@ -1063,6 +1493,22 @@ Installed 4 packages in 25ms
  + rich==15.0.0
 ```
 
+*Qué hace este paso:* `uv sync` reconstruye el `.venv` con las versiones exactas de `uv.lock`.
+
+**Paso c) Correr el programa.**
+
+```bash
+uv run main.py
+```
+
+*Qué hace este paso:* la tabla vuelve a salir: el entorno funciona.
+
+**Paso d) Revisar Git.**
+
+```bash
+git status
+```
+
 ```
 On branch main
 Your branch is up to date with 'origin/main'.
@@ -1070,33 +1516,87 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-`uv sync` reconstruye el `.venv` desde `pyproject.toml` y `uv.lock`, y la tabla vuelve a salir. `git status` queda limpio porque `.venv` está ignorado: no formaba parte de la historia. El `Your branch is up to date with 'origin/main'` aparece porque la copia se hizo con `git clone`. Error típico: correr `rm -rf .venv` desde otra carpeta y borrar el entorno equivocado; mirá con `pwd` antes.
+*Qué hace este paso:* queda limpio porque `.venv` está ignorado: no formaba parte de la historia. El `Your branch is up to date with 'origin/main'` aparece porque la copia se hizo con `git clone`.
+
+**Error típico.** Correr `rm -rf .venv` desde otra carpeta y borrar el entorno equivocado.
+
+**Para pensar.** ¿Qué habría pasado si `uv.lock` no estuviera en el repositorio?
 
 ### Ejercicios graduados: tu entorno clásico
+
+**Idea.** Un entorno activado tiene tres señales: `(.venv)` en el prompt, la ruta de `pip` y las librerías instaladas adentro.
+
+**Paso a) Crear la carpeta y el entorno.**
 
 ```bash
 mkdir practica-venv
 cd practica-venv
 python -m venv .venv
+```
+
+*Qué hace este paso:* crea la carpeta `.venv`. No imprime nada.
+
+**Paso b) Activarlo.**
+
+```bash
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+```
+
+*Qué hace este paso:* el prompt pasa a mostrar `(.venv)`. En Windows, `Activate.ps1` puede quedar bloqueado por la política de ejecución (sección 5.1).
+
+**Paso c) Instalar y mostrar la versión.**
+
+```bash
 pip install requests
 python -c "import requests; print(requests.__version__)"
-pip --version
 ```
 
 ```
 2.34.2
+```
+
+*Qué hace este paso:* instala `requests` dentro del entorno y lo importa para leer su versión. La tuya puede ser otra.
+
+**Paso d) Verificar la ruta de `pip`.**
+
+```bash
+pip --version
+```
+
+```
 pip 26.2.1 from /home/ana/practica-venv/.venv/lib/python3.14/site-packages/pip (python 3.14)
 ```
 
-La versión de `requests` y la de `pip` van a ser otras en tu máquina. Lo que importa: el prompt muestra `(.venv)` y la ruta de `pip` pasa por `.venv`. Error típico: instalar sin activar y que `import requests` falle después con `ModuleNotFoundError`. En Windows, `Activate.ps1` puede quedar bloqueado por la política de ejecución (sección 5.1).
+*Qué hace este paso:* la ruta tiene que pasar por `.venv`; si no, no estás activado.
+
+**Error típico.** Instalar sin activar y que `import requests` falle después con `ModuleNotFoundError`.
+
+**Para pensar.** ¿Dónde habría quedado instalado `requests` si hubieras olvidado activar?
 
 ### Ejercicios graduados: configuración de Git
+
+**Idea.** La configuración global se guarda una sola vez por computadora y se lee con `--list`.
+
+**Paso a) Configurar nombre y email.**
 
 ```bash
 git config --global user.name "Ana Pérez"
 git config --global user.email "ana@ejemplo.com"
+```
+
+*Qué hace este paso:* guarda la identidad que va a firmar tus commits.
+
+**Paso b) Configurar la rama inicial.**
+
+```bash
 git config --global init.defaultBranch main
+```
+
+*Qué hace este paso:* los repos nuevos arrancan en `main`.
+
+**Paso c) Mostrar los tres valores.**
+
+```bash
 git config --global --list
 ```
 
@@ -1106,26 +1606,55 @@ user.email=ana@ejemplo.com
 init.defaultbranch=main
 ```
 
-Si ya tenías otras opciones, la lista va a ser más larga (con un `.gitconfig` ajeno el listado puede incluir `alias.*`, `pull.rebase`, etc.). Git muestra las claves en minúsculas: `init.defaultbranch`. Error típico: olvidarse de las comillas en un nombre con espacios (`git config --global user.name Ana Pérez` no da error, pero guarda solo `Ana`: el segundo argumento se interpreta como otra cosa).
+*Qué hace este paso:* lista todo lo global. Git muestra las claves en minúsculas: `init.defaultbranch`. Si ya tenías otras opciones, la lista va a ser más larga.
+
+**Error típico.** Olvidarse de las comillas en un nombre con espacios: `git config --global user.name Ana Pérez` no da error, pero guarda solo `Ana`.
+
+**Para pensar.** ¿Por qué conviene que el email coincida con el de tu cuenta de GitHub?
 
 ### Ejercicios graduados: primer commit
+
+**Idea.** El `.gitignore` tiene que existir antes del `git add`, para que Git no vea lo que ignorás.
+
+**Paso a) Crear `hola.py`.**
 
 ```bash
 cd practica-venv
 printf 'print("hola")\n' > hola.py
+```
+
+*Qué hace este paso:* crea el archivo de práctica con un `print`.
+
+**Paso b) Crear el `.gitignore`.**
+
+```bash
 printf '.venv/\n__pycache__/\n' > .gitignore
+```
+
+*Qué hace este paso:* ignora el entorno y la basura de Python.
+
+**Paso c) Inicializar y mirar el estado.**
+
+```bash
 git init
 git status --short
-git add .
-git commit -m "Primer commit: hola.py y .gitignore"
-git status
-git log --oneline
 ```
 
 ```
 Initialized empty Git repository in /home/ana/practica-venv/.git/
 ?? .gitignore
 ?? hola.py
+```
+
+*Qué hace este paso:* `.venv` no aparece porque el `.gitignore` ya existe. Si generaste un `requirements.txt` (ejercicio 6), aparece también como `?? requirements.txt` y entra en el commit con `git add .`; está bien, pero mirá antes el `status`.
+
+**Paso d) Preparar y commitear.**
+
+```bash
+git add .
+git commit -m "Primer commit: hola.py y .gitignore"
+git status
+git log --oneline
 ```
 
 ```
@@ -1138,13 +1667,28 @@ nothing to commit, working tree clean
 24e40d1 Primer commit: hola.py y .gitignore
 ```
 
-`.venv` no aparece en el primer `git status --short` porque el `.gitignore` ya existe antes del `git add`. Si en esta carpeta generaste un `requirements.txt` (ejercicio 6), aparece también como `?? requirements.txt` y entra en el commit con `git add .`; está bien, pero mirá antes el `status`. Error típico: hacer `git add .` sin `.gitignore` y meter todo.
+*Qué hace este paso:* saca la primera foto; `working tree clean` y un commit en el `log` son la prueba.
+
+**Error típico.** Hacer `git add .` sin `.gitignore` y meter todo.
+
+**Para pensar.** ¿Qué verías en `git status` si hubieras creado el `.gitignore` después del `git add`?
 
 ### Ejercicios graduados: Vim sin miedo
+
+**Idea.** Abortar un commit es inofensivo: el cambio sigue preparado y el historial no cambia.
+
+**Paso a) Cambio y `git add`.**
 
 ```bash
 echo 'print("chau")' >> hola.py
 git add hola.py
+```
+
+*Qué hace este paso:* deja un cambio preparado.
+
+**Paso b) Commitear en Vim.**
+
+```bash
 git commit
 ```
 
@@ -1155,23 +1699,56 @@ En Vim: `i`, `Agrega despedida`, `Esc`, `:wq` y Enter.
  1 file changed, 1 insertion(+)
 ```
 
-Para el aborto, otro cambio, `git add hola.py`, `git commit` y esta vez dejá el mensaje vacío (o salí con `Esc` y `:q!` + Enter):
+*Qué hace este paso:* guarda el mensaje y cierra el editor; el commit queda hecho.
+
+**Paso c) Otro cambio y `git commit` sin `-m`.**
+
+```bash
+echo 'print("fin")' >> hola.py
+git add hola.py
+git commit
+```
+
+*Qué hace este paso:* vuelve a abrir Vim, esta vez para abortar.
+
+**Paso d) Abortar.**
+
+Dejá el mensaje vacío, o salí con `Esc` y `:q!` + Enter:
 
 ```
 Aborting commit due to empty commit message.
 ```
 
-El cambio sigue preparado (`git status --short` muestra `M  hola.py`) y el historial no cambió. Abortar es inofensivo. Error típico: `:q` sin `!` con cambios sin guardar, que da `E37: No write since last change`.
+*Qué hace este paso:* el cambio sigue preparado (`git status --short` muestra `M  hola.py`) y el historial no cambió.
+
+**Error típico.** `:q` sin `!` con cambios sin guardar, que da `E37: No write since last change`.
+
+**Para pensar.** Después del aborto, ¿qué comando usarías para deshacer el `git add`?
 
 ### Ejercicios graduados: tu proyecto con uv
+
+**Idea.** `uv run` usa el `.venv` del proyecto sin que actives nada.
+
+**Paso a) Crear el proyecto.**
 
 ```bash
 uv init --no-package mini-clima
 cd mini-clima
+```
+
+*Qué hace este paso:* arma la estructura mínima.
+
+**Paso b) Agregar `requests`.**
+
+```bash
 uv add requests
 ```
 
-`main.py`:
+*Qué hace este paso:* instala la librería y la registra en `pyproject.toml` y `uv.lock`. Ahora `pyproject.toml` tiene `dependencies = ["requests>=2.34.2"]` (tu versión puede variar).
+
+**Paso c) Escribir el script.**
+
+En `main.py`:
 
 ```python
 import requests
@@ -1186,6 +1763,10 @@ if __name__ == "__main__":
     main()
 ```
 
+*Qué hace este paso:* hace el pedido y muestra el código de estado. Cualquier API pública sin clave sirve; no uses una con clave en un ejercicio.
+
+**Paso d) Correrlo.**
+
 ```bash
 uv run main.py
 ```
@@ -1194,27 +1775,52 @@ uv run main.py
 200
 ```
 
-`pyproject.toml` ahora tiene `dependencies = ["requests>=2.34.2"]` (tu número de versión puede variar) y `uv.lock` lista `requests` más sus dependencias. No activaste nada: `uv run` usa el `.venv` del proyecto. Cualquier API pública sin clave sirve (esta es la de GitHub); no uses una con clave en un ejercicio. Errores típicos: no tener internet (`ConnectionError`), olvidar el `timeout` (un servidor colgado cuelga tu programa) o ejecutar `uv run` desde otra carpeta.
+*Qué hace este paso:* ejecuta dentro del `.venv` del proyecto, sin activar nada.
+
+**Error típico.** No tener internet (`ConnectionError`), olvidar el `timeout` (un servidor colgado cuelga tu programa) o ejecutar `uv run` desde otra carpeta.
+
+**Para pensar.** ¿Qué parte de este proyecto mandarías por mail a tu compañera, y cuál no?
 
 ### Ejercicios graduados: de pip a uv
+
+**Idea.** `uv pip` acepta los mismos comandos que `pip`, pero crea y llena el entorno mucho más rápido.
+
+**Paso a) Generar `requirements.txt`.**
 
 ```bash
 cd practica-venv
 source .venv/bin/activate
 pip freeze > requirements.txt
 deactivate
+```
+
+*Qué hace este paso:* congela las versiones instaladas en el entorno clásico.
+
+**Paso b) Crear un entorno nuevo con `uv venv`.**
+
+```bash
 cd ..
 mkdir nuevo && cd nuevo
 cp ../practica-venv/requirements.txt .
 uv venv
-uv pip install -r requirements.txt
-.venv/bin/python -c "import requests; print('ok')"
 ```
 
 ```
 Using CPython 3.12.16
 Creating virtual environment at: .venv
 Activate with: source .venv/bin/activate
+```
+
+*Qué hace este paso:* crea el `.venv` en un solo comando.
+
+**Paso c) Instalar con `uv pip`.**
+
+```bash
+uv pip install -r requirements.txt
+.venv/bin/python -c "import requests; print('ok')"
+```
+
+```
 Resolved 5 packages in 3ms
 Installed 5 packages in 7ms
  + certifi==2026.11.20
@@ -1225,11 +1831,23 @@ Installed 5 packages in 7ms
 ok
 ```
 
-Camino clásico: crear, activar, instalar (tres pasos manuales); con `uv pip` son dos y mucho más rápidos. En Windows el último comando es `.venv\Scripts\python -c "..."`; en cualquier sistema también podés activar el entorno y usar `python`. Error típico: ejecutar `uv pip install` sin haber hecho `uv venv` antes: falla con `error: No virtual environment found`.
+*Qué hace este paso:* instala las versiones congeladas y prueba el import. En Windows el último comando es `.venv\Scripts\python -c "..."`; en cualquier sistema también podés activar el entorno y usar `python`.
+
+**Paso d) Comparar los pasos.**
+
+Camino clásico: crear, activar, instalar (tres pasos manuales). Con `uv pip` son dos, y mucho más rápidos.
+
+*Qué hace este paso:* cuenta los pasos de cada camino.
+
+**Error típico.** Ejecutar `uv pip install` sin haber hecho `uv venv` antes: falla con `error: No virtual environment found`.
+
+**Para pensar.** ¿Qué te sigue faltando en este camino que `uv add` te da gratis?
 
 ### Ejercicios graduados: Reproducilo en la máquina de tu compañero
 
-Por pareja. Una persona (Ana) arma el proyecto y la otra (Beto) lo reproduce:
+**Idea.** Lo que viaja es la receta (`pyproject.toml` y `uv.lock`) más el código, nunca el `.venv`. Una persona (Ana) arma el proyecto y la otra (Beto) lo reproduce.
+
+**Paso a) Armar el proyecto con historia.**
 
 ```bash
 uv init --no-package ana
@@ -1240,8 +1858,22 @@ git commit -m "Estructura inicial"
 # editar main.py: agregar un saludo con rich
 git commit -am "Agrega saludo con rich"
 cd ..
+```
+
+*Qué hace este paso:* deja dos commits que cuentan una historia.
+
+**Paso b) Pasar el proyecto, sin `.venv`.**
+
+```bash
 git clone ana beto
 cd beto
+```
+
+*Qué hace este paso:* `git clone` copia solo lo versionado. Si lo copian por pendrive en vez de clonar, copien todo menos `.venv`. En dos computadoras, el primer comando de Beto es `git clone <ruta>` (o copiar la carpeta).
+
+**Paso c) Reproducir con `uv sync` y `uv run`.**
+
+```bash
 uv sync
 uv run main.py
 ```
@@ -1258,7 +1890,9 @@ Installed 4 packages in 20ms
 Hola
 ```
 
-(`git clone` imprime `Cloning into 'beto'...` y `done.` según la versión). Para el punto 4, Ana agrega algo nuevo y Beto lo sincroniza:
+*Qué hace este paso:* reconstruye el entorno con las versiones del lock y corre el script. `git clone` imprime además `Cloning into 'beto'...` y `done.` según la versión.
+
+**Paso d) Romper algo y sincronizar.**
 
 ```bash
 cd ../ana
@@ -1279,9 +1913,29 @@ Installed 5 packages in 12ms
  + urllib3==2.8.0
 ```
 
-Si lo copian por pendrive en vez de `git clone`, usen la misma lógica copiando todo menos `.venv`. Ana y Beto en dos computadoras: el primer comando de Beto es `git clone <ruta>` (o copiar la carpeta). Error típico: copiar el `.venv` y que no ande, o commitear `pyproject.toml` pero no `uv.lock`.
+*Qué hace este paso:* Ana agrega una dependencia y la commitea; Beto trae los cambios con `git pull` y se pone al día con `uv sync`.
+
+**Error típico.** Copiar el `.venv` y que no ande, o commitear `pyproject.toml` pero no `uv.lock`.
+
+**Para pensar.** Si Ana se olvida de commitear `uv.lock`, ¿qué versiones instala Beto?
 
 ### Ejercicios graduados: Pregunta para pensar
+
+**Idea.** Sin `uv.lock`, `uv` vuelve a resolver desde cero con lo que pide `pyproject.toml`.
+
+**Paso a) Predecir sobre `rich`.**
+
+Sí, puede terminar con otra versión de `rich`: `rich>=15.0.0` admite cualquier versión posterior.
+
+*Qué hace este paso:* aplica la idea de que `pyproject.toml` fija rangos y no versiones.
+
+**Paso b) Predecir sobre las dependencias de `rich`.**
+
+`markdown-it-py`, `mdurl` y `pygments` no están pedidas en el `pyproject.toml`, así que quedan completamente libres.
+
+*Qué hace este paso:* muestra que lo más suelto son las dependencias de las dependencias.
+
+**Paso c) Probarlo.**
 
 ```bash
 git rm uv.lock
@@ -1296,7 +1950,11 @@ Installed 9 packages in 35ms
 README.md  main.py  pyproject.toml  uv.lock
 ```
 
-Sí, puede terminar con otra versión de `rich` y de todo lo que `rich` trae. Sin `uv.lock`, `uv` vuelve a resolver desde cero y elige las versiones más nuevas que cumplan los rangos de `pyproject.toml` (`rich>=15.0.0` admite cualquier versión posterior). Las dependencias de `rich` (`markdown-it-py`, `mdurl`, `pygments`) no están pedidas en el `pyproject.toml`, así que quedan completamente libres. El ejemplo anterior resolvió diez paquetes porque el proyecto tenía además `requests`. Además `uv sync` crea un `uv.lock` nuevo, que conviene volver a commitear si querés fijarlo. Error típico: creer que `pyproject.toml` alcanza para la reproducibilidad exacta; fija los rangos, no las versiones.
+*Qué hace este paso:* borra el lock y vuelve a resolver. Resolvió diez paquetes porque el proyecto tenía además `requests`. Además `uv sync` crea un `uv.lock` nuevo, que conviene volver a commitear si querés fijarlo.
+
+**Error típico.** Creer que `pyproject.toml` alcanza para la reproducibilidad exacta; fija los rangos, no las versiones.
+
+**Para pensar.** ¿En qué situación te conviene a propósito volver a resolver sin lock?
 
 ## 9. Para seguir aprendiendo
 

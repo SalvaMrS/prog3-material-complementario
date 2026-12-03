@@ -44,11 +44,83 @@ Reglas de redacción:
 
 ## Ejercicios intercalados y soluciones
 
-- Dentro del texto, después de cada concepto o paso importante, va un ejercicio corto con este formato exacto (el PDF lo convierte en un recuadro verde azulado con un lápiz):
-  `> **Ejercicio N.M · Título corto.** Consigna...` (N = número del cuadernillo, M = correlativo).
-- Cada ejercicio intercalado dice qué hacer, con qué archivo o comando, y cuándo terminaste ("Terminaste cuando...").
-- Al final del cuadernillo va la sección `## Soluciones` con una `### Ejercicio N.M` por cada ejercicio intercalado y también por cada ejercicio de la sección de ejercicios graduados. Cada solución muestra los comandos, la salida esperada y el porqué, y menciona los errores típicos.
-- Antes de escribir una solución con comandos, probala en un directorio temporal (`/tmp/...`) con git y uv reales.
+### Fundamento (material de la Diplomatura)
+
+- **Carga cognitiva (Rodríguez, D1, diap. 24):** "segmentación, andamiaje, ejemplos progresivos, pausas reflexivas y actividades que permitan consolidar lo aprendido antes de avanzar". Por eso cada ejercicio se divide en **subproblemas** cortos, uno por idea nueva, y no se presentan muchos elementos nuevos juntos.
+- **Espiralidad (D1, diap. 23):** volver sobre el mismo concepto con más profundidad. Los ejercicios de un módulo retoman la **problemática del módulo** y cada uno resuelve una parte de ella.
+- **Formulación de consignas (Dezorzi, Gascón, Nardoni y Ponisio, 2021, Módulo 3 de la Diplomatura):** toda consigna explicita cinco dimensiones: **producto**, **contenido o materiales**, **pautas de resolución**, **sentido** y **operación** (el verbo con su significado en la disciplina).
+- **Ejemplos progresivos:** primero un ejemplo resuelto (en el paso a paso del módulo), después un ejercicio para completar y al final uno autónomo. El andamiaje se retira de a poco.
+
+### Mapa del módulo
+
+Al principio de cada módulo, después de "Qué vas a lograr", va `### Mapa del módulo`: una tabla que muestra la **problemática central** dividida en **problemas** (uno por sección importante) y qué ejercicio trabaja cada problema.
+
+| Problema | Dónde se ve | Ejercicios |
+|---|---|---|
+| ... | Sección 5.2 | 1.3, 1.4 |
+
+### Formato de un ejercicio intercalado
+
+Usá exactamente esta estructura, con líneas en blanco entre los bloques, para que respire:
+
+```
+> **Ejercicio N.M · Título corto con verbo**
+>
+> **Situación.** Dos o tres líneas que lo conectan con la problemática del módulo (un TP real).
+>
+> **Para qué.** Una línea: el sentido.
+>
+> **Necesitás.** Archivos, carpeta o comandos de partida.
+>
+> **Hacé esto:**
+>
+> - **a)** Primer subproblema: una sola acción o decisión.
+> - **b)** Segundo subproblema.
+> - **c)** Tercer subproblema (como máximo 4 o 5).
+>
+> **Terminaste cuando** el producto observable: qué tenés que ver en la pantalla o qué archivo tiene que existir.
+>
+> **Si te trabás:** una pista mínima (no la solución).
+```
+
+Reglas:
+- Los subproblemas van como lista con viñetas y la letra en negrita (`- **a)** ...`); el formato del Markdown (gfm) no admite listas con letras.
+- Cada subproblema tiene **un verbo** (predecí, ejecutá, compará, explicá, corregí) y una sola idea nueva.
+- Si hay que predecir, el subproblema de predicción va **antes** del de ejecución, y el que sigue pide comparar.
+- Nada de párrafos de más de 3 líneas dentro del ejercicio.
+- Se mantiene la numeración `Ejercicio N.M` existente (la guía docente la usa). No se agregan ni se quitan números.
+
+### Formato de una solución
+
+```
+### Ejercicio N.M · Título
+
+**Idea.** En una o dos líneas, qué hay que entender.
+
+**Paso a) <lo que pide el subproblema a>**
+
+(bloque ```bash con los comandos)
+
+(bloque ``` con la salida esperada)
+
+*Qué hace este paso:* explicación breve de cada comando o decisión.
+
+**Paso b) ...** (igual)
+
+**Error típico.** Qué suele salir mal y cómo se ve.
+
+**Para pensar.** Una pregunta de transferencia (pausa reflexiva).
+```
+
+- Un paso de la solución por cada subproblema del ejercicio, con la misma letra.
+- Las salidas son reales: probalas en un directorio temporal bajo /tmp.
+- Para los ejercicios graduados del final de cada módulo, el mismo formato, con `### Ejercicios graduados: <nombre>`.
+
+### Aire en el texto
+
+- Párrafos de 2 a 4 líneas. Si un párrafo explica dos cosas, dividilo.
+- Antes de un bloque de código, una línea que presente qué se va a ver ("Salida esperada:").
+- Listas en lugar de enumeraciones dentro de un párrafo.
 
 ## Recuadros de la guía docente
 
