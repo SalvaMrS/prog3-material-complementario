@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
 SALIDA = REPO / "capturas"
-SESION = "capturas-taller"
+SESION = "capturas-material"
 ANCHO, ALTO = 92, 20
 
 

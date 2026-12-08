@@ -1225,7 +1225,7 @@ Todos los cometemos. La tabla sirve para reconocerlos a tiempo, no para culparse
 
 ## 12. Evaluación formativa
 
-El material complementario no pone nota propia. La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. Si la cátedra incorporó el ejercicio de Git en un TP, el **historial de commits del TP** es el instrumento principal, con peso bajo en la nota del TP.
+Las clases de consulta y los ejercicios no tienen nota: la evaluación ahí es formativa y sirve para dar devoluciones y para que cada uno se ubique. La instancia donde se evalúa es la **defensa del TP**, con la guía de defensas (`Defensa_TP_guia_docente`) y la misma rúbrica de tres niveles; cómo pesa dentro de la nota del TP lo decide la cátedra. Si la cátedra incorporó el ejercicio de Git en un TP, el **historial de commits del TP** es el instrumento principal, con peso bajo en la nota del TP.
 
 ### 12.1. Qué mirar en el historial de commits
 
@@ -1300,7 +1300,7 @@ No se busca que memorice comandos. Se busca que pueda resolver, con sus manos, l
 
 ### 13.2. Qué se evalúa y qué no
 
-La evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. El material complementario no tiene nota propia.
+En las consultas la evaluación es formativa: sirve para dar devoluciones y para que cada uno se ubique. Las consultas y los ejercicios no tienen nota; la evaluación es la defensa del TP, con la misma rúbrica.
 
 - **Se evalúa el razonamiento y el proceso**: qué probó, qué esperaba y qué aprendió cuando no salió.
 - **Se evalúa la evolución**: la referencia es el estudiante unas semanas antes, no su compañero.
@@ -1369,7 +1369,7 @@ Estos acuerdos valen para la clase de consulta, el foro y los repositorios compa
 
 Leelo con tus palabras, de pie y sin apuro. Los tiempos son orientativos.
 
-1. **Apertura (30 segundos).** "Esto no tiene nota y nadie va a quedar expuesto. Les cuento cómo trabajamos para que ninguno tenga que adivinar las reglas."
+1. **Apertura (30 segundos).** "Acá no hay nota y nadie va a quedar expuesto: es para practicar. Lo que se evalúa es la defensa del TP, con la misma rúbrica que les muestro hoy. Les cuento cómo trabajamos para que ninguno tenga que adivinar las reglas."
 2. **Respeto y pedir ayuda (1 minuto).** "Nadie se ríe de lo que otro no sabe. Si se traban, levantan la tarjeta roja o preguntan: preguntar rápido ahorra horas."
 3. **Manos en el teclado y error como material (1 minuto).** "Cada uno escribe en su compu. Cuando algo falla, leemos el mensaje en voz alta y proponemos una hipótesis: ahí está lo que enseña."
 4. **Honestidad sobre autoría y uso de IA (1 minuto).** "Pueden usar un asistente. Lo que pido es que anoten qué les propuso, qué aceptaron y cómo lo comprobaron. La decisión tiene que ser de ustedes."

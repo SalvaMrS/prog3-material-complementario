@@ -18,13 +18,13 @@ El material tiene tres partes:
 
 | Documento | Tema |
 |---|---|
-| [00 · Terminal y Vim de supervivencia](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/00_terminal_y_vim_supervivencia.pdf) | Referencia rápida de comandos para todos los módulos |
-| [Módulo 1 · En mi máquina anda](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/01_entornos_virtuales_y_git.pdf) | Entornos virtuales (`venv`, `uv`) y Git desde el día uno |
-| [Módulo 2 · Rompí algo que andaba](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/02_git_local.pdf) | Git local: historial, ramas y volver atrás |
-| [Módulo 3 · Los dos tocamos el mismo archivo](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/03_git_remoto_colaborativo.pdf) | GitHub, pull requests y conflictos |
-| [Módulo 4 · Me pasaron un proyecto y no corre](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/04_proyecto_reproducible.pdf) | Proyecto reproducible sobre un TP real |
-| [Banco de dudas](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/06_banco_de_dudas.pdf) | "Me pasa esto": por qué pasa, cómo lo resolvés y qué traer a la consulta |
-| [Contrato de trabajo y evaluación](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/07_contrato_y_evaluacion.pdf) | Qué se espera de vos, qué se evalúa, cómo se devuelve y qué hacemos si pasa algo |
+| [00 · Terminal y Vim de supervivencia](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/00_terminal_y_vim_supervivencia.pdf) | Referencia rápida de comandos para todos los módulos |
+| [Módulo 1 · En mi máquina anda](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/01_entornos_virtuales_y_git.pdf) | Entornos virtuales (`venv`, `uv`) y Git desde el día uno |
+| [Módulo 2 · Rompí algo que andaba](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/02_git_local.pdf) | Git local: historial, ramas y volver atrás |
+| [Módulo 3 · Los dos tocamos el mismo archivo](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/03_git_remoto_colaborativo.pdf) | GitHub, pull requests y conflictos |
+| [Módulo 4 · Me pasaron un proyecto y no corre](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/04_proyecto_reproducible.pdf) | Proyecto reproducible sobre un TP real |
+| [Banco de dudas](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/06_banco_de_dudas.pdf) | "Me pasa esto": por qué pasa, cómo lo resolvés y qué traer a la consulta |
+| [Contrato de trabajo y evaluación](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/07_contrato_y_evaluacion.pdf) | Qué se espera de vos, qué se evalúa, cómo se devuelve y qué hacemos si pasa algo |
 
 Cada módulo trae ejercicios intercalados y, al final, la sección **Soluciones**.
 
@@ -32,7 +32,7 @@ Cada módulo trae ejercicios intercalados y, al final, la sección **Soluciones*
 
 | Documento | Para qué |
 |---|---|
-| [Guía docente](https://github.com/SalvaMrS/prog3-taller-herramientas/releases/latest/download/05_guia_docente.pdf) | Cómo dictar cada módulo en una clase de consulta y cómo atender las dudas de cada alumno: protocolo de atención, escalera de ayuda, situaciones frecuentes, inseguridades con respuestas sugeridas y registro de consultas |
+| [Guía docente](https://github.com/SalvaMrS/prog3-material-complementario/releases/latest/download/05_guia_docente.pdf) | Cómo dictar cada módulo en una clase de consulta y cómo atender las dudas de cada alumno: protocolo de atención, escalera de ayuda, situaciones frecuentes, inseguridades con respuestas sugeridas y registro de consultas |
 
 ## Para proponer y acordar con la cátedra
 
@@ -42,11 +42,11 @@ Cada módulo trae ejercicios intercalados y, al final, la sección **Soluciones*
 ## Ver los cambios
 
 Cada cambio que se sube a `main` recompila los PDF automáticamente (GitHub Actions) y los publica en
-[Releases](https://github.com/SalvaMrS/prog3-taller-herramientas/releases).
+[Releases](https://github.com/SalvaMrS/prog3-material-complementario/releases).
 
 - [CHANGELOG.md](CHANGELOG.md): qué cambió y por qué. Las dudas nuevas que aparecen en las consultas se agregan al banco de dudas y quedan registradas acá.
-- [Historial de commits](https://github.com/SalvaMrS/prog3-taller-herramientas/commits/main): cada cambio, línea por línea.
-- Sugerencias y errores: abrí un [issue](https://github.com/SalvaMrS/prog3-taller-herramientas/issues) o un pull request.
+- [Historial de commits](https://github.com/SalvaMrS/prog3-material-complementario/commits/main): cada cambio, línea por línea.
+- Sugerencias y errores: abrí un [issue](https://github.com/SalvaMrS/prog3-material-complementario/issues) o un pull request.
 
 ## Estructura
 

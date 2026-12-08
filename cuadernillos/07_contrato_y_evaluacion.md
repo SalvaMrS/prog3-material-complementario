@@ -16,7 +16,7 @@ Sirve para que nadie tenga que adivinar las reglas del juego. En concreto:
 
 - **Saber qué se espera de vos:** qué vas a poder hacer al terminar cada módulo y qué evidencia lo muestra.
 - **Saber qué podés esperar de nosotros:** cómo preparamos la consulta, cómo damos devoluciones y qué hacemos cuando algo se complica.
-- **Saber cómo se evalúa:** qué se mira, qué no se mira y por qué no hay nota.
+- **Saber cómo se evalúa:** qué se mira, qué no se mira y dónde se evalúa: en la defensa de tu TP.
 - **Saber qué hacer si algo falla:** faltar, atrasarte, quedarte sin compu o no entender.
 
 ## 2. Qué se pretende que sepas y puedas hacer
@@ -47,7 +47,11 @@ Estos acuerdos valen para las clases de consulta, para el foro y para los reposi
 
 ## 4. Qué se evalúa y qué no
 
-El material complementario **no tiene nota propia**. Una calificación desalentaría a quien llega con menos experiencia y no diría nada sobre lo que sabés hacer.
+Las clases de consulta y los ejercicios de los módulos **no tienen nota**: son para practicar y equivocarse sin riesgo.
+
+La evaluación ocurre en un solo lugar: la **defensa del TP** de Programación 3. Ahí mostrás tu repositorio y explicás con tus palabras cómo usaste lo que se trabajó en los módulos (entorno reproducible, historial, ramas, pull requests, conflictos y reproducción en otra máquina). Cómo pesa esa defensa dentro de la nota del TP lo decide la cátedra.
+
+Se usan la misma rúbrica y los mismos criterios que ves en este documento, así que llegás sabiendo qué se mira. Si no pudiste asistir a las consultas, se te evalúa igual con el mismo criterio, apoyándote en los apuntes de cada módulo.
 
 Tampoco se penaliza equivocarse. Un error leído, explicado y corregido vale más que un comando acertado de casualidad. Lo que se mira es el proceso y el razonamiento: qué probaste, qué esperabas y qué aprendiste cuando no salió.
 
@@ -80,7 +84,7 @@ flowchart LR
 
 ## 5. Cómo se evalúa
 
-La rúbrica tiene tres niveles y se conoce desde la primera consulta. No genera nota: sirve para que te ubiques y para que la devolución sea concreta.
+La rúbrica tiene tres niveles y se conoce desde la primera consulta. En las consultas no genera nota: sirve para que te ubiques y para que la devolución sea concreta. En la defensa del TP, la cátedra la usa para evaluar.
 
 | Criterio | En proceso | Logrado | Autónomo |
 |---|---|---|---|
@@ -133,7 +137,7 @@ Ninguna de estas situaciones se resuelve sola ni se castiga. Si te pasa algo de 
 
 Este material es abierto: **cualquiera puede proponer cambios** para adecuarlo a más casos (otro sistema operativo, otro editor, otro grupo), sin pedir permiso. Se corrige con lo que pasa en las consultas. Hay tres formas de aportar, y las tres se agradecen:
 
-- **Issues:** si un comando no funciona, un paso no se entiende o falta una situación, abrí un issue en [el repositorio](https://github.com/SalvaMrS/prog3-taller-herramientas/issues) con el módulo, lo que esperabas y lo que pasó.
+- **Issues:** si un comando no funciona, un paso no se entiende o falta una situación, abrí un issue en [el repositorio](https://github.com/SalvaMrS/prog3-material-complementario/issues) con el módulo, lo que esperabas y lo que pasó.
 - **Pull requests:** si querés corregir una frase, un ejemplo o una salida, mandá un PR chico y contá qué probaste. Se revisa como cualquier otro cambio.
 - **Banco de dudas:** si tu duda no estaba, avisanos. La registramos con fecha, mensaje textual, causa y resolución, y queda disponible para la próxima persona.
 

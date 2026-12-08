@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO_URL="${REPO_URL:-https://github.com/SalvaMrS/prog3-taller-herramientas}"
+REPO_URL="${REPO_URL:-https://github.com/SalvaMrS/prog3-material-complementario}"
 VERSION="$(date +%Y-%m-%d)"
 if git rev-parse --short HEAD >/dev/null 2>&1; then VERSION="$VERSION · $(git rev-parse --short HEAD)"; fi
 
